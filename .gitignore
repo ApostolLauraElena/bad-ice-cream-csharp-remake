@@ -1,0 +1,26 @@
+# --- Visual Studio & .NET ---
+[Bb]in/
+[Oo]bj/
+.vs/
+.vscode/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# --- MSBuild & NuGet ---
+project.lock.json
+project.fragment.lock.json
+artifacts/
+nupkg/
+*.nupkg
+
+# --- OS Generated ---
+.DS_Store
+Thumbs.db
+
+# --- Raylib Specifics ---
+# If your build script copies raylib.dll/libraylib.so to the bin folder, 
+# the [Bb]in/ rule above already covers it. 
+# However, if you have temp logs or trace files:
+*.log
