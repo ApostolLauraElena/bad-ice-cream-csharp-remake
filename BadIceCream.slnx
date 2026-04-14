@@ -1,3 +1,5 @@
 <Solution>
-  <Project Path="BadIceCream/BadIceCream.csproj" />
+  <Project Path="BICEngine/BICEngine.csproj" />
+  <Project Path="BICGame/BICGame.csproj" Id="70415b14-ca16-4380-8a4a-8fb5f78e0203" />
+  <Project Path="BICTypes/BICTypes.csproj" Id="0120af48-7d9b-4dc4-9118-294543937b24" />
 </Solution>
