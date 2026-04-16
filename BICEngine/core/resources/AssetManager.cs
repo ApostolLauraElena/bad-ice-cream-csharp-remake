@@ -11,9 +11,6 @@ public static class AssetManager
 
     public static void Init(string assetsPath)
     {
-        Console.WriteLine("-------------------------------\n\n");
-        Console.WriteLine(assetsPath);
-        Console.WriteLine("-------------------------------\n\n");
         _errorTexture = GetErrorTexture();
         _absolutePath = assetsPath;
     }

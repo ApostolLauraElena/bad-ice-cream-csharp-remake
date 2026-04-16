@@ -14,7 +14,7 @@ namespace BICEngine.core;
 public class Node : GObject
 {
 
-    public static bool IsValid(ref Node? node)
+    public static bool IsValid<T>(ref T? node) where T : Node
     {
         if (node != null && node.IsFreed)
             node = null;
@@ -244,7 +244,6 @@ public class Node : GObject
     /// </summary>
     protected virtual void Ready()
     {
-        
     }
 
     /// <summary>
@@ -265,7 +264,7 @@ public class Node : GObject
     /// Calls EnteredSceneTree first on this node then all it's children.
     /// Calls Ready() first on it's children then on this node
     /// </summary>
-    private void EnteredSceneTree()
+    internal void EnteredSceneTree()
     {
         _isInsideSceneTree = true;
         TreeEntered.EmitSignal();

@@ -1,5 +1,5 @@
 ﻿using BICEngine.core;
-using BICEngine.core.Utils;
+using BICEngine.core.utils;
 using System.Numerics;
 
 namespace BICGame.src.characters;

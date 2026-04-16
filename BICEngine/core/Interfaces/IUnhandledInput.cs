@@ -1,6 +1,6 @@
 ﻿using BICEngine.core.systems;
 
-namespace BICEngine.core.Interfaces;
+namespace BICEngine.core.interfaces;
 
 public interface IUnhandledInput
 {

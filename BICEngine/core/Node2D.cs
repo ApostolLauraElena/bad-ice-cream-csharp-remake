@@ -1,5 +1,7 @@
 ﻿using BICEngine.core.render;
+using Raylib_cs;
 using System.Numerics;
+using System.Reflection;
 
 namespace BICEngine.core
 {
@@ -101,7 +103,7 @@ namespace BICEngine.core
             if (InheritYSortValue && Parent is Node2D p)
                 _ySortValue = p._ySortValue;
             else
-                _ySortValue = Math.Clamp((int)GlobalPosition.Y, 0, Game.RenderSys.MaxYSortValue);
+                _ySortValue = Math.Clamp((int)GlobalPosition.Y, 0, Game.Root.MaxYSortValue);
 
             return _ySortValue;
         }
@@ -114,8 +116,10 @@ namespace BICEngine.core
         public override void UpdateTree(float delta)
         {
             if (CanProcess())
+            {
                 Update(delta);
-            UpdateGlobalProperties();
+                UpdateGlobalProperties();
+            }
             for (int i = 0; i < _children.Count; ++i)
                 _children[i].UpdateTree(delta);
         }
@@ -124,13 +128,22 @@ namespace BICEngine.core
         /// Invokes Draw if 
         /// </summary>
         /// <param name="painter">Class that saves drawing data in a struct to be drawn later</param>
-        public override void InvokeDraw(Painter painter)
+        internal override void InvokeDraw(Painter painter)
         {
             if (VisibleValue)
             {
-                painter.InitParams(ZIndex, GetYSortValue()); // TODO: write a better ySortValue 
+                painter.InitParams(ZIndex, GetYSortValue());
                 Draw(painter);
             }
+        }
+
+        protected void DrawOrigin(Painter painter)
+        {
+            int lSize = 2;
+            int lLength = 10;
+            painter.DrawRectangle((int)GlobalPosition.X - lSize, (int)GlobalPosition.Y - lLength, lSize * 2, lLength * 2, Color.Red);
+            painter.DrawRectangle((int)GlobalPosition.X - lLength, (int)GlobalPosition.Y - lSize, lLength * 2, lSize * 2, Color.Red);
+            painter.DrawCircle((int)GlobalPosition.X, (int)GlobalPosition.Y, 6, Color.Black);
         }
 
         /// <summary>

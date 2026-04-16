@@ -1,5 +1,5 @@
 using BICEngine.core.controls;
-using BICEngine.core.Interfaces;
+using BICEngine.core.interfaces;
 using BICEngine.core.render;
 using BICEngine.core.resources;
 using BICEngine.core.systems;
@@ -10,28 +10,32 @@ namespace BICEngine.core;
 
 public class Game
 {
+
+    public readonly int Width = 1200;
+    public readonly int Height = 580;
+
     private Queue<Node> _pengingFree = [];
 
     private readonly UnorderedList<IUnhandledInput> _unhandledInputListeners = [];
     private readonly UnorderedList<Control> _controlListeners = [];
+    private readonly List<Viewport2D> _viewports = [];
 
     public Game(string assetsPath, IInitRoot initRoot)
     {
-        // TODO: init RenderSys in a better way, this one is for testing only
-        RenderSys = new(1500, 0);
         Paused = false;
 
-        Raylib.InitWindow(1200, 580, "Hello World");
+        Raylib.InitWindow(Width, Height, "Hello World");
         Raylib.SetTargetFPS(60);
         AssetManager.Init(assetsPath);
 
-        Root = initRoot.CreateScene(this);
+        // TODO: change the constant 1500 with a better value
+        Root = new Viewport2D(this, (ushort)(Height + 200), 0, Width, Height);
+        Root.AddChild(initRoot.CreateScene(this));
     }
 
-    internal RenderSystem RenderSys { get; private set; }
     public bool Paused { get; set; }
 
-    public Node Root { get; private set; }
+    public Viewport2D Root { get; private set; }
 
 
     public void Run()
@@ -41,8 +45,7 @@ public class Game
             Input.Update();
             UpdateInputListeners();
             Update(Raylib.GetFrameTime());
-            RenderSys.DrawTree(Root);
-            RenderSys.ExecuteCommands();
+            Draw();
             FreeQueue();
         }
         Raylib.CloseWindow();
@@ -76,6 +79,30 @@ public class Game
             _controlListeners.Add(control);
         else if (node is IUnhandledInput unhandledInput)
             _unhandledInputListeners.Add(unhandledInput);
+    }
+
+    internal void Draw()
+    {
+        _viewports.Add(Root);
+        if (Root.GetChildCount() > 0)
+        {
+            Root.DrawTree(Root.GetChild(0), Root.Painter, 0);
+            _viewports.Sort();
+
+            for(int i = _viewports.Count - 1; i >= 0; --i)
+                _viewports[i].ExecuteCommands();
+
+            Raylib.BeginDrawing();
+            Raylib.ClearBackground(Color.White);
+            Root.DrawNow();
+            Raylib.EndDrawing();
+        }
+        _viewports.Clear();
+    }
+
+    internal void AddViewport(Viewport2D viewport2D)
+    {
+        _viewports.Add(viewport2D);
     }
 
     private void PopulateInputListeners(Node node)

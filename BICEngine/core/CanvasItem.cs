@@ -1,4 +1,5 @@
 ﻿using BICEngine.core.render;
+using System.Reflection;
 
 namespace BICEngine.core;
 
@@ -112,7 +113,7 @@ public abstract class CanvasItem : Node
     /// If the CanvasItem can draw on screen, it calls Draw function.
     /// </summary>
     /// <param name="painter">Class that saves drawing data in a struct to be drawn later</param>
-    public virtual void InvokeDraw(Painter painter)
+    internal virtual void InvokeDraw(Painter painter)
     {
         if (VisibleValue)
         {
@@ -124,7 +125,7 @@ public abstract class CanvasItem : Node
     /// <summary>
     /// Draws something on screen at the end of Frame.
     /// This function only Saves the Data that is supposed to be drawn.
-    /// The Drawing is executed by RenderSystem in a separated thread.
+    /// The Drawing is executed by Viewport2D in a separated thread.
     /// </summary>
     /// <param name="painter">Class that saves drawing data in a struct to be drawn later</param>
     protected virtual void Draw(Painter painter)

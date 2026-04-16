@@ -7,6 +7,20 @@ namespace BICEngine.core
 {
     public class Sprite2D : Node2D
     {
+
+        public enum OriginAnchorOption
+        {
+            TopLeft,
+            TopMid,
+            TopRight,
+            MidLeft,
+            Centered,
+            MidRight,
+            BottomLeft,
+            BottomMid,
+            BottomRight
+        }
+
         /// <summary>
         /// Emitted when frame changes, contains 1 parameter, the new frame value
         /// </summary>
@@ -41,10 +55,13 @@ namespace BICEngine.core
             TextureChanged = new(this);
             Offset = Vector2.Zero;
             FrameSize = Vector2.One;
-            Centered = true;
+            OriginAnchor = OriginAnchorOption.BottomMid;
         }
 
-        public bool Centered { set; get; }
+
+        public OriginAnchorOption OriginAnchor { set; get; } = OriginAnchorOption.Centered;
+
+
 
         public bool FlipV {
             get => _flipV;
@@ -129,11 +146,10 @@ namespace BICEngine.core
                     UpdateSourceRect();
                 else if (_isSourcePositionOutdated)
                     UpdateSourcePosition();
-                //Frame = (ushort)((Game.Counter + 1) / 3 % ((int)HFrames * VFrames));
                 UpdateDestRectAndOrigin();
                 painter.DrawTexturePro(texture, _source, _dest, _origin, GlobalRotation * 180 / MathF.PI, Color.White);
             }
-            //painter.DrawCircle((int)GlobalPosition.X, (int)GlobalPosition.Y, 2, Color.Black); // Draw GlobalPosition for DEBUG only
+            
         }
 
 
@@ -173,15 +189,45 @@ namespace BICEngine.core
             _dest.Width = FrameSize.X * GlobalScale.X;
             _dest.Height = FrameSize.Y * GlobalScale.Y;
 
-            if (Centered)
+
+            switch(OriginAnchor)
             {
-                _origin.X = _dest.Width / 2 + Offset.X;
-                _origin.Y = _dest.Height / 2 + Offset.Y;
-            }
-            else
-            {
-                _origin.X = Offset.X;
-                _origin.Y = Offset.Y;
+                case OriginAnchorOption.TopLeft:
+                    _origin.X = Offset.X;
+                    _origin.Y = Offset.Y;
+                    break;
+                case OriginAnchorOption.TopMid:
+                    _origin.X = _dest.Width / 2 + Offset.X;
+                    _origin.Y = Offset.Y;
+                    break;
+                case OriginAnchorOption.TopRight:
+                    _origin.X = _dest.Width + Offset.X;
+                    _origin.Y = Offset.Y;
+                    break;
+                case OriginAnchorOption.MidLeft:
+                    _origin.X = Offset.X;
+                    _origin.Y = _dest.Height / 2 + Offset.Y;
+                    break;
+                case OriginAnchorOption.Centered:
+                    _origin.X = _dest.Width / 2 + Offset.X;
+                    _origin.Y = _dest.Height / 2 + Offset.Y;
+                    break;
+                case OriginAnchorOption.MidRight:
+                    _origin.X = _dest.Width + Offset.X;
+                    _origin.Y = _dest.Height / 2 + Offset.Y;
+                    break;
+                case OriginAnchorOption.BottomLeft:
+                    _origin.X = Offset.X;
+                    _origin.Y = _dest.Height + Offset.Y;
+                    break;
+                case OriginAnchorOption.BottomMid:
+                    _origin.X = _dest.Width / 2 + Offset.X;
+                    _origin.Y = _dest.Height + Offset.Y;
+                    break;
+                case OriginAnchorOption.BottomRight:
+                    _origin.X = _dest.Width + Offset.X;
+                    _origin.Y = _dest.Height + Offset.Y;
+                    break;
             }
         }
     }

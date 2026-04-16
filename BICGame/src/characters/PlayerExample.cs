@@ -1,5 +1,5 @@
 ﻿using BICEngine.core;
-using BICEngine.core.Interfaces;
+using BICEngine.core.interfaces;
 using BICEngine.core.systems;
 using BICTypes.src;
 using System.Numerics;
@@ -34,7 +34,7 @@ public class PlayerExample : CharacterExample, IUnhandledInput
     }
 
     protected AnimatedSprite2D _animation;
-    protected State _state;
+    protected State _state = State.Idle;
     protected ActionName _moveLeft, _moveRight, _moveUp, _moveDown;
     private Vector2 _direction = new(0);
     private readonly UnorderedList<KeyValues> _keysActive = new();
@@ -52,6 +52,7 @@ public class PlayerExample : CharacterExample, IUnhandledInput
     {
         base.Update(delta);
         CalculateDirection();
+            
 
         if (_state == State.Idle || _state == State.Move)
         {

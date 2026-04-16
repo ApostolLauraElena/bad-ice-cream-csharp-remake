@@ -6,7 +6,7 @@ namespace BICEngine.core.render;
 
 
 /// <summary>
-/// Used by RenderSystem to store drawing data
+/// Used by Viewport2D to store drawing data
 /// </summary>
 [StructLayout(LayoutKind.Explicit)]
 public struct DrawCommand()
@@ -146,7 +146,4 @@ public struct DrawCommand()
         Type = 5;
         return this;
     }
-
-
-    // TODO: add DrawTexturePro when using spritesheets
 }

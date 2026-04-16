@@ -1,13 +1,13 @@
 ﻿using System.Diagnostics;
 
-namespace BICEngine.core.Utils;
+namespace BICEngine.core.utils;
 
 
 
 public static class Logger
 {
 
-    [Conditional("Debug")]
+    [Conditional("DEBUG")]
     public static void Warn(string message)
     {
         Console.ForegroundColor = ConsoleColor.Yellow;
@@ -16,7 +16,7 @@ public static class Logger
     }
 
 
-    [Conditional("Debug")]
+    [Conditional("DEBUG")]
     public static void Error(string message)
     {
         Console.ForegroundColor = ConsoleColor.Red;
@@ -25,7 +25,7 @@ public static class Logger
     }
 
 
-    [Conditional("Debug")]
+    [Conditional("DEBUG")]
     public static void WarnIf(bool condition, string message)
     {
         if (condition)
@@ -37,7 +37,7 @@ public static class Logger
     }
 
 
-    [Conditional("Debug")]
+    [Conditional("DEBUG")]
     public static void ErrorIf(bool condition, string message)
     {
         if (condition)
