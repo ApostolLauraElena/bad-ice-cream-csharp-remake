@@ -8,6 +8,7 @@ public class Cam2D : Node2D
 {
 
     private Node2D? _target;
+    private Viewport2D? _viewport;
     private Vector2 _finalPosition = new(0, 0);
 
     public Cam2D(Game game, Vector2 position = default, Vector2? scale = null, float rotation = 0.0f, Vector2 offset = default) : base(game, position, scale, rotation)
@@ -54,6 +55,15 @@ public class Cam2D : Node2D
             _target = value;
         }
     }
+
+    public Viewport2D? Viewport
+    {
+        get => _viewport;
+        set
+        {
+            _viewport = value;
+        }
+    }
     
     
     public void SetLimits(int left, int top, int right, int bottom)
@@ -92,8 +102,10 @@ public class Cam2D : Node2D
         {
             FinalPosition = Offset;
         }
-        if (DragCenter)
-            FinalPosition += new Vector2(-Game.Width / 2, -Game.Height / 2);
+        if (DragCenter && Node.IsValid(ref _viewport))
+        {
+            FinalPosition += new Vector2(-_viewport!.DestRect.Width / 2 / _viewport!.GlobalScale.X / Zoom, -_viewport!.DestRect.Height / 2 / _viewport!.GlobalScale.Y / Zoom);
+        }
         HandleDeadZone();
         if (HasLimit)
             HandleBoundaries();

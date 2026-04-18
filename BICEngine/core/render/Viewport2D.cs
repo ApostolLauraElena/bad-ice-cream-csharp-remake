@@ -1,18 +1,18 @@
 ﻿using Raylib_cs;
 using System.Diagnostics;
-using System.Reflection;
 
 namespace BICEngine.core.render;
 
 
-
-public class Viewport2D : Node2D
+// TODO: implement culling for DrawCommand (only add items to _ySort and _zMap that are visible on screen)
+public class Viewport2D : Node2D, IComparable
 {
     public readonly ushort MaxYSortValue;
     public readonly Painter Painter;
 
     internal RenderTexture2D RenderTexture;
 
+    private Viewport2D? _viewportTarget = null;
     private readonly int _zIndexForYSort;
     private readonly SortedDictionary<int, List<DrawCommand>> _zMap = [];
     private readonly List<List<DrawCommand>> _ySort;
@@ -30,24 +30,37 @@ public class Viewport2D : Node2D
         RenderTexture = Raylib.LoadRenderTexture(width, height);
         SourceRect = new(0, 0, width, height);
         CamTarget = new(game);
+        //Scale = new(0.5f, 1);
     }
 
     public Rectangle SourceRect { get; set; }
     public Rectangle DestRect { get; set; }
 
+    public Color BackgroundColor { get; set; } = Color.Black;
+
     public Cam2D CamTarget { get; set; }
 
+    public Viewport2D? ViewportTarget {
+        get => _viewportTarget;
+        set
+        {
+            _viewportTarget = value;
+        }
+    }
 
     public int LevelInTree { get; private set; } = 0;
 
-    public int CompareTo(Viewport2D other)
+    public int CompareTo(Object? other)
     {
-        return this.LevelInTree.CompareTo(other.LevelInTree);
+        if (other is Viewport2D otherViewport)
+            return this.LevelInTree.CompareTo(otherViewport.LevelInTree);
+        return 0;
     }
 
     public override void Update(float delta)
     {
         base.Update(delta);
+        //Scale += new Vector2(1, 0) * delta * 0.01f;
         UpdateSourceRectAndOrigin();
         UpdateDestRectAndOrigin();
     }
@@ -71,12 +84,20 @@ public class Viewport2D : Node2D
         if (node is Viewport2D viewport2D)
         {
             viewport2D.LevelInTree = level + 1;
-            for (int i = 0; i < node.GetChildCount(); ++i)
-                DrawTree(node.GetChild(i), viewport2D.Painter, level + 1);
+            if (Node.IsValid(ref viewport2D._viewportTarget))
+            {
+                for (int i = viewport2D._viewportTarget!.GetChildCount() - 1; i >= 0; --i)
+                    DrawTree(viewport2D._viewportTarget!.GetChild(i), viewport2D.Painter, level + 1);
+            }
+            else
+            {
+                for (int i = node.GetChildCount() - 1; i >= 0; --i)
+                    DrawTree(node.GetChild(i), viewport2D.Painter, level + 1);
+            }
             Game.AddViewport(viewport2D);
         }
         else
-            for (int i = 0; i < node.GetChildCount(); ++i)
+            for (int i = node.GetChildCount() - 1; i >= 0; --i)
                 DrawTree(node.GetChild(i), painter, level);
     }
 
@@ -101,33 +122,47 @@ public class Viewport2D : Node2D
 
     internal void ExecuteCommands()
     {
+
         Raylib.BeginTextureMode(RenderTexture);
 
         Raylib.BeginMode2D(CamTarget.CreateCamera2D());
 
-        Raylib.ClearBackground(Color.Black);
-        foreach (var (key, commandList) in _zMap)
-        {
-            if (key == _zIndexForYSort)
-            {
-                foreach (List<DrawCommand> yCommandList in _ySort)
-                    foreach(DrawCommand command in yCommandList)
-                        ExecuteCommand(command);
-            }
-            else
-            {
-                foreach(DrawCommand command in commandList)
-                    ExecuteCommand(command);
-            }
-        }
+        Raylib.ClearBackground(BackgroundColor);
+        
+        ExecuteCommandsFor(this);
+
 
         Raylib.EndMode2D();
 
         // Here I should write the UI
 
         Raylib.EndTextureMode();
+    }
 
-        ClearCommands();
+    internal void ClearCommands()
+    {
+        foreach (List<DrawCommand> yCommandList in _ySort)
+            yCommandList.Clear();
+        foreach (var commandList in _zMap.Values)
+            commandList.Clear();
+    }
+
+    private void ExecuteCommandsFor(Viewport2D viewport)
+    {
+        foreach (var (key, commandList) in viewport._zMap)
+        {
+            if (key == viewport._zIndexForYSort)
+            {
+                foreach (List<DrawCommand> yCommandList in viewport._ySort)
+                    foreach (DrawCommand command in yCommandList)
+                        ExecuteCommand(command);
+            }
+            else
+            {
+                foreach (DrawCommand command in commandList)
+                    ExecuteCommand(command);
+            }
+        }
     }
 
     private void ExecuteCommand(DrawCommand command)
@@ -155,14 +190,6 @@ public class Viewport2D : Node2D
             default:
                 break;
         }
-    }
-
-    private void ClearCommands()
-    {
-        foreach(List<DrawCommand> yCommandList in _ySort)
-            yCommandList.Clear();
-        foreach(var commandList in _zMap.Values)
-            commandList.Clear();
     }
 
     private void UpdateDestRectAndOrigin()

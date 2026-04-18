@@ -28,7 +28,6 @@ public class Game
         Raylib.SetTargetFPS(60);
         AssetManager.Init(assetsPath);
 
-        // TODO: change the constant 1500 with a better value
         Root = new Viewport2D(this, (ushort)(Height + 200), 0, Width, Height);
         Root.AddChild(initRoot.CreateScene(this));
     }
@@ -87,7 +86,7 @@ public class Game
         if (Root.GetChildCount() > 0)
         {
             Root.DrawTree(Root.GetChild(0), Root.Painter, 0);
-            _viewports.Sort();
+            _viewports.OrderBy(v => v).ToList();
 
             for(int i = _viewports.Count - 1; i >= 0; --i)
                 _viewports[i].ExecuteCommands();
@@ -96,6 +95,8 @@ public class Game
             Raylib.ClearBackground(Color.White);
             Root.DrawNow();
             Raylib.EndDrawing();
+            for (int i = _viewports.Count - 1; i >= 0; --i)
+                _viewports[i].ClearCommands();
         }
         _viewports.Clear();
     }
