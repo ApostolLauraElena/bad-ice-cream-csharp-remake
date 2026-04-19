@@ -51,3 +51,4 @@ public class Enemy1 : Enemy
         Position += _direction * speed * delta;
     }
 }
+

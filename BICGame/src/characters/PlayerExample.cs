@@ -3,6 +3,7 @@ using BICEngine.core.interfaces;
 using BICEngine.core.systems;
 using BICTypes.src;
 using System.Numerics;
+using System;
 namespace BICGame.src.characters;
 
 
@@ -35,7 +36,7 @@ public class PlayerExample : CharacterExample, IUnhandledInput
 
     protected AnimatedSprite2D _animation;
     protected State _state = State.Idle;
-    protected ActionName _moveLeft, _moveRight, _moveUp, _moveDown;
+    protected ActionName _moveLeft, _moveRight, _moveUp, _moveDown, _useIceAbility;
     private Vector2 _direction = new(0);
     private readonly UnorderedList<KeyValues> _keysActive = new();
 
@@ -63,6 +64,12 @@ public class PlayerExample : CharacterExample, IUnhandledInput
 
     public bool UnhandledInput(InputEvent iEvent)
     {
+
+        if (iEvent.IsActionPressed(_useIceAbility))
+        {
+            TryUseIceAbility();
+            return true;
+        }
         if (iEvent.IsActionPressed(_moveLeft))
         {
             _keysActive.Add(KeyValues.Left);
@@ -109,6 +116,21 @@ public class PlayerExample : CharacterExample, IUnhandledInput
         }
 
         return false;
+    }
+
+    private void TryUseIceAbility()
+    {
+        if (_direction == Vector2.Zero)
+            return;
+        float tileSize = 64f;
+        Vector2 startIcePosition = this.GlobalPosition + (_direction * tileSize);
+
+        Console.WriteLine($"[Ice Ability] Folosita spre directia: {_direction}");
+
+        //if (Map.IsIce(startIcePosition)
+        //    Map.DestroyIceRow(startIcePosition, _direction);
+        //else
+        //    Map.CreateIceRow(startIcePosition, _direction);
     }
 
     private void KeyReleased(KeyValues keyVal)
