@@ -1,9 +1,15 @@
 ﻿using Raylib_cs;
+using System.Diagnostics;
 using System.Numerics;
 
 namespace BICEngine.core.render;
 
 
+/// <summary>
+/// Class used to handle Camera2D following its target.
+/// It doesn't automatically follow it's parent, meaning it's not enough to add the camera
+/// as player's child, its target needs to be set manually. 
+/// </summary>
 public class Cam2D : Node2D
 {
 
@@ -11,12 +17,30 @@ public class Cam2D : Node2D
     private Viewport2D? _viewport;
     private Vector2 _finalPosition = new(0, 0);
 
+
+    /// <summary>
+    /// Inits offset and Node2D params
+    /// </summary>
+    /// <param name="game">Reference to the game this node is part off</param>
+    /// <param name="position">Relative position</param>
+    /// <param name="scale">Relative scale</param>
+    /// <param name="rotation">Relative rotation</param>
+    /// <param name="offset">Value added to FinalPosition of Camera2D</param>
     public Cam2D(Game game, Vector2 position = default, Vector2? scale = null, float rotation = 0.0f, Vector2 offset = default) : base(game, position, scale, rotation)
     {
         Target = null;
         Offset = offset;
     }
 
+    /// <summary>
+    /// Inits target, offset and Node2D params
+    /// </summary>
+    /// <param name="game">Reference to the game this node is part off</param>
+    /// <param name="position">Relative position</param>
+    /// <param name="scale">Relative scale</param>
+    /// <param name="rotation">Relative rotation</param>
+    /// <param name="offset">Value added to FinalPosition of Camera2D</param>
+    /// <param name="target">The target camera follows</param>
     public Cam2D(Game game, Vector2 position, Vector2? scale, float rotation, Vector2 offset, Node2D target) : base(game, position, scale, rotation)
     {
         Target = target;
@@ -64,22 +88,39 @@ public class Cam2D : Node2D
             _viewport = value;
         }
     }
-    
-    
+
+
+    /// <summary>
+    /// Helper function to set the limits of the camera, camera finalposition can't pass these limits
+    /// </summary>
+    /// <param name="left">left limit</param>
+    /// <param name="top">top limit</param>
+    /// <param name="right">right limit</param>
+    /// <param name="bottom">bottom limit</param>
     public void SetLimits(int left, int top, int right, int bottom)
     {
+        Debug.Assert(left <= right && top <= bottom, "Error, inside Cam2D, boundaries are incorrect (left needs to be <= right and top <= bottom)");
         LeftLimit = left;
         TopLimit = top;
         RightLimit = right;
         BottomLimit = bottom;
     }
 
+
+    
+    /// <inheritdoc/>
     public override void Update(float delta)
     {
         base.Update(delta);
         UpdateFinalPos();
     }
 
+
+    /// <summary>
+    /// Creates a Camera2D struct, which has Camera finalposition, camera offset, camera rotation and zoom.
+    /// (it's Raylib.Camera2D)
+    /// </summary>
+    /// <returns>the Raylib.Camera2D with all it's values set</returns>
     public Camera2D CreateCamera2D()
     {
         float rotation;
@@ -91,6 +132,12 @@ public class Cam2D : Node2D
         return camera2D;
     }
 
+
+    /// <summary>
+    /// Update the FinalPosition camera is set to. It considers target global position,
+    /// camera offset, and dragging camera to the center if the flag is set to true.
+    /// It also considers the DeadZone and its boundaries
+    /// </summary>
     private void UpdateFinalPos()
     {
         
@@ -116,17 +163,6 @@ public class Cam2D : Node2D
     // moves camera after the player only if it passed the dead zone
     //    private void handleDeadZone()
     //    {
-    //        if (target == null)
-    //        {
-    //            /*
-    //            System.gc();
-    //            if (weakRef.get() == null) {
-    //                System.out.println("Player has been garbage collected.");
-    //            } else {
-    //                System.out.println("Player is still referenced somewhere.");
-    //            } */
-    //            return;
-    //        }
     //        if (position.x - target.getPosition().x > deadZoneSize.x / 2)
     //            position.x = target.getPosition().x + deadZoneSize.x / 2;
     //        else if (position.x - target.getPosition().x < -deadZoneSize.x / 2)
@@ -137,11 +173,19 @@ public class Cam2D : Node2D
     //        else if (position.y - target.getPosition().y < -deadZoneSize.y / 2)
     //            position.y = target.getPosition().y - deadZoneSize.y / 2;
     //    }
+
+
+    /// <summary>
+    /// Moves camera after the player only if it passed the dead zone
+    /// </summary>
     private void HandleDeadZone()
     {
 
     }
 
+    /// <summary>
+    /// moves camera after the player only if Camera position is inside its limits
+    /// </summary>
     private void HandleBoundaries()
     {
         if (_finalPosition.X < LeftLimit)

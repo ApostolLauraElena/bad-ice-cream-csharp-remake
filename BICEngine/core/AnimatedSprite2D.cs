@@ -2,6 +2,13 @@
 using System.Numerics;
 
 namespace BICEngine.core;
+
+
+
+/// <summary>
+/// Sprite node that contains one or multiple textures to play for one or multiple animations.
+/// Each texture can have it's own part displayed on the screen.
+/// </summary>
 public class AnimatedSprite2D : Sprite2D
 {
 
@@ -10,6 +17,9 @@ public class AnimatedSprite2D : Sprite2D
     public readonly Signal AnimationLooped;
 
 
+    /// <summary>
+    /// General info related to an animation
+    /// </summary>
     public struct AnimationInfo
     {
         public readonly Vector2 FrameSize;
@@ -38,6 +48,13 @@ public class AnimatedSprite2D : Sprite2D
     private bool _isRunning = false;
 
 
+    /// <summary>
+    /// Inits signals.
+    /// </summary>
+    /// <param name="game">Reference to the game this node is part off</param>
+    /// <param name="position">Relative position</param>
+    /// <param name="scale">Relative scale</param>
+    /// <param name="rotation">Relative rotation</param>
     public AnimatedSprite2D(Game game, Vector2 position = default, Vector2? scale = null, float rotation = 0.0f) : base(game, position, scale, rotation)
     {
         AnimationChanged = new(this);
@@ -57,6 +74,16 @@ public class AnimatedSprite2D : Sprite2D
     public float DeafultPlayingSpeed { get; set; } = 1.0f;
 
 
+    /// <summary>
+    /// Adds a new animation. Can reuse the same texture or add a new one.
+    /// </summary>
+    /// <param name="animationId">Used to uniquely identify an animation</param>
+    /// <param name="texture">Texture used by this animation</param>
+    /// <param name="frameSize">The size of a frame for this animation</param>
+    /// <param name="animationRow">Fron which row does this animation start</param>
+    /// <param name="animationCollumn">From which collumn does this animation start</param>
+    /// <param name="framesNr">Nr of frames for this animation</param>
+    /// <param name="fps">How fast this animation will update it's frames. The final animation speed also considers PlayingSpeed</param>
     public void AddAnimation(int animationId, Texture2D texture, Vector2 frameSize, int animationRow, int animationCollumn, ushort framesNr, ushort fps)
     {
         ushort id = (ushort)_textures.Count;
@@ -72,6 +99,13 @@ public class AnimatedSprite2D : Sprite2D
         _animationInfo[animationId] = animInfo;
     }
 
+
+    /// <summary>
+    /// Play new animation or change speed of current animation
+    /// </summary>
+    /// <param name="animationId">Used to uniquely identify an animation</param>
+    /// <param name="customSpeed">If different than 0, sets PlayingSpeed to this value. If the value is negative, the animation will be played backwards. The final animation speed also considers AnimationInfo.FPS</param>
+    /// <param name="isLooping">If this is true, the animation will start again when it was supposed to end</param>
     public void Play(int animationId = -1, float customSpeed = 0.0f, bool isLooping = false)
     {
         bool animationChanged = false;
@@ -108,17 +142,26 @@ public class AnimatedSprite2D : Sprite2D
         }
     }
 
+    /// <summary>
+    /// Stops current animation playing
+    /// </summary>
     public void Stop()
     {
         _frameProgress = 0.0f;
         _isRunning = false;
     }
 
+    /// <summary>
+    /// Pauses current animation playing
+    /// </summary>
     public void Pause()
     {
         _isRunning = false;
     }
 
+    /// <summary>
+    /// Resumes current animation if it was paused or stopped
+    /// </summary>
     public void Continue()
     {
         _isRunning = true;
@@ -186,7 +229,7 @@ public class AnimatedSprite2D : Sprite2D
     /// Set frame and progress for the animation, the progress is related to the current frame and can be between 0 and 1
     /// (for example if the FPS for the current animation is set to 
     /// </summary>
-    /// <param name="frame"></param>
+    /// <param name="frame">Which frame should be set as current frame</param>
     /// <param name="progress">Progress is the % of the time spent on the current frame, can be between 0 and 1</param>
     public void SetFrameAndProgress(ushort frame, float progress = 0)
     {

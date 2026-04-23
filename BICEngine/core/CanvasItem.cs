@@ -1,5 +1,4 @@
 ﻿using BICEngine.core.render;
-using System.Reflection;
 
 namespace BICEngine.core;
 
@@ -16,7 +15,7 @@ public abstract class CanvasItem : Node
     public readonly Signal VisibilityChanged;
 
     // this value is added to ZIndex getter if TopLevel is true
-    private const int TopLevelPower = 1000000000;
+    private const int _topLevelPower = 1000000000;
 
     private bool _visible;
     private bool _visibleValue;
@@ -36,8 +35,8 @@ public abstract class CanvasItem : Node
     }
 
     /// <summary>
-    /// If it's set to true, the ZIndex will have it's value incremented by TopLevelPower.
-    /// Zindex is capped at TopLevelPower without TopLevel true so it works as intended
+    /// If it's set to true, the ZIndex will have it's value incremented by _topLevelPower.
+    /// Zindex is capped at _topLevelPower without TopLevel true so it works as intended
     /// </summary>
     public bool TopLevel { get; set; }
 
@@ -86,10 +85,10 @@ public abstract class CanvasItem : Node
     /// Nodes with higher ZIndex are drawn later.
     /// </summary>
     public int ZIndex {
-        get => TopLevel ? _zIndex + TopLevelPower : _zIndex;
+        get => TopLevel ? _zIndex + _topLevelPower : _zIndex;
         set
         {
-            _zIndex = Math.Clamp(value, 0, TopLevelPower - 1);
+            _zIndex = Math.Clamp(value, 0, _topLevelPower - 1);
         }
     }
 

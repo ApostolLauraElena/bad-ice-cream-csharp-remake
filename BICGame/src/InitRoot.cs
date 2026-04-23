@@ -7,10 +7,10 @@ using System.Numerics;
 
 namespace BICGame.src;
 
-public class InitRoot : IInitRoot
+public class InitRoot : IScene
 {
     public InitRoot() { }
-
+    
 
     // This is where u should test your own code, but don't push the changes of this class to Github
     public Node CreateScene(Game game)

@@ -8,6 +8,13 @@ using Raylib_cs;
 
 namespace BICEngine.core;
 
+
+/// <summary>
+/// Main class of the game
+/// Handles the window, Game state (paused/running), sequence order of events
+/// (First the input updates, then the game updates, then the game draws, then the game removes some nodes
+/// from the scene that were set to be freed at the end of frame
+/// </summary>
 public class Game
 {
 
@@ -20,7 +27,12 @@ public class Game
     private readonly UnorderedList<Control> _controlListeners = [];
     private readonly List<Viewport2D> _viewports = [];
 
-    public Game(string assetsPath, IInitRoot initRoot)
+    /// <summary>
+    /// Inits window, AssetManagerm and creates the root scene
+    /// </summary>
+    /// <param name="assetsPath">Path to textures of the game (can be relative or absolute)</param>
+    /// <param name="initRoot">Root scene</param>
+    public Game(string assetsPath, IScene initRoot)
     {
         Paused = false;
 
@@ -36,7 +48,9 @@ public class Game
 
     public Viewport2D Root { get; private set; }
 
-
+    /// <summary>
+    /// Runs the game, handles input update, game update, draw, and freeing nodes at the end of frame
+    /// </summary>
     public void Run()
     {
         while (!Raylib.WindowShouldClose())
@@ -51,17 +65,29 @@ public class Game
         AssetManager.Dispose();
     }
 
+    /// <summary>
+    /// Adds node to a queue. All nodes of this queue will be removed from the sceneTree at the end of frame.
+    /// </summary>
+    /// <param name="node">Node to be removed</param>
     public void PendFree(Node node)
     {
         _pengingFree.Enqueue(node);
     }
 
+    /// <summary>
+    /// Update Root Scene
+    /// </summary>
+    /// <param name="delta">Time elapsed since the last Update call</param>
     private void Update(float delta)
     {
         Root.UpdateTree(delta);
         Root.UpdatePhysicsProcessTree(delta);
     }
 
+    /// <summary>
+    /// Removes all the nodes from sceneTree that were set to be removed at the end of frame.
+    /// See PendFree for more details.
+    /// </summary>
     private void FreeQueue()
     {
         while (_pengingFree.Count > 0)
@@ -72,14 +98,9 @@ public class Game
         // TODO: normal logic
     }
 
-    internal void AddInputListener(Node node)
-    {
-        if (node is Control control)
-            _controlListeners.Add(control);
-        else if (node is IUnhandledInput unhandledInput)
-            _unhandledInputListeners.Add(unhandledInput);
-    }
-
+    /// <summary>
+    /// Draws the entire root scene on the screen
+    /// </summary>
     internal void Draw()
     {
         _viewports.Add(Root);
@@ -101,10 +122,27 @@ public class Game
         _viewports.Clear();
     }
 
+    /// <summary>
+    /// Adds a viewport reference to the Game.
+    /// This is done automatically inside Viewport2D.
+    /// </summary>
+    /// <param name="viewport2D">Class for rendering some nodes on a specific texture.</param>
     internal void AddViewport(Viewport2D viewport2D)
     {
         _viewports.Add(viewport2D);
     }
+
+
+    // Functions from here might move to a viewport later
+
+    internal void AddInputListener(Node node)
+    {
+        if (node is Control control)
+            _controlListeners.Add(control);
+        else if (node is IUnhandledInput unhandledInput)
+            _unhandledInputListeners.Add(unhandledInput);
+    }
+
 
     private void PopulateInputListeners(Node node)
     {

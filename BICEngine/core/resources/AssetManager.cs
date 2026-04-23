@@ -1,6 +1,10 @@
 ﻿using Raylib_cs;
 namespace BICEngine.core.resources;
 
+
+/// <summary>
+/// Handles loading textures only once from disk to RAM and GPU memory
+/// </summary>
 public static class AssetManager
 {
 
@@ -9,12 +13,19 @@ public static class AssetManager
     private static Texture2D _errorTexture;
 
 
+    /// <summary>
+    /// Sets path to textures
+    /// </summary>
+    /// <param name="assetsPath">Path to textures</param>
     public static void Init(string assetsPath)
     {
         _errorTexture = GetErrorTexture();
         _absolutePath = assetsPath;
     }
 
+    /// <summary>
+    /// Called when the Game is closed, removes all textures data from RAM and GPU
+    /// </summary>
     public static void Dispose()
     {
         foreach (Texture2D texture in _textures.Values)
@@ -22,7 +33,14 @@ public static class AssetManager
         _textures.Clear();
         Raylib.UnloadTexture(_errorTexture);
     }
-        
+    
+
+    /// <summary>
+    /// Loads texture to RAM and GPU only once. If the texture was already loaded, returns a reference to
+    /// the loaded texture.
+    /// </summary>
+    /// <param name="relativePath">Path to the texture, relative to AssetManager path</param>
+    /// <returns>the texture loaded or a placeholder texture to represent an error to loading</returns>
     public static Texture2D LoadTexture(string relativePath)
     {
         string texturePath = Path.Combine(_absolutePath, relativePath);
@@ -41,6 +59,11 @@ public static class AssetManager
         }
     }
 
+    /// <summary>
+    /// Loads texture to RAM and GPU only once. If the texture was already loaded, returns a reference to
+    /// the loaded texture.
+    /// </summary>
+    /// <param name="relativePath">relative path to the texture to unload, the path is relative to the AssetManager.assetsPath initialized on AssetManager.Init</param>
     public static void UnloadTexture(string relativePath)
     {
         string texturePath = Path.Combine(_absolutePath, relativePath);
@@ -51,6 +74,10 @@ public static class AssetManager
         }
     }
 
+    /// <summary>
+    /// Used to represent an error to LoadTexture 
+    /// </summary>
+    /// <returns>a 2x2 Magenta texture</returns>
     public static Texture2D GetErrorTexture()
     {
         Image image = Raylib.GenImageColor(2, 2, Color.Magenta);

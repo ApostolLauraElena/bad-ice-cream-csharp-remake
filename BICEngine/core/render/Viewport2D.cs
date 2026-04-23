@@ -5,6 +5,11 @@ namespace BICEngine.core.render;
 
 
 // TODO: implement culling for DrawCommand (only add items to _ySort and _zMap that are visible on screen)
+
+
+/// <summary>
+/// A specific view to be drawn on instead of drawing directly to the window
+/// </summary>
 public class Viewport2D : Node2D, IComparable
 {
     public readonly ushort MaxYSortValue;
@@ -18,6 +23,14 @@ public class Viewport2D : Node2D, IComparable
     private readonly List<List<DrawCommand>> _ySort;
 
 
+    /// <summary>
+    /// Inits Viewport
+    /// </summary>
+    /// <param name="game">Reference to the game this node is part off</param>
+    /// <param name="maxYSortValue">how big the ysort array should be</param>
+    /// <param name="zIndexForYSort">on which zindex it happens the y sorting</param>
+    /// <param name="width">width of the viewport</param>
+    /// <param name="height">height of the viewport</param>
     public Viewport2D(Game game, ushort maxYSortValue, int zIndexForYSort, int width, int height) : base(game)
     {
         MaxYSortValue = maxYSortValue;
@@ -30,7 +43,27 @@ public class Viewport2D : Node2D, IComparable
         RenderTexture = Raylib.LoadRenderTexture(width, height);
         SourceRect = new(0, 0, width, height);
         CamTarget = new(game);
-        //Scale = new(0.5f, 1);
+    }
+
+    /// <summary>
+    /// Inits Viewport
+    /// </summary>
+    /// <param name="game">Reference to the game this node is part off</param>
+    /// <param name="zIndexForYSort">on which zindex it happens the y sorting</param>
+    /// <param name="width">width of the viewport</param>
+    /// <param name="height">height of the viewport</param>
+    public Viewport2D(Game game, int zIndexForYSort, int width, int height) : base(game)
+    {
+        MaxYSortValue = (ushort)height;
+        _ySort = new(height + 1);
+        for (int i = 0; i <= MaxYSortValue; ++i)
+            _ySort.Add([]);
+        _zIndexForYSort = zIndexForYSort;
+        _zMap[zIndexForYSort] = [];
+        Painter = new(this);
+        RenderTexture = Raylib.LoadRenderTexture(width, height);
+        SourceRect = new(0, 0, width, height);
+        CamTarget = new(game);
     }
 
     public Rectangle SourceRect { get; set; }
@@ -50,6 +83,7 @@ public class Viewport2D : Node2D, IComparable
 
     public int LevelInTree { get; private set; } = 0;
 
+    /// <inheritdoc/>
     public int CompareTo(Object? other)
     {
         if (other is Viewport2D otherViewport)
@@ -57,24 +91,38 @@ public class Viewport2D : Node2D, IComparable
         return 0;
     }
 
+    /// <inheritdoc/>
     public override void Update(float delta)
     {
         base.Update(delta);
-        //Scale += new Vector2(1, 0) * delta * 0.01f;
         UpdateSourceRectAndOrigin();
         UpdateDestRectAndOrigin();
     }
 
+
+    /// <inheritdoc/>
     protected override void Draw(Painter painter)
     {
         painter.DrawTexturePro(RenderTexture.Texture, SourceRect, DestRect, new(0, 0), GlobalRotation * 180 / MathF.PI, Color.White);
     }
 
+    /// <summary>
+    /// Draw the viewport texture the moment this function is called.
+    /// It is used automatically by the main viewport to draw the entire world on screen
+    /// </summary>
     internal void DrawNow()
     {
         Raylib.DrawTexturePro(RenderTexture.Texture, SourceRect, DestRect, new(0, 0), GlobalRotation * 180 / MathF.PI, Color.White);
     }
 
+
+    /// <summary>
+    /// Saves all drawing data internally to be drawn later
+    /// It goes trough the entire node tree
+    /// </summary>
+    /// <param name="node">Starting node</param>
+    /// <param name="painter">Class that saves drawing data in a struct to be drawn later</param>
+    /// <param name="level">which level is this viewport on (basically counts how many viewports this node has as grand parents)</param>
     internal void DrawTree(Node node, Painter painter, int level)
     {
         if (node is CanvasItem canv)
@@ -86,21 +134,25 @@ public class Viewport2D : Node2D, IComparable
             viewport2D.LevelInTree = level + 1;
             if (Node.IsValid(ref viewport2D._viewportTarget))
             {
-                for (int i = viewport2D._viewportTarget!.GetChildCount() - 1; i >= 0; --i)
+                for (int i = 0; i < viewport2D._viewportTarget!.GetChildCount(); ++i)
                     DrawTree(viewport2D._viewportTarget!.GetChild(i), viewport2D.Painter, level + 1);
             }
             else
             {
-                for (int i = node.GetChildCount() - 1; i >= 0; --i)
+                for (int i = 0; i < node.GetChildCount(); ++i)
                     DrawTree(node.GetChild(i), viewport2D.Painter, level + 1);
             }
             Game.AddViewport(viewport2D);
         }
         else
-            for (int i = node.GetChildCount() - 1; i >= 0; --i)
+            for (int i = 0; i < node.GetChildCount(); ++i)
                 DrawTree(node.GetChild(i), painter, level);
     }
 
+    /// <summary>
+    /// Saves a drawing command to be sorted later
+    /// </summary>
+    /// <param name="command">Drawing command to be saved</param>
     internal void AddDrawCommand(DrawCommand command)
     {
         // The Y sort is applied only to the nodes with Z sort equal to _zIndexForYSort
@@ -120,6 +172,10 @@ public class Viewport2D : Node2D, IComparable
         }
     }
 
+    /// <summary>
+    /// Draws the entire viewport on a texture, to draw the viewport on screen,
+    /// DrawNow needs to be called by the root viewport
+    /// </summary>
     internal void ExecuteCommands()
     {
 
@@ -139,6 +195,9 @@ public class Viewport2D : Node2D, IComparable
         Raylib.EndTextureMode();
     }
 
+    /// <summary>
+    /// Clear the old drawing commands
+    /// </summary>
     internal void ClearCommands()
     {
         foreach (List<DrawCommand> yCommandList in _ySort)
@@ -147,6 +206,10 @@ public class Viewport2D : Node2D, IComparable
             commandList.Clear();
     }
 
+    /// <summary>
+    /// Specifies which viewport draws on this viewport, usually the viewport will draw on itself
+    /// </summary>
+    /// <param name="viewport">Viewport to draw on</param>
     private void ExecuteCommandsFor(Viewport2D viewport)
     {
         foreach (var (key, commandList) in viewport._zMap)
@@ -165,6 +228,10 @@ public class Viewport2D : Node2D, IComparable
         }
     }
 
+    /// <summary>
+    /// Draws from the command data on the screen when this function is called
+    /// </summary>
+    /// <param name="command">command data to be drawn</param>
     private void ExecuteCommand(DrawCommand command)
     {
         switch (command.Type)
@@ -192,11 +259,17 @@ public class Viewport2D : Node2D, IComparable
         }
     }
 
+    /// <summary>
+    /// Update where the viewport will be drawn
+    /// </summary>
     private void UpdateDestRectAndOrigin()
     {
         DestRect = new(GlobalPosition.X, GlobalPosition.Y, RenderTexture.Texture.Width * GlobalScale.X, RenderTexture.Texture.Height * GlobalScale.Y);
     }
 
+    /// <summary>
+    /// Update which part of the viewport is used for drawing
+    /// </summary>
     private void UpdateSourceRectAndOrigin()
     {
         SourceRect = new(0, 0, RenderTexture.Texture.Width, -RenderTexture.Texture.Height);

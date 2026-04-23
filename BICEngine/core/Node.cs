@@ -13,7 +13,13 @@ namespace BICEngine.core;
 /// </summary>
 public class Node : GObject
 {
-
+    /// <summary>
+    /// Checks if a Node is null or already freed.
+    /// If the node is already freed, sets the instance to null.
+    /// </summary>
+    /// <typeparam name="T">Specific Node class</typeparam>
+    /// <param name="node">Node instance</param>
+    /// <returns>Returns true if the node isn't null and isn't freed, otherwise returns false</returns>
     public static bool IsValid<T>(ref T? node) where T : Node
     {
         if (node != null && node.IsFreed)
