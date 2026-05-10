@@ -17,8 +17,8 @@ namespace BICGame.src.map
         private int[,] _layer1Data;
         private Dictionary<int, Tile> _layer1Nodes = new Dictionary<int, Tile>();
 
-        private Dictionary<int, Zid> _layer2Nodes = new Dictionary<int, Zid>();
-
+        private Dictionary<int, Node2D> _layer2Nodes = new Dictionary<int, Node2D>();
+        private Dictionary<int, Node2D> _layer3Nodes = new Dictionary<int, Node2D>();
         private Dictionary<int, Campfire> _layer4Nodes = new Dictionary<int, Campfire>();
 
         public int Width { get; private set; }
@@ -38,8 +38,47 @@ namespace BICGame.src.map
         /// <param name="x"></param>
         /// <param name="y"></param>
         /// <returns></returns>
+        public Tile GetLayer1Tile(int x, int y)
+        {
+            if (_layer1Nodes.TryGetValue(GetKey(x, y), out Tile tile)) return tile;
+            return null;
+        }
+
+        public Node2D GetLayer2Node(int x, int y)
+        {
+            if (_layer2Nodes.TryGetValue(GetKey(x, y), out Node2D node)) return node;
+            return null;
+        }
+
+        public Node2D GetLayer3Node(int x, int y)
+        {
+            if (_layer3Nodes.TryGetValue(GetKey(x, y), out Node2D node)) return node;
+            return null;
+        }
+
+        public Campfire GetLayer4Node(int x, int y)
+        {
+            if (_layer4Nodes.TryGetValue(GetKey(x, y), out Campfire fire)) return fire;
+            return null;
+        }
+
+        /// <summary> Converts 2D grid coordinates to a unique 1D dictionary key. </summary>
         public int GetKey(int x, int y) => x + (y * Width);
 
+        public void SetNodeOnLayer(int layer, int x, int y, Node2D node)
+        {
+            int key = GetKey(x, y);
+            if (layer == 2) _layer2Nodes[key] = node;
+            else if (layer == 3) _layer3Nodes[key] = node;
+        }
+
+        /// <summary> Removes an entity from a specific coordinate (used when moving). </summary>
+        public void ClearNodeFromLayer(int layer, int x, int y)
+        {
+            int key = GetKey(x, y);
+            if (layer == 2) _layer2Nodes.Remove(key);
+            else if (layer == 3) _layer3Nodes.Remove(key);
+        }
 
         public void InitializeMap()
         {
@@ -120,10 +159,8 @@ namespace BICGame.src.map
 
             if (_layer2Nodes.ContainsKey(key))
             {
-                Zid zidVechi = _layer2Nodes[key];
-
-             
-                this.Game.PendFree(zidVechi);
+                Node2D nodeVechi = _layer2Nodes[key];
+                this.Game.PendFree(nodeVechi);
             }
 
             _layer2Nodes[key] = zid;
