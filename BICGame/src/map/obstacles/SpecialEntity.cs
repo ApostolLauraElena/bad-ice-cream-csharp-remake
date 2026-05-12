@@ -1,0 +1,26 @@
+﻿using BICEngine;
+using BICEngine.core;
+using System;
+using System.Collections.Generic;
+using System.Numerics;
+using System.Text;
+
+namespace BICGame.src.map.obstacles
+{
+    /// <summary> Base class for large or complex entities that occupy multiple tiles. </summary>
+    public class SpecialEntity : Node2D
+    {
+        /// <summary> Individual wall components that make up this large entity. </summary>
+        protected List<Zid> components = new List<Zid>();
+
+        /// <summary> Optional animation for the entity. </summary>
+        protected AnimatedSprite2D animatedSprite;
+
+        public SpecialEntity(Game game) : base(game, new Vector2(0, 0), new Vector2(1, 1), 0f)
+        {
+        }
+
+        /// <summary> Access to all components for grid registration. </summary>
+        public List<Zid> GetComponents() => components;
+    }
+}
