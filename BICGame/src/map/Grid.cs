@@ -1,10 +1,8 @@
-﻿using BICEngine;
-using BICEngine.core;
+﻿using BICEngine.core;
+using BICGame.src.characters.fruits;
 using BICGame.src.map.effects;
 using BICGame.src.map.obstacles;
 using BICGame.src.map.tiles;
-using System;
-using System.Collections.Generic;
 using System.Numerics;
 
 namespace BICGame.src.map
@@ -18,7 +16,7 @@ namespace BICGame.src.map
         private Dictionary<int, Tile> _layer1Nodes = new Dictionary<int, Tile>();
 
         private Dictionary<int, Node2D> _layer2Nodes = new Dictionary<int, Node2D>();
-        private Dictionary<int, Node2D> _layer3Nodes = new Dictionary<int, Node2D>();
+        private Dictionary<int, Fruit> _layer3Nodes = new Dictionary<int, Fruit>();
         private Dictionary<int, Campfire> _layer4Nodes = new Dictionary<int, Campfire>();
 
         public int Width { get; private set; }
@@ -38,27 +36,27 @@ namespace BICGame.src.map
         /// <param name="x"></param>
         /// <param name="y"></param>
         /// <returns></returns>
-        public Tile GetLayer1Tile(int x, int y)
+        public Tile? GetLayer1Tile(int x, int y)
         {
-            if (_layer1Nodes.TryGetValue(GetKey(x, y), out Tile tile)) return tile;
+            if (_layer1Nodes.TryGetValue(GetKey(x, y), out Tile? tile)) return tile;
             return null;
         }
 
-        public Node2D GetLayer2Node(int x, int y)
+        public Node2D? GetLayer2Node(int x, int y)
         {
-            if (_layer2Nodes.TryGetValue(GetKey(x, y), out Node2D node)) return node;
+            if (_layer2Nodes.TryGetValue(GetKey(x, y), out Node2D? node)) return node;
             return null;
         }
 
-        public Node2D GetLayer3Node(int x, int y)
+        public Fruit? GetLayer3Node(int x, int y)
         {
-            if (_layer3Nodes.TryGetValue(GetKey(x, y), out Node2D node)) return node;
+            if (_layer3Nodes.TryGetValue(GetKey(x, y), out Fruit? node)) return node;
             return null;
         }
 
-        public Campfire GetLayer4Node(int x, int y)
+        public Campfire? GetLayer4Node(int x, int y)
         {
-            if (_layer4Nodes.TryGetValue(GetKey(x, y), out Campfire fire)) return fire;
+            if (_layer4Nodes.TryGetValue(GetKey(x, y), out Campfire? fire)) return fire;
             return null;
         }
 
@@ -69,7 +67,7 @@ namespace BICGame.src.map
         {
             int key = GetKey(x, y);
             if (layer == 2) _layer2Nodes[key] = node;
-            else if (layer == 3) _layer3Nodes[key] = node;
+            else if (layer == 3) _layer3Nodes[key] = (Fruit)node;
         }
 
         /// <summary> Removes an entity from a specific coordinate (used when moving). </summary>
@@ -160,7 +158,7 @@ namespace BICGame.src.map
             if (_layer2Nodes.ContainsKey(key))
             {
                 Node2D nodeVechi = _layer2Nodes[key];
-                this.Game.PendFree(nodeVechi);
+                nodeVechi.QueueFree();
             }
 
             _layer2Nodes[key] = zid;

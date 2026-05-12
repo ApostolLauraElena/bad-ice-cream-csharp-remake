@@ -14,7 +14,7 @@ namespace BICGame.src.map.obstacles
         protected List<Zid> components = new List<Zid>();
 
         /// <summary> Optional animation for the entity. </summary>
-        protected AnimatedSprite2D animatedSprite;
+        protected AnimatedSprite2D? animatedSprite;
 
         public SpecialEntity(Game game) : base(game, new Vector2(0, 0), new Vector2(1, 1), 0f)
         {

@@ -2,7 +2,6 @@
 using BICEngine.core;
 using BICEngine.core.resources;
 using System.Numerics;
-using BICEngine;
 
 namespace BICGame.src.map.tiles
 {

@@ -12,7 +12,7 @@ namespace BICGame.src.map.tiles
         /// <summary>
         /// Reference to the paired teleport destination.
         /// </summary>
-        public TeleportTile TargetTeleport { get; set; }
+        public TeleportTile? TargetTeleport { get; set; }
 
         public TeleportTile(Game game) : base(game, 6, "teleport_tile.png")
         {

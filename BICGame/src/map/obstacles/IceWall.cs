@@ -23,7 +23,7 @@ namespace BICGame.src.map.obstacles
         {
             this.HasCollision = false;
             // Marks the node to be removed safely at the end of the frame
-            this.Game.PendFree(this);
+            QueueFree();
         }
     }
 }
