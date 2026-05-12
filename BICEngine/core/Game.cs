@@ -69,7 +69,7 @@ public class Game
     /// Adds node to a queue. All nodes of this queue will be removed from the sceneTree at the end of frame.
     /// </summary>
     /// <param name="node">Node to be removed</param>
-    public void PendFree(Node node)
+    internal void PendFree(Node node)
     {
         _pengingFree.Enqueue(node);
     }
