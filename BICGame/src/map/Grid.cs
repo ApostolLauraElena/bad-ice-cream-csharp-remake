@@ -99,6 +99,8 @@ namespace BICGame.src.map
             }
 
             GenerateLayer1Visuals();
+
+            DisableYSortRecursive(this);
         }
 
 
@@ -156,6 +158,8 @@ namespace BICGame.src.map
         {
             int key = GetKey(x, y);
             zid.Position = new Vector2(x * TILE_SIZE, y * TILE_SIZE);
+
+            DisableYSortRecursive(zid);
 
             if (_layer2Nodes.ContainsKey(key))
             {
@@ -254,6 +258,24 @@ namespace BICGame.src.map
                 }
             }
             return false;
+        }
+        /// <summary>
+        /// Nodul curent
+        /// </summary>
+        /// <param name="current"></param>
+        private void DisableYSortRecursive(Node current)
+        {
+            // Daca nodul este de tip Node2D, ii oprim YSort-ul
+            if (current is Node2D node2d)
+            {
+                node2d.InheritYSortValue = false;
+            }
+
+            // Parcurgem absolut toti copiii acestui nod (inclusiv Sprite-urile din interior)
+            for (int i = 0; i < current.GetChildCount(); i++)
+            {
+                DisableYSortRecursive(current.GetChild(i));
+            }
         }
     }
 }

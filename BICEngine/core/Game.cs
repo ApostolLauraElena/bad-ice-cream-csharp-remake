@@ -108,6 +108,8 @@ public class Game
         {
             Root.DrawTree(Root.GetChild(0), Root.Painter, 0);
             _viewports.OrderBy(v => v).ToList();
+            
+            
 
             for(int i = _viewports.Count - 1; i >= 0; --i)
                 _viewports[i].ExecuteCommands();

@@ -1,4 +1,4 @@
-﻿using BICEngine.core;
+using BICEngine.core;
 using BICEngine.core.resources;
 using BICEngine.core.systems;
 using Raylib_cs;
@@ -6,8 +6,14 @@ using System.Numerics;
 
 namespace BICGame.src.characters;
 
+/// @brief Configurare concretă pentru al doilea jucător, folosind tastele săgeți.
 public class Player2Example : Player
 {
+    /// @brief Inițializează al doilea jucător, animațiile și maparea input-ului.
+    /// @param game Instanța jocului.
+    /// @param position Poziția inițială în lume.
+    /// @param scale Scala inițială a jucătorului.
+    /// @param rotation Rotația inițială a jucătorului.
     public Player2Example(Game game, Vector2 position = default, Vector2? scale = null, float rotation = 0.0f) : base(game, position, scale, rotation)
     {
         Texture2D moveTexture = AssetManager.LoadTexture("character_1-8.png");

@@ -8,9 +8,10 @@ using System;
 using System.Numerics;
 namespace BICGame.src.characters;
 
-
+/// @brief Personaj controlabil care se deplasează pe grid și poate folosi abilitatea de gheață.
 public class Player : Character, IUnhandledInput
 {
+    /// @brief Tastele direcționale urmărite pentru deplasarea jucătorului.
     protected enum KeyValues
     {
         Up,
@@ -19,6 +20,7 @@ public class Player : Character, IUnhandledInput
         Right,
     }
 
+    /// @brief Identificatorii animațiilor folosite de jucător.
     protected enum AnimationNames
     {
         MoveLeft,
@@ -28,6 +30,7 @@ public class Player : Character, IUnhandledInput
         Idle
     }
 
+    /// @brief Stările principale ale jucătorului.
     protected enum State
     {
         Move,
@@ -48,23 +51,31 @@ public class Player : Character, IUnhandledInput
 
     public Grid MapReference { get; set; }
 
+    /// @brief Inițializează jucătorul, animația și valorile de randare.
+    /// @param game Instanța jocului.
+    /// @param position Poziția inițială în lume.
+    /// @param scale Scala inițială a jucătorului.
+    /// @param rotation Rotația inițială a jucătorului.
     public Player(Game game, Vector2 position = default, Vector2? scale = null, float rotation = 0.0f) : base(game, position, scale, rotation)
     {
         speed = 150;
         _animation = new(game);
         AddChild(_animation);
 
-        this.ZIndex = 100;
-        _animation.ZIndex = 100;
+        this.ZIndex = 1;
+        _animation.ZIndex = 1;
+        _animation.InheritYSortValue = true;
 
     }
 
+    /// @brief Așază jucătorul pe grid după intrarea în scenă.
     protected override void Ready()
     {
         base.Ready();
         SnapToGrid();
     }
 
+    /// @brief Aliniază poziția jucătorului la cea mai apropiată celulă din grid.
     private void SnapToGrid()
     {
         float snappedX = (float)Math.Round(Position.X / Grid.TILE_SIZE) * Grid.TILE_SIZE;
@@ -74,6 +85,8 @@ public class Player : Character, IUnhandledInput
     }
 
 
+    /// @brief Actualizează deplasarea, starea și animația jucătorului.
+    /// @param delta Timpul scurs de la ultimul frame.
     public override void Update(float delta)
     {
         base.Update(delta);
@@ -120,6 +133,9 @@ public class Player : Character, IUnhandledInput
         UpdateAnimation();
     }
 
+    /// @brief Procesează input-ul neconsumat pentru deplasare și abilitatea de gheață.
+    /// @param iEvent Evenimentul de input primit de motor.
+    /// @return True dacă evenimentul a fost consumat, altfel false.
     public bool UnhandledInput(InputEvent iEvent)
     {
 
@@ -176,6 +192,7 @@ public class Player : Character, IUnhandledInput
         return false;
     }
 
+    /// @brief Încearcă să folosească abilitatea de gheață în direcția curentă.
     private void TryUseIceAbility()
     {
         if (_state == State.Died || MapReference == null)
@@ -194,6 +211,7 @@ public class Player : Character, IUnhandledInput
         ExecuteIceAbility();
     }
 
+    /// @brief Creează sau distruge pereți de gheață pe linia din fața jucătorului.
     private void ExecuteIceAbility()
     {
         int startX = (int)Math.Round(Position.X / Grid.TILE_SIZE);
@@ -237,13 +255,14 @@ public class Player : Character, IUnhandledInput
                 {
                     break;
                 }
-            }
+            } 
 
             currentX += (int)_lastDirection.X;
             currentY += (int)_lastDirection.Y;
         }
     }
 
+    /// @brief Selectează animația potrivită în funcție de ultima direcție de mișcare.
     private void UpdateAnimation()
     {
         float animSpeed = (_state == State.Move) ? (speed / 150.0f) : 0f;
@@ -254,6 +273,8 @@ public class Player : Character, IUnhandledInput
         else if (_lastDirection.X == -1) _animation.Play((int)AnimationNames.MoveLeft, animSpeed, true);
     }
 
+    /// @brief Scoate o tastă din lista de taste active.
+    /// @param keyVal Tasta care a fost eliberată.
     private void KeyReleased(KeyValues keyVal)
     {
         for (int i = _keysActive.Count - 1; i >= 0; --i)
@@ -261,6 +282,7 @@ public class Player : Character, IUnhandledInput
                 _keysActive.RemoveAt(i);
     }
 
+    /// @brief Calculează direcția curentă pe baza ultimei taste active.
     private void CalculateDirection()
     {
         _direction = _keysActive.Count == 0 ? Vector2.Zero : _keysActive.Last() switch
