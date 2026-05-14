@@ -6,7 +6,7 @@ using System.Numerics;
 
 namespace BICGame.src.characters;
 
-public class Player2Example : PlayerExample
+public class Player2Example : Player
 {
     public Player2Example(Game game, Vector2 position = default, Vector2? scale = null, float rotation = 0.0f) : base(game, position, scale, rotation)
     {

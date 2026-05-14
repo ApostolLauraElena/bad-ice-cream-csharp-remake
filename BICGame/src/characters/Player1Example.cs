@@ -6,7 +6,7 @@ using System.Numerics;
 
 namespace BICGame.src.characters;
 
-public class Player1Example : PlayerExample
+public class Player1Example : Player
 {
     public Player1Example(Game game, Vector2 position = default, Vector2? scale = null, float rotation = 0.0f) : base(game, position, scale, rotation)
     {
@@ -23,6 +23,8 @@ public class Player1Example : PlayerExample
         _moveUp = ActionNames.MoveUp1;
         _moveDown = ActionNames.MoveDown1;
         _useIceAbility = ActionNames.UseIceAbility1;
+
+        this.ZIndex = 10;
 
         InputMap.AddAction(_moveLeft, new(KeyboardKey.A));
         InputMap.AddAction(_moveRight, new(KeyboardKey.D));
