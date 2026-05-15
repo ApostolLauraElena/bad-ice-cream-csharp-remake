@@ -1,4 +1,5 @@
 ﻿using BICEngine.core;
+using BICGame.src.characters;
 using BICGame.src.characters.fruits;
 using BICGame.src.map.effects;
 using BICGame.src.map.obstacles;
@@ -21,6 +22,7 @@ namespace BICGame.src.map
 
         public int Width { get; private set; }
         public int Height { get; private set; }
+        public List<Character> ActiveCharacters { get; private set; } = new List<Character>();
 
         public Grid(Game game, int width, int height)
             : base(game, new Vector2(0, 0), new Vector2(1, 1), 0f)
@@ -97,6 +99,8 @@ namespace BICGame.src.map
             }
 
             GenerateLayer1Visuals();
+
+            DisableYSortRecursive(this);
         }
 
 
@@ -154,6 +158,8 @@ namespace BICGame.src.map
         {
             int key = GetKey(x, y);
             zid.Position = new Vector2(x * TILE_SIZE, y * TILE_SIZE);
+
+            DisableYSortRecursive(zid);
 
             if (_layer2Nodes.ContainsKey(key))
             {
@@ -224,6 +230,52 @@ namespace BICGame.src.map
             fire.Position = new Vector2(x * TILE_SIZE, y * TILE_SIZE);
             _layer4Nodes[GetKey(x, y)] = fire;
             this.AddChild(fire);
+        }
+
+        /// <summary>
+        /// Inregistreaza un personaj cand e creeat.
+        /// </summary>
+        public void AddCharacter(Character character)
+        {
+            ActiveCharacters.Add(character);
+            //this.AddChild(character);
+        }
+
+        /// <summary>
+        /// Verifica daca un personaj se afla in celula (x, y) a gridului.
+        /// </summary>
+        public bool IsCharacterAt(int x, int y)
+        {
+            foreach (var character in ActiveCharacters)
+            {
+                // Aflam pe ce celula din Grid se suprapune centrul/pozitia caracterului
+                int charGridX = (int)(character.GlobalPosition.X / TILE_SIZE);
+                int charGridY = (int)(character.GlobalPosition.Y / TILE_SIZE);
+
+                if (charGridX == x && charGridY == y)
+                {
+                    return true; // Am gasit un personaj fix pe celula asta
+                }
+            }
+            return false;
+        }
+        /// <summary>
+        /// Nodul curent
+        /// </summary>
+        /// <param name="current"></param>
+        private void DisableYSortRecursive(Node current)
+        {
+            // Daca nodul este de tip Node2D, ii oprim YSort-ul
+            if (current is Node2D node2d)
+            {
+                node2d.InheritYSortValue = false;
+            }
+
+            // Parcurgem absolut toti copiii acestui nod (inclusiv Sprite-urile din interior)
+            for (int i = 0; i < current.GetChildCount(); i++)
+            {
+                DisableYSortRecursive(current.GetChild(i));
+            }
         }
     }
 }

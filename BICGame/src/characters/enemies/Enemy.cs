@@ -9,7 +9,7 @@ namespace BICGame.src.characters.enemies;
 /// <summary>
 /// Base class for all enemies in the game. Handles basic setup, animations, and collision with the player.
 /// </summary>
-public class Enemy : Node2D
+public class Enemy : Character
 {
     protected float speed = 100f;
     protected AnimatedSprite2D _animation;
