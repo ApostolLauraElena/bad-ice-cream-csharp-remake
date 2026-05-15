@@ -16,8 +16,16 @@ namespace BICEngine.core.controls;
 public class Control : CanvasItem
 {
 
-    private bool _isLocalTransformChanged = false;
+    public enum MouseFilterOption
+    {
+        Stop,
+        Pass,
+        Ignore
+    }
 
+    // Transform
+    private bool _isLocalTransformChanged = false;
+    private Vector2 _size;
     private Vector2 _position;
     private float _rotation;
     private Vector2 _scale;
@@ -30,11 +38,37 @@ public class Control : CanvasItem
 
     }
 
-    public float AnchorLeft { get; set; }
-    public float AnchorRight { get; set; }
-    public float AnchorBottom { get; set; }
-    public float AnchorTop { get; set; }
-    public Vector2 CustomMinumumSize { get; set; }
+
+    public Theme? Theme { get; set; }
+
+
+    // Layout
+    public Vector2 CustomMinimumSize { get; set; }
+
+
+    public Vector2 Size
+    {
+        get => _size;
+        set
+        {
+            if (value.X < CustomMinimumSize.X)
+                _size.X = CustomMinimumSize.X;
+            else
+                _size.X = value.X;
+
+
+            if (value.Y < CustomMinimumSize.Y)
+                _size.Y = CustomMinimumSize.Y;
+            else
+                _size.Y = value.Y;
+        }
+    }
+
+    // Mouse
+    public MouseFilterOption MouseFilter { set; get; } = MouseFilterOption.Stop;
+
+
+
 
 
     /// <summary>
@@ -76,6 +110,9 @@ public class Control : CanvasItem
         }
     }
 
+    public Vector2 Offset { get; set; }
+
+
     /// <summary>
     /// GlobalPosition is the actual position of the node on screen.
     /// It works by adding the GlobalPosition of it's parent with the relative position of this node.
@@ -106,19 +143,6 @@ public class Control : CanvasItem
         }
         for (int i = 0; i < _children.Count; ++i)
             _children[i].UpdateTree(delta);
-    }
-
-    /// <summary>
-    /// Invokes Draw if 
-    /// </summary>
-    /// <param name="painter">Class that saves drawing data in a struct to be drawn later</param>
-    internal override void InvokeDraw(Painter painter)
-    {
-        if (VisibleValue)
-        {
-            painter.InitParams(ZIndex, GetYSortValue());
-            Draw(painter);
-        }
     }
 
     protected void DrawOrigin(Painter painter)
@@ -152,26 +176,44 @@ public class Control : CanvasItem
     }
 
 
-
-    // public bool ClipContents { get; set; }
-    // public FocusBehaviorRecursive focus_behavior_recursive { get; set; }
-    // public FocusMode focus_mode { get; set; }
-    /*
-    NodePath focus_neighbor_bottom NodePath("")
-    NodePath focus_neighbor_left NodePath("")
-    NodePath focus_neighbor_right NodePath("")
-    NodePath focus_neighbor_top NodePath("")
-    NodePath focus_next NodePath("")
-    NodePath focus_previous NodePath("")
-    GrowDirection grow_horizontal
-    GrowDirection grow_vertical
-     */
-
-
-
-
     internal virtual bool GUIInput(InputEvent iEvent)
     {
         return false;
     }
 }
+
+
+// Not Implemented:
+
+// Layout
+
+// public bool ClipContents { get; set; }
+// Layout Mode: Anchors/Position
+// Anchors Preset: Custom/Full Rect/Top Left ... 
+// public float AnchorLeft { get; set; }
+// public float AnchorRight { get; set; }
+// public float AnchorBottom { get; set; }
+// public float AnchorTop { get; set; }
+
+// Focus
+
+// NodePath focus_neighbor_bottom NodePath("")
+// NodePath focus_neighbor_left NodePath("")
+// NodePath focus_neighbor_right NodePath("")
+// NodePath focus_neighbor_top NodePath("")
+// NodePath focus_next NodePath("")
+// NodePath focus_previous NodePath("")
+// public FocusBehaviorRecursive focus_behavior_recursive { get; set; }
+// public FocusMode focus_mode { get; set; }
+
+
+// Container sizing
+
+// horizontal : fill, shrink left, center, right, expand
+// veritcal : same as above
+
+// Mouse
+
+// BehaviorRecursiveOption BehaviorRecursive
+// bool ForcePassScrollEvents
+// DefaultCursorShapeOption DefaultCursorShape

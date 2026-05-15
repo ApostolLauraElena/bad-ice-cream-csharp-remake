@@ -1,11 +1,12 @@
-﻿using Raylib_cs;
+﻿using BICEngine.core.controls;
+using Raylib_cs;
 using System.Diagnostics;
 
 namespace BICEngine.core.render;
 
 
 // TODO: implement culling for DrawCommand (only add items to _ySort and _zMap that are visible on screen)
-
+// even though it's not needed for the project because almost everything is already on the screen anyways
 
 /// <summary>
 /// A specific view to be drawn on instead of drawing directly to the window
@@ -21,6 +22,8 @@ public class Viewport2D : Node2D, IComparable
     private readonly int _zIndexForYSort;
     private readonly SortedDictionary<int, List<DrawCommand>> _zMap = [];
     private readonly List<List<DrawCommand>> _ySort;
+
+    private readonly SortedDictionary<int, Node> _zMapUI = [];
 
 
     /// <summary>
@@ -83,6 +86,7 @@ public class Viewport2D : Node2D, IComparable
 
     public int LevelInTree { get; private set; } = 0;
 
+
     /// <inheritdoc/>
     public int CompareTo(Object? other)
     {
@@ -99,12 +103,31 @@ public class Viewport2D : Node2D, IComparable
         UpdateDestRectAndOrigin();
     }
 
-
-    /// <inheritdoc/>
-    protected override void Draw(Painter painter)
+    internal static void UpdateZOrderForUI(Node node, Viewport2D parentViewport)
     {
-        painter.DrawTexturePro(RenderTexture.Texture, SourceRect, DestRect, new(0, 0), GlobalRotation * 180 / MathF.PI, Color.White);
+        if (node is Control control)
+        {
+            parentViewport._zMapUI.Add(control.ZIndex, control);
+        }
+        
+        if (node is Viewport2D viewport)
+        {
+            parentViewport._zMapUI.Add(viewport.ZIndex, viewport);
+            for (int i = 0; i < node.GetChildCount(); ++i)
+            {
+                UpdateZOrderForUI(node.GetChild(i), viewport);
+            }
+        }
+        else
+        {
+            for (int i = 0; i < node.GetChildCount(); ++i)
+            {
+                UpdateZOrderForUI(node.GetChild(i), parentViewport);
+            }
+        }
     }
+
+    
 
     /// <summary>
     /// Draw the viewport texture the moment this function is called.
@@ -204,6 +227,12 @@ public class Viewport2D : Node2D, IComparable
             yCommandList.Clear();
         foreach (var commandList in _zMap.Values)
             commandList.Clear();
+    }
+
+    /// <inheritdoc/>
+    protected override void Draw(Painter painter)
+    {
+        painter.DrawTexturePro(RenderTexture.Texture, SourceRect, DestRect, new(0, 0), GlobalRotation * 180 / MathF.PI, Color.White);
     }
 
     /// <summary>
