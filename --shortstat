@@ -1,0 +1,116 @@
+[33mcommit d06fb3e3966aa4ee417231b2280bda25eca3b556[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmaster[m[33m, [m[1;31morigin/master[m[33m, [m[1;31morigin/HEAD[m[33m)[m
+Author: Gabriel2340 <gabrielepure1104@gmail.com>
+Date:   Fri May 15 11:38:37 2026 +0300
+
+    mici modificari la cum apar fructele si tile-urile pe ecran
+
+[33mcommit b7ee9cea87d7a40259016a79a0c9bba42b61a792[m
+Merge: 0118e2f 11732db
+Author: Gabriel2340 <gabrielepure1104@gmail.com>
+Date:   Fri May 15 09:13:32 2026 +0300
+
+    Merge branch 'master' of https://github.com/Gabriel2340/BadIceCream
+
+[33mcommit 0118e2f5a492ee8edb2939ee8aefd38033ae7c23[m
+Author: Gabriel2340 <gabrielepure1104@gmail.com>
+Date:   Fri May 15 09:13:21 2026 +0300
+
+    adaugare UI (nefunctional inca)
+
+[33mcommit 11732db14d728f18727cc6d526f05e3330518819[m
+Author: adelinaioanaa <adelina.ioana.gheorghiu@gmail.com>
+Date:   Thu May 14 23:23:08 2026 +0300
+
+    Frcute
+
+[33mcommit b486764ddf991e67048c2ceca20a95e593699a14[m
+Author: adelinaioanaa <adelina.ioana.gheorghiu@gmail.com>
+Date:   Thu May 14 12:15:56 2026 +0300
+
+    Player_Ice
+
+[33mcommit 144dbacb51c91e5bce9b6c49b96776dd19b39ff8[m
+Author: Gabriel2340 <gabrielepure1104@gmail.com>
+Date:   Tue May 12 15:14:18 2026 +0300
+
+    small changes to tiles
+
+[33mcommit 4c15ed1572c7e1c92547ffaee2df0fb2303e9146[m
+Merge: e9dea35 764ae5d
+Author: Gabriel2340 <gabrielepure1104@gmail.com>
+Date:   Tue May 12 14:18:05 2026 +0300
+
+    Merge branch 'master' of https://github.com/Gabriel2340/BadIceCream
+
+[33mcommit e9dea3581722e964b40531242ed9d86eeecb34b9[m
+Author: Gabriel2340 <gabrielepure1104@gmail.com>
+Date:   Tue May 12 14:17:37 2026 +0300
+
+    Game.PendFree is no longer a public function
+
+[33mcommit 764ae5dd75815804122acc0c92699c5ac641ebed[m
+Author: Hermeee <claudiu-alexandru.hermeziu@student.tuiasi.ro>
+Date:   Sun May 10 17:37:03 2026 +0300
+
+    Fixuri la Grid.cs
+
+[33mcommit 1edb30f700113fd1eb30194501b62dc689e31bd1[m
+Author: Hermeee <claudiu-alexandru.hermeziu@student.tuiasi.ro>
+Date:   Sat May 9 22:04:22 2026 +0300
+
+    Tiles Added
+
+[33mcommit 06f8dda2f9e31b332f5107523873e94e0d703d9d[m
+Author: Gabriel2340 <gabrielepure1104@gmail.com>
+Date:   Thu Apr 23 15:35:57 2026 +0300
+
+    added more comments to methods and classes
+
+[33mcommit d56735359ecebadba98697e8d8afb2f8875e7fe1[m
+Author: adelinaioanaa <adelina.ioana.gheorghiu@gmail.com>
+Date:   Sun Apr 19 17:35:11 2026 +0300
+
+    Fructele
+
+[33mcommit 7c0522f5d865e6b43ab608e84db6a7aa5bee430e[m
+Merge: e994689 b07feae
+Author: Gabriel2340 <gabrielepure1104@gmail.com>
+Date:   Sat Apr 18 15:56:36 2026 +0300
+
+    Merge branch 'master' of https://github.com/Gabriel2340/BadIceCream
+
+[33mcommit e99468909e3befc0c82554c6c80cd0106964a07c[m
+Author: Gabriel2340 <gabrielepure1104@gmail.com>
+Date:   Sat Apr 18 15:55:32 2026 +0300
+
+    Finished Viewport and Camera so now there can be multiple cameras and viewports at the same time
+
+[33mcommit b07feaeda6a65c72ada125a83d04101ef23f221a[m
+Author: ApostolLauraElena <laura-elena.apostol@student.tuiasi.ro>
+Date:   Fri Apr 17 17:44:24 2026 +0300
+
+    restul inamiciilor
+
+[33mcommit 3408dd5dd9af110edc44f85e795dbc4f75317493[m
+Author: ApostolLauraElena <laura-elena.apostol@student.tuiasi.ro>
+Date:   Fri Apr 17 16:00:33 2026 +0300
+
+    enemy1 + enemy6
+
+[33mcommit 4982de566d9fd31d9850169806327c79f0433420[m
+Author: Gabriel2340 <gabrielepure1104@gmail.com>
+Date:   Thu Apr 16 23:48:26 2026 +0300
+
+    Added Camera, Viewport functionality, Character example + small changes
+
+[33mcommit cf92c04d5cc96b6af5897d8ab18f4ddf3f1dcbdb[m
+Author: Gabriel2340 <gabrielepure1104@gmail.com>
+Date:   Tue Apr 14 21:33:41 2026 +0300
+
+    refactoring
+
+[33mcommit 5360389877f8a5304b81145c3d21a4419e1c7f82[m
+Author: Gabriel2340 <gabrielepure1104@gmail.com>
+Date:   Thu Mar 26 21:41:34 2026 +0200
+
+    Init Project

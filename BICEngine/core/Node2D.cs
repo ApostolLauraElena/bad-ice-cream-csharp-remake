@@ -16,6 +16,7 @@ public class Node2D : CanvasItem
     private float _rotation;
     private Vector2 _scale;
     private int _ySortValue;
+    private Vector2 _globalScale;
 
     private Matrix3x2 _localTransform;
     private Matrix3x2 _globalTransform;
@@ -81,7 +82,15 @@ public class Node2D : CanvasItem
     /// <summary>
     /// GlobalScale is the actual scale of the node.
     /// </summary>
-    public Vector2 GlobalScale { get; private set; }
+    public Vector2 GlobalScale
+    {
+        get => _globalScale;
+        private set
+        {
+            _globalScale = value;
+            OnGlobalScaleChanged();
+        }
+    }
 
     /// <summary>
     /// GlobalRotation is the actual rotation of the node.
@@ -133,6 +142,11 @@ public class Node2D : CanvasItem
             painter.InitParams(ZIndex, GetYSortValue());
             Draw(painter);
         }
+    }
+
+    protected virtual void OnGlobalScaleChanged()
+    {
+
     }
 
     /// <summary>

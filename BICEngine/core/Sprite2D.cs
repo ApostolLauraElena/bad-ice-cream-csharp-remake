@@ -211,44 +211,46 @@ public class Sprite2D : Node2D
         _dest.Width = FrameSize.X * GlobalScale.X;
         _dest.Height = FrameSize.Y * GlobalScale.Y;
 
+        Vector2 FinalOffset = Offset * GlobalScale / Scale;
+
 
         switch(OriginAnchor)
         {
             case OriginAnchorOption.TopLeft:
-                _origin.X = Offset.X;
-                _origin.Y = Offset.Y;
+                _origin.X = FinalOffset.X;
+                _origin.Y = FinalOffset.Y;
                 break;
             case OriginAnchorOption.TopMid:
-                _origin.X = _dest.Width / 2 + Offset.X;
-                _origin.Y = Offset.Y;
+                _origin.X = _dest.Width / 2 + FinalOffset.X;
+                _origin.Y = FinalOffset.Y;
                 break;
             case OriginAnchorOption.TopRight:
-                _origin.X = _dest.Width + Offset.X;
-                _origin.Y = Offset.Y;
+                _origin.X = _dest.Width + FinalOffset.X;
+                _origin.Y = FinalOffset.Y;
                 break;
             case OriginAnchorOption.MidLeft:
-                _origin.X = Offset.X;
-                _origin.Y = _dest.Height / 2 + Offset.Y;
+                _origin.X = FinalOffset.X;
+                _origin.Y = _dest.Height / 2 + FinalOffset.Y;
                 break;
             case OriginAnchorOption.Centered:
-                _origin.X = _dest.Width / 2 + Offset.X;
-                _origin.Y = _dest.Height / 2 + Offset.Y;
+                _origin.X = _dest.Width / 2 + FinalOffset.X;
+                _origin.Y = _dest.Height / 2 + FinalOffset.Y;
                 break;
             case OriginAnchorOption.MidRight:
-                _origin.X = _dest.Width + Offset.X;
-                _origin.Y = _dest.Height / 2 + Offset.Y;
+                _origin.X = _dest.Width + FinalOffset.X;
+                _origin.Y = _dest.Height / 2 + FinalOffset.Y;
                 break;
             case OriginAnchorOption.BottomLeft:
-                _origin.X = Offset.X;
-                _origin.Y = _dest.Height + Offset.Y;
+                _origin.X = FinalOffset.X;
+                _origin.Y = _dest.Height + FinalOffset.Y;
                 break;
             case OriginAnchorOption.BottomMid:
-                _origin.X = _dest.Width / 2 + Offset.X;
-                _origin.Y = _dest.Height + Offset.Y;
+                _origin.X = _dest.Width / 2 + FinalOffset.X;
+                _origin.Y = _dest.Height + FinalOffset.Y;
                 break;
             case OriginAnchorOption.BottomRight:
-                _origin.X = _dest.Width + Offset.X;
-                _origin.Y = _dest.Height + Offset.Y;
+                _origin.X = _dest.Width + FinalOffset.X;
+                _origin.Y = _dest.Height + FinalOffset.Y;
                 break;
         }
     }

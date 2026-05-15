@@ -48,6 +48,13 @@ namespace BICGame.src.characters.fruits
             CheckCollisionWithPlayer();
         }
 
+        public Vector2 GetPositionOnGrid(int tileSize)
+        {
+            if (tileSize == 0)
+                return Vector2.Zero;
+            return new Vector2(GlobalPosition.X / tileSize, GlobalPosition.Y / tileSize);
+        }
+
         /// @brief Verifică dacă fructul se află pe un perete de gheață și îi actualizează starea.
         protected virtual void CheckIceStatus()
         {

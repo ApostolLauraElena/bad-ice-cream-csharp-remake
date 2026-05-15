@@ -243,8 +243,6 @@ public class Viewport2D : Node2D, IComparable
     {
         foreach (var (key, commandList) in viewport._zMap)
         {
-            if (key > 0)
-                Console.WriteLine("WHere?");
             if (key == viewport._zIndexForYSort)
             {
                 foreach (List<DrawCommand> yCommandList in viewport._ySort)

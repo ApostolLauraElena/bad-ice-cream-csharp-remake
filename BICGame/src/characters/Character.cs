@@ -24,5 +24,13 @@ namespace BICGame.src.characters
             base.Ready();
             Logger.WarnIf(speed == 0, $"Speed is 0 inside {GetType().Name}");
         }
+
+
+        public Vector2 GetPositionOnGrid(int tileSize)
+        {
+            if (tileSize == 0)
+                return Vector2.Zero;
+            return new Vector2(GlobalPosition.X / tileSize, GlobalPosition.Y / tileSize);
+        }
     }
 }

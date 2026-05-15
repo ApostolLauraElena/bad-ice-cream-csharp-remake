@@ -36,7 +36,7 @@ internal class Pineapple : Fruit
         if (_sprite != null)
         {
             _sprite.InheritYSortValue = false;
-            _sprite.Offset = new(-5.0f, 0.0f);
+            _sprite.Offset = new(-3.0f, 0.0f);
         }
     }
 

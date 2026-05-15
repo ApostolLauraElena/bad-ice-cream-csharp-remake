@@ -18,8 +18,8 @@ namespace BICEngine.core;
 public class Game
 {
 
-    public readonly int Width = 1200;
-    public readonly int Height = 580;
+    public readonly int Width = 16 * 90;
+    public readonly int Height = 9 * 90;
 
     private Queue<Node> _pengingFree = [];
 
