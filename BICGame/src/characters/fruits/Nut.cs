@@ -47,11 +47,7 @@ internal class Nut : Fruit
             _wasFrozen = true;
             _isMoving = false;
 
-            // O forțăm să fie centrată perfect pe grilă când îngheață
-            Position = new Vector2(
-                (float)Math.Round(Position.X / Grid.TILE_SIZE) * Grid.TILE_SIZE,
-                (float)Math.Round(Position.Y / Grid.TILE_SIZE) * Grid.TILE_SIZE
-            );
+            
             return;
         }
         else if (_wasFrozen)

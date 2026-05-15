@@ -12,7 +12,7 @@ namespace BICGame.src.map.obstacles
     /// <summary> Base class for all obstacle objects in Layer 2. </summary>
     public class Zid : Node2D
     {
-        protected Sprite2D sprite;
+        protected Sprite2D _sprite;
 
         /// <summary> Indicates if this obstacle blocks movement. </summary>
         public bool HasCollision { get; protected set; } = true;
@@ -21,12 +21,12 @@ namespace BICGame.src.map.obstacles
         public Zid(Game game, string textureRelativePath)
             : base(game, new Vector2(0, 0), new Vector2(1, 1), 0f)
         {
-            sprite = new Sprite2D(game, new Vector2(0, 0), new Vector2(1, 1), 0f);
+            _sprite = new Sprite2D(game, new Vector2(0, 0), new Vector2(1, 1), 0f);
 
             // Texture path matches AssetManager logic
-            sprite.Texture = AssetManager.LoadTexture("tiles/" + textureRelativePath);
+            _sprite.Texture = AssetManager.LoadTexture("tiles/" + textureRelativePath);
 
-            this.AddChild(sprite);
+            this.AddChild(_sprite);
         }
 
         /// <summary> Sets the world position based on grid coordinates. </summary>

@@ -12,6 +12,7 @@ namespace BICGame.src.map.tiles
 
         public SpeedTile(Game game) : base(game, 7, "speed_tile.png")
         {
+            _sprite.ZIndex = -100;
         }
     }
 }

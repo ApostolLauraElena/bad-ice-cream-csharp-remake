@@ -14,8 +14,9 @@ namespace BICGame.src.map.tiles
     public class DecorationTile : Tile
     {
         /// <summary> Initializes a decorative tile using the floor.png texture. </summary>
-        public DecorationTile(Game game) : base(game, 0, "floor.png")
+        public DecorationTile(Game game) : base(game, 0, "floor_tile.png")
         {
+            _sprite.ZIndex = -100;
         }
     }
 }

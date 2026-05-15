@@ -93,7 +93,7 @@ namespace BICGame.src.map
                     else
                     {
 
-                        _layer1Data[x, y] = 1;
+                        _layer1Data[x, y] = 0;
                     }
                 }
             }

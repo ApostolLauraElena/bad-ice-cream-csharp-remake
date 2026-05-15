@@ -1,6 +1,7 @@
 ﻿using BICEngine;
 using BICEngine.core;
 using BICEngine.core.resources;
+using BICGame.src.map.obstacles;
 using Raylib_cs;
 using System;
 using System.Numerics;
@@ -10,7 +11,7 @@ namespace BICGame.src.map.tiles
     public class Tile : Node2D
     {
         public int TileId { get; private set; }
-        protected Sprite2D sprite;
+        protected Sprite2D _sprite;
         /// <summary>
         /// Initializes a new tile with an ID and loads its texture from the tiles subfolder.
         /// </summary>
@@ -22,11 +23,11 @@ namespace BICGame.src.map.tiles
         {
             this.TileId = id;
 
-            sprite = new Sprite2D(game, new Vector2(0, 0), new Vector2(1, 1), 0f);
+            _sprite = new Sprite2D(game, new Vector2(0, 0), new Vector2(1, 1), 0f);
 
-            sprite.Texture = AssetManager.LoadTexture("tiles/" + textureRelativePath);
+            _sprite.Texture = AssetManager.LoadTexture("tiles/" + textureRelativePath);
 
-            this.AddChild(sprite);
+            this.AddChild(_sprite);
         }
         /// <summary>
         /// Sets the tile's world position based on grid coordinates and tile size.

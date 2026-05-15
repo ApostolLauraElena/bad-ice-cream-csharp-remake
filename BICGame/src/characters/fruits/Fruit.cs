@@ -31,7 +31,6 @@ namespace BICGame.src.characters.fruits
             this.Scale = new Vector2(2f, 2f);
             _sprite = new Sprite2D(game);
             _sprite.Texture = AssetManager.LoadTexture(texture);
-            _sprite.ZIndex = 1;
             this.InheritYSortValue = true;
             AddChild(_sprite);
 
@@ -64,7 +63,7 @@ namespace BICGame.src.characters.fruits
                 if (!_isFrozen)
                 {
                     // Centram fructul pentru a arăta bine pe grilă
-                    Position = new Vector2(currentGridX * Grid.TILE_SIZE, currentGridY * Grid.TILE_SIZE);
+                    Position = new Vector2(currentGridX * Grid.TILE_SIZE, currentGridY * Grid.TILE_SIZE - 1);
                     _isFrozen = true;
                     Console.WriteLine($"{this.GetType().Name} a fost prins in gheata!");
                 }

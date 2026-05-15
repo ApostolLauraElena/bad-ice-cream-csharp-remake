@@ -1,5 +1,6 @@
 ﻿using BICEngine;
 using BICEngine.core;
+using Raylib_cs;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -14,6 +15,7 @@ namespace BICGame.src.map.obstacles
         /// <summary> Initializes the ice wall with its specific texture. </summary>
         public IceWall(Game game) : base(game, "wall_ice.png")
         {
+            _sprite.Tint = new Color(0.5f, 0.5f, 0.5f, 0.6f);
         }
 
         /// <summary> 

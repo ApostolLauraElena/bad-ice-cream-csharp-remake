@@ -13,6 +13,7 @@ namespace BICGame.src.map.tiles
         /// <summary> Initializes the regeneration tile. ID: 3 </summary>
         public RegenTile(Game game) : base(game, 3, "regen_tile.png")
         {
+            _sprite.ZIndex = -100;
         }
     }
 }

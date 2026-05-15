@@ -65,6 +65,7 @@ public class Sprite2D : Node2D
 
     public OriginAnchorOption OriginAnchor { set; get; } = OriginAnchorOption.BottomMid;
 
+    public Color Tint { get; set; } = Color.White;
 
 
     public bool FlipV {
@@ -155,7 +156,7 @@ public class Sprite2D : Node2D
             else if (_isSourcePositionOutdated)
                 UpdateSourcePosition();
             UpdateDestRectAndOrigin();
-            painter.DrawTexturePro(texture, _source, _dest, _origin, GlobalRotation * 180 / MathF.PI, Color.White);
+            painter.DrawTexturePro(texture, _source, _dest, _origin, GlobalRotation * 180 / MathF.PI, Tint);
         }
             
     }

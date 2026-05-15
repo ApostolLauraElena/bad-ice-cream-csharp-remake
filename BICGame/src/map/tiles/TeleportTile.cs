@@ -16,6 +16,7 @@ namespace BICGame.src.map.tiles
 
         public TeleportTile(Game game) : base(game, 6, "teleport_tile.png")
         {
+            _sprite.ZIndex = -100;
         }
 
         public Vector2 GetDestination()

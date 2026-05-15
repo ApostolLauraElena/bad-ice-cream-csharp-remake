@@ -14,6 +14,7 @@ namespace BICGame.src.map.tiles
     {
         public IceFloorTile(Game game) : base(game, 1, "ice_floor.png")
         {
+            _sprite.ZIndex = -100;
         }
     }
 }

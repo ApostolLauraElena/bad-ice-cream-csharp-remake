@@ -88,7 +88,7 @@ public abstract class CanvasItem : Node
         get => TopLevel ? _zIndex + _topLevelPower : _zIndex;
         set
         {
-            _zIndex = Math.Clamp(value, 0, _topLevelPower - 1);
+            _zIndex = Math.Clamp(value, -_topLevelPower, _topLevelPower - 1);
         }
     }
 

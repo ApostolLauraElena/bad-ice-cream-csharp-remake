@@ -62,9 +62,6 @@ public class Player : Character, IUnhandledInput
         _animation = new(game);
         AddChild(_animation);
 
-        this.ZIndex = 1;
-        _animation.ZIndex = 1;
-        _animation.InheritYSortValue = true;
 
     }
 

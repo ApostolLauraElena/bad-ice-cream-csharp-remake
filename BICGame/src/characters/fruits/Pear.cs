@@ -42,10 +42,6 @@ internal class Pear : Fruit
         if (_isFrozen)
         {
             _isMoving = false;
-            Position = new Vector2(
-                (float)Math.Round(Position.X / Grid.TILE_SIZE) * Grid.TILE_SIZE,
-                (float)Math.Round(Position.Y / Grid.TILE_SIZE) * Grid.TILE_SIZE
-            );
             return;
         }
 

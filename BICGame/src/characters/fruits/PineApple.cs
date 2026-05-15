@@ -36,6 +36,7 @@ internal class Pineapple : Fruit
         if (_sprite != null)
         {
             _sprite.InheritYSortValue = false;
+            _sprite.Offset = new(-5.0f, 0.0f);
         }
     }
 
@@ -148,11 +149,13 @@ internal class Pineapple : Fruit
         {
             // Îl facem mai mare (pare că vine spre cameră)
             this.Scale = new Vector2(3f, 3f);
+            _sprite.ZIndex = 100;
         }
         else
         {
             // Revine la dimensiunea normală când zboară peste podeaua goală
             this.Scale = new Vector2(2.2f, 2.2f);
+            _sprite.ZIndex = 0;
         }
     }
 }

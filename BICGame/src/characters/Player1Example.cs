@@ -30,7 +30,6 @@ public class Player1Example : Player
         _moveDown = ActionNames.MoveDown1;
         _useIceAbility = ActionNames.UseIceAbility1;
 
-        this.ZIndex = 10;
 
         InputMap.AddAction(_moveLeft, new(KeyboardKey.A));
         InputMap.AddAction(_moveRight, new(KeyboardKey.D));
