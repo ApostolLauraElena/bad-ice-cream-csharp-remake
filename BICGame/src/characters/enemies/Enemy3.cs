@@ -119,7 +119,7 @@ public class Enemy3 : Enemy
         : base(game, player, position)
     {
         speed = 50f;
-        SetEnemySprite("enemies/enemy3_buckets.png", 64f);
+        SetEnemySprite("enemies/enemy3.png", 64f);
     }
 
     /// <summary>

@@ -43,7 +43,7 @@ public class Enemy1 : Enemy
     {
         speed = 80f;
         _direction = _pattern[_directionIndex];
-        SetEnemySprite("enemies/enemy1_log_Man.png", 72f);
+        SetEnemySprite("enemies/enemy1_duck.png", 72f);
     }
 
     /// <summary>

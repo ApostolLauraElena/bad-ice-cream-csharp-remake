@@ -150,7 +150,7 @@ public class Enemy5 : Enemy
         speed = _speedForm1;
         PickRandomDirection();
 
-        SetEnemySprite("enemies/ememy5_small_Ice_Eater.png", 56f);
+        SetEnemySprite("enemies/enemy5_small_Ice_Eater.png", 56f);
     }
 
     /// <summary>
