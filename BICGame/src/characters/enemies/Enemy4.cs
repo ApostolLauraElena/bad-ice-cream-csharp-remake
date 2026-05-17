@@ -1,12 +1,24 @@
-﻿using BICEngine.core;
+/******************************************************************************
+ *
+ *  File: Enemy4.cs
+ *  Copyright: 2026, Apostol Laura-Elena
+ *  Description: Implements the Mosquito enemy with flying and resting states.
+ *
+ *  This code and information are provided "as is" without warranty of any kind.
+ *  You are free to use this source code in the Bad Ice Cream project as long as
+ *  the original copyright notice is included.
+ *
+ ******************************************************************************/
+
+using BICEngine.core;
 using BICEngine.core.resources;
-using System.Numerics;
 using Raylib_cs;
+using System.Numerics;
 
 namespace BICGame.src.characters.enemies;
 
 /// <summary>
-/// Enemy that chases the player slowly, but gets tired and rests for a few seconds.
+/// Enemy that flies after the player, then gets tired and rests for a few seconds.
 /// </summary>
 public class Enemy4 : Enemy
 {
@@ -18,57 +30,61 @@ public class Enemy4 : Enemy
 
     private State _currentState = State.Flying;
     private float _stateTimer = 0f;
-    
-    private float _flyDuration = 4.0f; // Zboara 4 secunde
-    private float _restDuration = 2.0f; // Se odihneste 2 secunde
 
+    private readonly float _flyDuration = 4.0f;
+    private readonly float _restDuration = 2.0f;
+
+    /// <summary>
+    /// Initializes a new Enemy4 instance.
+    /// </summary>
+    /// <param name="game">Reference to the main game object.</param>
+    /// <param name="player">Reference to the player node used for collision detection.</param>
+    /// <param name="position">The initial position of the enemy.</param>
     public Enemy4(Game game, Node2D player, Vector2 position = default)
         : base(game, player, position)
     {
-        speed = 60f; // Viteza lenta
+        speed = 60f;
 
-        Texture2D tex = AssetManager.LoadTexture("hop.png");
-        _animation.AddAnimation(0, tex, new(32, 32), 0, 0, 3, 6); // Id 0: Flying
-        _animation.AddAnimation(1, tex, new(32, 32), 1, 0, 1, 0); // Id 1: Resting
-        _animation.Play(0, 1.0f, true);
+        SetEnemySprite("enemies/enemy4_mosquitoes.png", 64f);
     }
 
+    /// <summary>
+    /// Updates the flying and resting cycle.
+    /// </summary>
+    /// <param name="delta">Time elapsed since the last frame.</param>
     public override void Update(float delta)
     {
-        base.Update(delta); 
-        if (_isGameOver) return; 
+        base.Update(delta);
+        if (_isGameOver) return;
 
         _stateTimer += delta;
 
         if (_currentState == State.Flying)
         {
-            // Daca zboara, urmareste player-ul
             if (Node.IsValid(ref _playerRef))
             {
-                Vector2 direction = _playerRef!.GlobalPosition - this.GlobalPosition;
+                Vector2 direction = _playerRef!.GlobalPosition - GetCurrentWorldPosition();
                 if (direction.LengthSquared() > 0)
                 {
                     _direction = Vector2.Normalize(direction);
-                    Position += _direction * speed * delta;
+                    TryMove(direction, delta, ignoreObstacles: true);
                 }
             }
 
-            // Verificam dacă a obosit
             if (_stateTimer >= _flyDuration)
             {
                 _currentState = State.Resting;
                 _stateTimer = 0f;
-                _animation.Play(1); // Schimba animatia pe somn
+                _animation.Play(1);
             }
         }
         else if (_currentState == State.Resting)
         {
-            // Cand se odihnește, nu modificam Position. Doar asteptam.
             if (_stateTimer >= _restDuration)
             {
                 _currentState = State.Flying;
                 _stateTimer = 0f;
-                _animation.Play(0, 1.0f, true); // Revine la zbor
+                _animation.Play(1, 1.0f, true);
             }
         }
     }

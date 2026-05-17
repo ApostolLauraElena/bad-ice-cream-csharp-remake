@@ -1,0 +1,86 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Text;
+using BICEngine.core;
+using BICGame.src.characters.enemies;
+using BICGame.src.characters.fruits;
+using BICGame.src.map.obstacles;
+
+namespace BICGame.src.map
+{
+    /// <summary>
+    /// Factory class responsible for instantiating game objects based on their JSON string names.
+    /// </summary>
+    public static class MapObjectFactory
+    {
+        /// <summary>
+        /// Instantiates a specific Fruit based on the type string.
+        /// </summary>
+        /// <param name="game">The game instance.</param>
+        /// <param name="type">The name of the fruit from JSON (e.g., "pear").</param>
+        /// <param name="playerRef">Reference to the player for collision logic.</param>
+        /// <returns>A new instance of a Fruit.</returns>
+        public static Fruit CreateFruit(Game game, string type, Node2D playerRef)
+        {
+            return type.ToLower() switch
+            {
+                "apple" => new Apple(game, playerRef),
+                "banana" => new Banana(game, playerRef),
+                "cherry" => new Cherry(game, playerRef),
+                "cocos" => new Cocos(game, playerRef),
+                "nut" => new Nut(game, playerRef),
+                "orange" => new Orange(game, playerRef),
+                "pear" => new Pear(game, playerRef),
+                "pepper" => new Pepper(game, playerRef),
+                "pineapple" => new Pineapple(game, playerRef),
+                "strawberry" => new Strawberry(game, playerRef),
+                "watermelon" => new Watermelon(game, playerRef),
+                _ => new Apple(game, playerRef) // Default fallback
+            };
+        }
+
+        /// <summary>
+        /// Instantiates a specific Enemy based on the type string.
+        /// </summary>
+        /// <param name="game">The game instance.</param>
+        /// <param name="type">The name of the enemy from JSON (e.g., "enemy1").</param>
+        /// <param name="playerRef">Reference to the player to chase/collide with.</param>
+        /// <returns>A new instance of an Enemy.</returns>
+        public static Enemy CreateEnemy(Game game, string type, Node2D playerRef)
+        {
+            return type.ToLower() switch
+            {
+                "enemy1" => new Enemy1(game, playerRef),
+                "enemy2" => new Enemy2(game, playerRef),
+                "enemy3" => new Enemy3(game, playerRef),
+                "enemy4" => new Enemy4(game, playerRef),
+                "enemy5" => new Enemy5(game, playerRef),
+                "enemy6" => new Enemy6(game, playerRef),
+                "enemy7" => new Enemy7(game, playerRef),
+                "enemy8" => new Enemy8(game, playerRef),
+                "enemy9" => new Enemy9(game, playerRef),
+                "enemy10" => new Enemy10(game, playerRef),
+                "enemy11" => new Enemy11(game, playerRef),
+                _ => new Enemy(game, playerRef) // Default fallback
+            };
+        }
+
+        /// <summary>
+        /// Instantiates a Wall or Obstacle based on the type string.
+        /// </summary>
+        /// <param name="game">The game instance.</param>
+        /// <param name="type">The name of the wall from JSON (e.g., "IndWall").</param>
+        /// <returns>A new instance of a Zid.</returns>
+        public static Node2D CreateWall(Game game, string type)
+        {
+            return type.ToLower() switch
+            {
+                "indwall" => new IndestructibleWall(game),
+                "icewall" => new IceWall(game),
+                "movingwall" => new MovingWall(game),
+                "invisibleblock" => new InvisibleBlock(game),
+                _ => new IndestructibleWall(game)
+            };
+        }
+    }
+}

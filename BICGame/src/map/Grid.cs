@@ -1,4 +1,16 @@
-﻿using BICEngine.core;
+﻿/******************************************************************************
+ *
+ *  File: Grid.cs
+ *  Copyright: 2026, Apostol Laura-Elena, ... 
+ *  Description: 
+ *
+ *  This code and information are provided "as is" without warranty of any kind.
+ *  You are free to use this source code in the Bad Ice Cream project as long as
+ *  the original copyright notice is included.
+ *
+ ******************************************************************************/
+
+using BICEngine.core;
 using BICGame.src.characters;
 using BICGame.src.characters.fruits;
 using BICGame.src.map.effects;
@@ -64,6 +76,46 @@ namespace BICGame.src.map
 
         /// <summary> Converts 2D grid coordinates to a unique 1D dictionary key. </summary>
         public int GetKey(int x, int y) => x + (y * Width);
+
+        /// <summary>
+        /// Converts grid coordinates to the local position used by nodes parented to this grid.
+        /// </summary>
+        public Vector2 CellToLocalPosition(int x, int y) => new Vector2(x * TILE_SIZE, y * TILE_SIZE);
+
+        /// <summary>
+        /// Converts a local grid-space position to the nearest grid cell.
+        /// </summary>
+        public Vector2 LocalPositionToCell(Vector2 localPosition)
+        {
+            return new Vector2(
+                (int)Math.Round(localPosition.X / TILE_SIZE),
+                (int)Math.Round(localPosition.Y / TILE_SIZE)
+            );
+        }
+
+        /// <summary>
+        /// Converts a world position to the nearest grid cell.
+        /// </summary>
+        public Vector2 WorldPositionToCell(Vector2 worldPosition)
+        {
+            return LocalPositionToCell(worldPosition - GlobalPosition);
+        }
+
+        /// <summary>
+        /// Returns true when the coordinates are inside the grid array.
+        /// </summary>
+        public bool IsInsideGrid(int x, int y)
+        {
+            return x >= 0 && y >= 0 && x < Width && y < Height;
+        }
+
+        /// <summary>
+        /// Returns true when the coordinates are inside the playable area, excluding the border walls.
+        /// </summary>
+        public bool IsInsidePlayableArea(int x, int y)
+        {
+            return x > 0 && y > 0 && x < Width - 1 && y < Height - 1;
+        }
 
         public void SetNodeOnLayer(int layer, int x, int y, Node2D node)
         {
@@ -182,6 +234,149 @@ namespace BICGame.src.map
             return _layer2Nodes.ContainsKey(GetKey(x, y));
         }
 
+        /// <summary>
+        /// Checks if a cell contains a collidable wall or is outside the grid.
+        /// </summary>
+        public bool IsBlockingObstacle(int x, int y)
+        {
+            if (!IsInsideGrid(x, y))
+                return true;
+
+            return GetLayer2Node(x, y) is Zid { HasCollision: true };
+        }
+
+        /// <summary>
+        /// Checks if a character or enemy can move to a grid cell.
+        /// </summary>
+        public bool CanMoveToCell(int x, int y, bool ignoreObstacles = false, bool ignoreCharacters = false)
+        {
+            if (!IsInsidePlayableArea(x, y))
+                return false;
+
+            if (!ignoreObstacles && IsBlockingObstacle(x, y))
+                return false;
+
+            if (!ignoreCharacters && IsCharacterAt(x, y))
+                return false;
+
+            return true;
+        }
+
+        /// <summary>
+        /// Creates an ice wall at the given cell when the cell is free.
+        /// </summary>
+        public bool TryAddIceWall(int x, int y)
+        {
+            if (!CanMoveToCell(x, y))
+                return false;
+
+            AddObstacle(x, y, new IceWall(Game));
+            return true;
+        }
+
+        /// <summary>
+        /// Destroys an ice wall at the given cell, if one exists there.
+        /// </summary>
+        public bool TryDestroyIceWall(int x, int y)
+        {
+            if (GetLayer2Node(x, y) is not IceWall iceWall)
+                return false;
+
+            iceWall.DestroyWall();
+            ClearNodeFromLayer(2, x, y);
+            return true;
+        }
+
+        /// <summary>
+        /// Destroys all ice walls in the eight cells surrounding the given cell.
+        /// </summary>
+        public int DestroyIceWallsAround(int centerX, int centerY)
+        {
+            int destroyed = 0;
+
+            for (int offsetX = -1; offsetX <= 1; offsetX++)
+            {
+                for (int offsetY = -1; offsetY <= 1; offsetY++)
+                {
+                    if (offsetX == 0 && offsetY == 0)
+                        continue;
+
+                    if (TryDestroyIceWall(centerX + offsetX, centerY + offsetY))
+                        destroyed++;
+                }
+            }
+
+            return destroyed;
+        }
+
+        /// <summary>
+        /// Creates or destroys an ice line starting from the cell in front of a character.
+        /// If the first cell is an ice wall, contiguous ice walls are destroyed; otherwise, ice walls are created until blocked.
+        /// </summary>
+        public int ToggleIceLineFromCell(int startX, int startY, Vector2 direction, int maxTiles = 0)
+        {
+            Vector2 gridDirection = ToCardinalDirection(direction);
+            if (gridDirection == Vector2.Zero)
+                return 0;
+
+            int currentX = startX + (int)gridDirection.X;
+            int currentY = startY + (int)gridDirection.Y;
+
+            if (!IsInsidePlayableArea(currentX, currentY))
+                return 0;
+
+            bool isDestroying = GetLayer2Node(currentX, currentY) is IceWall;
+            int changedTiles = 0;
+
+            while (IsInsidePlayableArea(currentX, currentY))
+            {
+                if (IsCharacterAt(currentX, currentY))
+                    break;
+
+                Node2D? currentNode = GetLayer2Node(currentX, currentY);
+
+                if (isDestroying)
+                {
+                    if (currentNode is not IceWall)
+                        break;
+
+                    if (TryDestroyIceWall(currentX, currentY))
+                        changedTiles++;
+                }
+                else
+                {
+                    if (currentNode != null)
+                        break;
+
+                    if (TryAddIceWall(currentX, currentY))
+                        changedTiles++;
+                    else
+                        break;
+                }
+
+                if (maxTiles > 0 && changedTiles >= maxTiles)
+                    break;
+
+                currentX += (int)gridDirection.X;
+                currentY += (int)gridDirection.Y;
+            }
+
+            return changedTiles;
+        }
+
+        /// <summary>
+        /// Converts any non-zero direction to the dominant cardinal grid direction.
+        /// </summary>
+        private static Vector2 ToCardinalDirection(Vector2 direction)
+        {
+            if (direction.LengthSquared() == 0)
+                return Vector2.Zero;
+
+            return Math.Abs(direction.X) > Math.Abs(direction.Y)
+                ? new Vector2(Math.Sign(direction.X), 0)
+                : new Vector2(0, Math.Sign(direction.Y));
+        }
+
         public void LoadMapFromStrings(string[] layout)
         {
             for (int y = 0; y < Height; y++)
@@ -248,9 +443,12 @@ namespace BICGame.src.map
         {
             foreach (var character in ActiveCharacters)
             {
-                // Aflam pe ce celula din Grid se suprapune centrul/pozitia caracterului
-                int charGridX = (int)(character.GlobalPosition.X / TILE_SIZE);
-                int charGridY = (int)(character.GlobalPosition.Y / TILE_SIZE);
+                Vector2 characterCell = character.Parent == this
+                    ? LocalPositionToCell(character.Position)
+                    : WorldPositionToCell(character.GlobalPosition);
+
+                int charGridX = (int)characterCell.X;
+                int charGridY = (int)characterCell.Y;
 
                 if (charGridX == x && charGridY == y)
                 {
@@ -276,6 +474,73 @@ namespace BICGame.src.map
             {
                 DisableYSortRecursive(current.GetChild(i));
             }
+        }
+
+        /// <summary>
+        /// Moves a node from one grid coordinate to another on a specific layer.
+        /// Updates both the internal dictionary and the visual position.
+        /// </summary>
+        /// <param name="layer">The layer index (2 for Obstacles/Characters, 3 for Fruits).</param>
+        /// <param name="fromX">Current grid X coordinate.</param>
+        /// <param name="fromY">Current grid Y coordinate.</param>
+        /// <param name="toX">Target grid X coordinate.</param>
+        /// <param name="toY">Target grid Y coordinate.</param>
+        public void MoveNodeOnLayer(int layer, int fromX, int fromY, int toX, int toY)
+        {
+            int oldKey = GetKey(fromX, fromY);
+            int newKey = GetKey(toX, toY);
+            Node2D? nodeToMove = null;
+
+            if (layer == 2)
+            {
+                if (_layer2Nodes.TryGetValue(oldKey, out nodeToMove))
+                {
+                    _layer2Nodes.Remove(oldKey);
+                    _layer2Nodes[newKey] = nodeToMove;
+                }
+            }
+            else if (layer == 3)
+            {
+                if (_layer3Nodes.TryGetValue(oldKey, out Fruit? fruit))
+                {
+                    nodeToMove = fruit;
+                    _layer3Nodes.Remove(oldKey);
+                    _layer3Nodes[newKey] = fruit;
+                }
+            }
+
+            // Update the visual position of the node in the world
+            if (nodeToMove != null)
+            {
+                nodeToMove.Position = new Vector2(toX * TILE_SIZE, toY * TILE_SIZE);
+            }
+        }
+
+        /// <summary>
+        /// Checks if a specific cell is walkable (within bounds and not blocked by Layer 2).
+        /// </summary>
+        /// <param name="x">Grid X coordinate.</param>
+        /// <param name="y">Grid Y coordinate.</param>
+        /// <returns>True if the cell is within bounds and has no obstacle on Layer 2.</returns>
+        public bool IsCellWalkable(int x, int y)
+        {
+            // Check boundaries
+            if (x < 0 || x >= Width || y < 0 || y >= Height) return false;
+
+            // Check if Layer 2 contains a wall or obstacle
+            return !_layer2Nodes.ContainsKey(GetKey(x, y));
+        }
+
+        /// <summary>
+        /// Clears all nodes from Layer 3. Useful for transitioning between fruit batches.
+        /// </summary>
+        public void ClearLayer3()
+        {
+            foreach (var fruit in _layer3Nodes.Values)
+            {
+                fruit.QueueFree();
+            }
+            _layer3Nodes.Clear();
         }
     }
 }

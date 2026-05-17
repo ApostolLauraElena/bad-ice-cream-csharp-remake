@@ -1,7 +1,19 @@
-﻿using BICEngine.core;
+/******************************************************************************
+ *
+ *  File: Enemy7.cs
+ *  Copyright: 2026, Apostol Laura-Elena
+ *  Description: Implements the Warthog enemy with periodic ice line casting.
+ *
+ *  This code and information are provided "as is" without warranty of any kind.
+ *  You are free to use this source code in the Bad Ice Cream project as long as
+ *  the original copyright notice is included.
+ *
+ ******************************************************************************/
+
+using BICEngine.core;
 using BICEngine.core.resources;
-using System.Numerics;
 using Raylib_cs;
+using System.Numerics;
 
 namespace BICGame.src.characters.enemies;
 
@@ -10,24 +22,37 @@ namespace BICGame.src.characters.enemies;
 /// </summary>
 public class Enemy7 : Enemy
 {
-    private enum State { Chasing, Preparing }
+    private enum State
+    {
+        Chasing,
+        Preparing
+    }
 
     private State _currentState = State.Chasing;
     private float _stateTimer = 0f;
+    private Vector2 _castDirection = new Vector2(0, 1);
 
-    private float _chaseDuration = 4.0f; 
-    private float _prepareDuration = 1.5f;
+    private readonly float _chaseDuration = 4.0f;
+    private readonly float _prepareDuration = 1.5f;
 
+    /// <summary>
+    /// Initializes a new Enemy7 instance.
+    /// </summary>
+    /// <param name="game">Reference to the main game object.</param>
+    /// <param name="player">Reference to the player node used for collision detection.</param>
+    /// <param name="position">The initial position of the enemy.</param>
     public Enemy7(Game game, Node2D player, Vector2 position = default)
         : base(game, player, position)
     {
         speed = 120f;
 
-        Texture2D tex = AssetManager.LoadTexture("hop.png");
-        _animation.AddAnimation(0, tex, new(2, 2), 0, 0, 1, 6);
-        _animation.Play(0);
+        SetEnemySprite("enemies/enemy7_warthog.png", 64f);
     }
 
+    /// <summary>
+    /// Updates the chase and ice-casting cycle.
+    /// </summary>
+    /// <param name="delta">Time elapsed since the last frame.</param>
     public override void Update(float delta)
     {
         base.Update(delta);
@@ -41,9 +66,10 @@ public class Enemy7 : Enemy
                 MoveTowardsPlayer(delta);
                 if (_stateTimer >= _chaseDuration)
                 {
+                    CaptureCastDirection();
                     _currentState = State.Preparing;
                     _stateTimer = 0f;
-                    System.Console.WriteLine("Enemy 7 se oprește ca să cripteze gheața...");
+                    System.Console.WriteLine("Enemy 7 stops to control the ice.");
                 }
                 break;
 
@@ -58,24 +84,46 @@ public class Enemy7 : Enemy
         }
     }
 
+    /// <summary>
+    /// Moves directly toward the player while respecting blocking grid obstacles.
+    /// </summary>
     private void MoveTowardsPlayer(float delta)
     {
-        Vector2 direction = _playerRef!.GlobalPosition - this.GlobalPosition;
+        Vector2 direction = _playerRef!.GlobalPosition - GetCurrentWorldPosition();
         if (direction.LengthSquared() > 0)
-        {
-            Position += Vector2.Normalize(direction) * speed * delta;
-        }
+            TryMove(direction, delta);
     }
 
     /// <summary>
-    /// Logic to interact with the Grid and create/break an ice line.
+    /// Stores the cardinal direction used when the cast finishes.
+    /// </summary>
+    private void CaptureCastDirection()
+    {
+        Vector2 direction = _playerRef!.GlobalPosition - GetCurrentWorldPosition();
+        Vector2 cardinalDirection = ToCardinalDirection(direction);
+
+        if (cardinalDirection != Vector2.Zero)
+            _castDirection = cardinalDirection;
+    }
+
+    /// <summary>
+    /// Creates or breaks a line of ice in front of the enemy using the Grid API.
     /// </summary>
     private void CastIceLine()
     {
-        System.Console.WriteLine("Enemy 7 a format o linie de gheață!");
+        if (MapReference == null)
+        {
+            System.Console.WriteLine("Enemy 7 has no MapReference set.");
+            return;
+        }
 
-        // TODO: Aici va veni comunicarea cu clasa Grid.
-        // Îi vei spune direcția în care se uită inamicul și gridul va umple matricea 
-        // cu tile-uri de gheață până întâlnește un obstacol.
+        Vector2 currentCell = GetCurrentCell();
+        int changedTiles = MapReference.ToggleIceLineFromCell(
+            (int)currentCell.X,
+            (int)currentCell.Y,
+            _castDirection
+        );
+
+        System.Console.WriteLine($"Enemy 7 changed {changedTiles} ice tiles.");
     }
 }
