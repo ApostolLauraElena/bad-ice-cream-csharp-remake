@@ -475,5 +475,72 @@ namespace BICGame.src.map
                 DisableYSortRecursive(current.GetChild(i));
             }
         }
+
+        /// <summary>
+        /// Moves a node from one grid coordinate to another on a specific layer.
+        /// Updates both the internal dictionary and the visual position.
+        /// </summary>
+        /// <param name="layer">The layer index (2 for Obstacles/Characters, 3 for Fruits).</param>
+        /// <param name="fromX">Current grid X coordinate.</param>
+        /// <param name="fromY">Current grid Y coordinate.</param>
+        /// <param name="toX">Target grid X coordinate.</param>
+        /// <param name="toY">Target grid Y coordinate.</param>
+        public void MoveNodeOnLayer(int layer, int fromX, int fromY, int toX, int toY)
+        {
+            int oldKey = GetKey(fromX, fromY);
+            int newKey = GetKey(toX, toY);
+            Node2D? nodeToMove = null;
+
+            if (layer == 2)
+            {
+                if (_layer2Nodes.TryGetValue(oldKey, out nodeToMove))
+                {
+                    _layer2Nodes.Remove(oldKey);
+                    _layer2Nodes[newKey] = nodeToMove;
+                }
+            }
+            else if (layer == 3)
+            {
+                if (_layer3Nodes.TryGetValue(oldKey, out Fruit? fruit))
+                {
+                    nodeToMove = fruit;
+                    _layer3Nodes.Remove(oldKey);
+                    _layer3Nodes[newKey] = fruit;
+                }
+            }
+
+            // Update the visual position of the node in the world
+            if (nodeToMove != null)
+            {
+                nodeToMove.Position = new Vector2(toX * TILE_SIZE, toY * TILE_SIZE);
+            }
+        }
+
+        /// <summary>
+        /// Checks if a specific cell is walkable (within bounds and not blocked by Layer 2).
+        /// </summary>
+        /// <param name="x">Grid X coordinate.</param>
+        /// <param name="y">Grid Y coordinate.</param>
+        /// <returns>True if the cell is within bounds and has no obstacle on Layer 2.</returns>
+        public bool IsCellWalkable(int x, int y)
+        {
+            // Check boundaries
+            if (x < 0 || x >= Width || y < 0 || y >= Height) return false;
+
+            // Check if Layer 2 contains a wall or obstacle
+            return !_layer2Nodes.ContainsKey(GetKey(x, y));
+        }
+
+        /// <summary>
+        /// Clears all nodes from Layer 3. Useful for transitioning between fruit batches.
+        /// </summary>
+        public void ClearLayer3()
+        {
+            foreach (var fruit in _layer3Nodes.Values)
+            {
+                fruit.QueueFree();
+            }
+            _layer3Nodes.Clear();
+        }
     }
 }
