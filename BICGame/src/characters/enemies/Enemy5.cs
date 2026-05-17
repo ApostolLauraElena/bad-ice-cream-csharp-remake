@@ -1,3 +1,15 @@
+/******************************************************************************
+ *
+ *  File: Enemy5.cs
+ *  Copyright: 2026, Bad Ice Cream Team
+ *  Description: Implements the Ice Eater enemy and its ice projectile.
+ *
+ *  This code and information are provided "as is" without warranty of any kind.
+ *  You are free to use this source code in the Bad Ice Cream project as long as
+ *  the original copyright notice is included.
+ *
+ ******************************************************************************/
+
 using BICEngine.core;
 using BICEngine.core.resources;
 using BICGame.src.map;
@@ -88,7 +100,7 @@ public class IceProjectile : Node2D
         float distance = Vector2.Distance(Position, _playerRef!.GlobalPosition);
         if (distance < _hitboxRadius)
         {
-            Console.WriteLine("Jucatorul a fost ucis de gheata scuipata de Enemy 5!");
+            Console.WriteLine("The player was killed by Enemy 5's ice projectile.");
             _playerRef.QueueFree();
             QueueFree();
         }
@@ -205,7 +217,7 @@ public class Enemy5 : Enemy
         _currentForm = Form.Form2;
         speed = _speedForm2;
         _isMoving = false;
-        Console.WriteLine("Enemy 5 a inghitit gheata si a evoluat la Forma 2!");
+        Console.WriteLine("Enemy 5 swallowed ice and evolved to Form 2.");
     }
 
     /// <summary>
@@ -282,7 +294,7 @@ public class Enemy5 : Enemy
         if (!Node.IsValid(ref _playerRef))
             return;
 
-        Console.WriteLine("Enemy 5 scuipa gheata!");
+        Console.WriteLine("Enemy 5 spits ice.");
         IceProjectile projectile = new IceProjectile(Game, _playerRef!, dir, GetCurrentWorldPosition(), MapReference);
         AddIndependentSceneNode(projectile);
     }

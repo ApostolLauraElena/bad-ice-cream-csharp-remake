@@ -1,3 +1,15 @@
+/******************************************************************************
+ *
+ *  File: Enemy3.cs
+ *  Copyright: 2026, Bad Ice Cream Team
+ *  Description: Implements the Bucket enemy and its snowball projectile.
+ *
+ *  This code and information are provided "as is" without warranty of any kind.
+ *  You are free to use this source code in the Bad Ice Cream project as long as
+ *  the original copyright notice is included.
+ *
+ ******************************************************************************/
+
 using BICEngine.core;
 using BICEngine.core.resources;
 using BICGame.src.map;
@@ -74,7 +86,7 @@ public class Snowball : Node2D
         float distance = Vector2.Distance(Position, _playerRef!.GlobalPosition);
         if (distance < _hitboxRadius)
         {
-            System.Console.WriteLine("Jucatorul a fost ucis de un bulgare!");
+            System.Console.WriteLine("The player was killed by a snowball.");
             _playerRef.QueueFree();
             QueueFree();
         }

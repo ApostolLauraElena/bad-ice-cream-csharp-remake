@@ -1,3 +1,15 @@
+/******************************************************************************
+ *
+ *  File: Enemy11.cs
+ *  Copyright: 2026, Bad Ice Cream Team
+ *  Description: Implements the Blue Cow enemy that breaks nearby ice walls.
+ *
+ *  This code and information are provided "as is" without warranty of any kind.
+ *  You are free to use this source code in the Bad Ice Cream project as long as
+ *  the original copyright notice is included.
+ *
+ ******************************************************************************/
+
 using BICEngine.core;
 using BICEngine.core.resources;
 using Raylib_cs;
@@ -21,7 +33,7 @@ public class Enemy11 : Enemy
     {
         speed = 100f;
 
-         SetEnemySprite("enemies/enemy11_blue_cow.png", 72f);
+        SetEnemySprite("enemies/enemy11_blue_cow.png", 72f);
     }
 
     /// <summary>
@@ -52,6 +64,6 @@ public class Enemy11 : Enemy
         int destroyed = MapReference.DestroyIceWallsAround((int)currentCell.X, (int)currentCell.Y);
 
         if (destroyed > 0)
-            System.Console.WriteLine($"Enemy 11 a spart {destroyed} ziduri de gheata din jur.");
+            System.Console.WriteLine($"Enemy 11 broke {destroyed} nearby ice walls.");
     }
 }

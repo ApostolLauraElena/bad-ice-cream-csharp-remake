@@ -1,3 +1,15 @@
+/******************************************************************************
+ *
+ *  File: Enemy.cs
+ *  Copyright: 2026, Bad Ice Cream Team
+ *  Description: Defines the common base behavior used by all enemy characters.
+ *
+ *  This code and information are provided "as is" without warranty of any kind.
+ *  You are free to use this source code in the Bad Ice Cream project as long as
+ *  the original copyright notice is included.
+ *
+ ******************************************************************************/
+
 using BICEngine.core;
 using BICEngine.core.resources;
 using BICGame.src.map;
@@ -23,10 +35,20 @@ public class Enemy : Character
     /// </summary>
     public Grid? MapReference { get; set; }
 
-    // --- Variabile pentru Game Over ---
+    /// <summary>
+    /// True after this enemy has killed the player and the game-over delay has started.
+    /// </summary>
     protected bool _isGameOver = false;
+
+    /// <summary>
+    /// Time elapsed since the game-over state was triggered.
+    /// </summary>
     protected float _gameOverTimer = 0f;
-    protected float _delayBeforeExit = 2.0f; // Dureaza 2s pana se inchide
+
+    /// <summary>
+    /// Delay, in seconds, before the game closes after a player collision.
+    /// </summary>
+    protected float _delayBeforeExit = 2.0f;
 
     /// <summary>
     /// Initializes a new enemy instance.
@@ -43,8 +65,6 @@ public class Enemy : Character
         _playerRef = playerRef;
         _animation = new AnimatedSprite2D(game);
         AddChild(_animation);
-
-        //SetEnemySprite("hop.png", 96f);
     }
 
     /// <inheritdoc/>
@@ -52,14 +72,13 @@ public class Enemy : Character
     {
         base.Update(delta);
 
-        // Daca jocul s-a terminat, doar crestem cronometrul, nu mai verificam coliziuni.
         if (_isGameOver)
         {
             _gameOverTimer += delta;
 
             if (_gameOverTimer >= _delayBeforeExit)
             {
-                Console.WriteLine("Jocul se inchide...");
+                Console.WriteLine("The game is closing...");
                 Environment.Exit(0);
             }
             return;
@@ -218,7 +237,7 @@ public class Enemy : Character
 
             if (distance < _hitboxRadius)
             {
-                Console.WriteLine($"[Coliziune] Jucatorul a fost ucis de {GetType().Name}!");
+                Console.WriteLine($"[Collision] The player was killed by {GetType().Name}!");
 
                 _playerRef.QueueFree();
                 _isGameOver = true;

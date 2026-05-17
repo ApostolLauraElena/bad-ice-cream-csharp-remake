@@ -1,3 +1,15 @@
+/******************************************************************************
+ *
+ *  File: Enemy10.cs
+ *  Copyright: 2026, Bad Ice Cream Team
+ *  Description: Implements the Cow enemy that breaks ice walls after repeated hits.
+ *
+ *  This code and information are provided "as is" without warranty of any kind.
+ *  You are free to use this source code in the Bad Ice Cream project as long as
+ *  the original copyright notice is included.
+ *
+ ******************************************************************************/
+
 using BICEngine.core;
 using BICEngine.core.resources;
 using BICGame.src.map.obstacles;
@@ -87,7 +99,7 @@ public class Enemy10 : Enemy
     public void HitIceWall()
     {
         _wallHits++;
-        System.Console.WriteLine($"Enemy 10 a lovit un zid! (Lovitura {_wallHits}/3)");
+        System.Console.WriteLine($"Enemy 10 hit a wall. (Hit {_wallHits}/3)");
 
         if (_wallHits >= 3)
             _wallHits = 0;
@@ -108,12 +120,12 @@ public class Enemy10 : Enemy
         }
 
         _wallHits++;
-        System.Console.WriteLine($"Enemy 10 a lovit zidul de gheata! (Lovitura {_wallHits}/3)");
+        System.Console.WriteLine($"Enemy 10 hit an ice wall. (Hit {_wallHits}/3)");
 
         if (_wallHits >= 3 && MapReference != null)
         {
             if (MapReference.TryDestroyIceWall(gridX, gridY))
-                System.Console.WriteLine("Enemy 10 a spart zidul de gheata!");
+                System.Console.WriteLine("Enemy 10 broke the ice wall.");
 
             _wallHits = 0;
         }

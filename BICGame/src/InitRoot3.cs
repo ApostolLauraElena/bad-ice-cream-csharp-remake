@@ -1,3 +1,15 @@
+/******************************************************************************
+ *
+ *  File: InitRoot3.cs
+ *  Copyright: 2026, Bad Ice Cream Team
+ *  Description: Provides a local test scene for enemy and grid integration.
+ *
+ *  This code and information are provided "as is" without warranty of any kind.
+ *  You are free to use this source code in the Bad Ice Cream project as long as
+ *  the original copyright notice is included.
+ *
+ ******************************************************************************/
+
 using BICEngine.core;
 using BICEngine.core.render;
 using BICGame.src.characters;
@@ -56,16 +68,16 @@ internal class InitRoot3 : IScene
 
         AddEnemy(grid, new Enemy1(game, player1, grid.CellToLocalPosition(5, 2)));
         AddEnemy(grid, new Enemy2(game, player1, grid.CellToLocalPosition(10, 6)));
-       // AddEnemy(grid, new Enemy2(game, player1, grid.CellToLocalPosition(10, 8)));
-       // AddEnemy(grid, new Enemy3(game, player1, grid.CellToLocalPosition(16, 2)));
-       // AddEnemy(grid, new Enemy4(game, player1, grid.CellToLocalPosition(17, 5)));
-       // AddEnemy(grid, new Enemy5(game, player1, grid.CellToLocalPosition(5, 12)));
-       // AddEnemy(grid, new Enemy6(game, player1, grid.CellToLocalPosition(14, 12)));
-        //AddEnemy(grid, new Enemy7(game, player1, grid.CellToLocalPosition(8, 10)));
-        //AddEnemy(grid, new Enemy8(game, player1, grid.CellToLocalPosition(17, 12)));
-       // AddEnemy(grid, new Enemy9(game, player1, grid.CellToLocalPosition(13, 3)));
-       // AddEnemy(grid, new Enemy10(game, player1, grid.CellToLocalPosition(5, 8)));
-       // AddEnemy(grid, new Enemy11(game, player1, grid.CellToLocalPosition(14, 8)));
+        AddEnemy(grid, new Enemy2(game, player1, grid.CellToLocalPosition(10, 8)));
+        AddEnemy(grid, new Enemy3(game, player1, grid.CellToLocalPosition(16, 2)));
+        AddEnemy(grid, new Enemy4(game, player1, grid.CellToLocalPosition(17, 5)));
+        AddEnemy(grid, new Enemy5(game, player1, grid.CellToLocalPosition(5, 12)));
+        AddEnemy(grid, new Enemy6(game, player1, grid.CellToLocalPosition(14, 12)));
+        AddEnemy(grid, new Enemy7(game, player1, grid.CellToLocalPosition(8, 10)));
+        AddEnemy(grid, new Enemy8(game, player1, grid.CellToLocalPosition(17, 12)));
+        AddEnemy(grid, new Enemy9(game, player1, grid.CellToLocalPosition(13, 3)));
+        AddEnemy(grid, new Enemy10(game, player1, grid.CellToLocalPosition(5, 8)));
+        AddEnemy(grid, new Enemy11(game, player1, grid.CellToLocalPosition(14, 8)));
 
         return scene;
     }

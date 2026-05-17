@@ -1,3 +1,15 @@
+/******************************************************************************
+ *
+ *  File: Enemy7.cs
+ *  Copyright: 2026, Bad Ice Cream Team
+ *  Description: Implements the Warthog enemy with periodic ice line casting.
+ *
+ *  This code and information are provided "as is" without warranty of any kind.
+ *  You are free to use this source code in the Bad Ice Cream project as long as
+ *  the original copyright notice is included.
+ *
+ ******************************************************************************/
+
 using BICEngine.core;
 using BICEngine.core.resources;
 using Raylib_cs;
@@ -57,7 +69,7 @@ public class Enemy7 : Enemy
                     CaptureCastDirection();
                     _currentState = State.Preparing;
                     _stateTimer = 0f;
-                    System.Console.WriteLine("Enemy 7 se opreste ca sa controleze gheata...");
+                    System.Console.WriteLine("Enemy 7 stops to control the ice.");
                 }
                 break;
 
@@ -101,7 +113,7 @@ public class Enemy7 : Enemy
     {
         if (MapReference == null)
         {
-            System.Console.WriteLine("Enemy 7 nu are MapReference setat.");
+            System.Console.WriteLine("Enemy 7 has no MapReference set.");
             return;
         }
 
@@ -112,6 +124,6 @@ public class Enemy7 : Enemy
             _castDirection
         );
 
-        System.Console.WriteLine($"Enemy 7 a modificat {changedTiles} tile-uri de gheata.");
+        System.Console.WriteLine($"Enemy 7 changed {changedTiles} ice tiles.");
     }
 }

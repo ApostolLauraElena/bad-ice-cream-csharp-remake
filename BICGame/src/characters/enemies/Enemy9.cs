@@ -1,3 +1,15 @@
+/******************************************************************************
+ *
+ *  File: Enemy9.cs
+ *  Copyright: 2026, Bad Ice Cream Team
+ *  Description: Implements the recolored flying Mosquito enemy.
+ *
+ *  This code and information are provided "as is" without warranty of any kind.
+ *  You are free to use this source code in the Bad Ice Cream project as long as
+ *  the original copyright notice is included.
+ *
+ ******************************************************************************/
+
 using BICEngine.core;
 using Raylib_cs;
 using System.Numerics;

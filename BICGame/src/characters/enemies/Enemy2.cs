@@ -1,3 +1,15 @@
+/******************************************************************************
+ *
+ *  File: Enemy2.cs
+ *  Copyright: 2026, Bad Ice Cream Team
+ *  Description: Implements the Eggs enemy with two movement forms.
+ *
+ *  This code and information are provided "as is" without warranty of any kind.
+ *  You are free to use this source code in the Bad Ice Cream project as long as
+ *  the original copyright notice is included.
+ *
+ ******************************************************************************/
+
 using BICEngine.core;
 using BICEngine.core.resources;
 using Raylib_cs;
@@ -46,7 +58,6 @@ public class Enemy2 : Enemy
         speed = _speedForm1;
         _direction = new Vector2(0, -1);
 
-        
         SetEnemySprite("enemies/enemy2_eggs.png", 70f);
     }
 
