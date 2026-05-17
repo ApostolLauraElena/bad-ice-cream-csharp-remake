@@ -1,7 +1,7 @@
 /******************************************************************************
  *
  *  File: Enemy5.cs
- *  Copyright: 2026, Bad Ice Cream Team
+ *  Copyright: 2026, Apostol Laura-Elena
  *  Description: Implements the Ice Eater enemy and its ice projectile.
  *
  *  This code and information are provided "as is" without warranty of any kind.

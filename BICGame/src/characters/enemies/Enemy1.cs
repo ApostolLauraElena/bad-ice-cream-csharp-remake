@@ -1,7 +1,7 @@
 /******************************************************************************
  *
  *  File: Enemy1.cs
- *  Copyright: 2026, Bad Ice Cream Team
+ *  Copyright: 2026, Apostol Laura-Elena
  *  Description: Implements the Log Man enemy with fixed pattern movement.
  *
  *  This code and information are provided "as is" without warranty of any kind.

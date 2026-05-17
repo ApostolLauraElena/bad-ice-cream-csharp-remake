@@ -1,7 +1,7 @@
 /******************************************************************************
  *
  *  File: Enemy2.cs
- *  Copyright: 2026, Bad Ice Cream Team
+ *  Copyright: 2026, Apostol Laura-Elena
  *  Description: Implements the Eggs enemy with two movement forms.
  *
  *  This code and information are provided "as is" without warranty of any kind.

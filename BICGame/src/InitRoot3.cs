@@ -1,7 +1,7 @@
 /******************************************************************************
  *
  *  File: InitRoot3.cs
- *  Copyright: 2026, Bad Ice Cream Team
+ *  Copyright: 2026, Apostol Laura-Elena
  *  Description: Provides a local test scene for enemy and grid integration.
  *
  *  This code and information are provided "as is" without warranty of any kind.

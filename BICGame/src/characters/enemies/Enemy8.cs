@@ -1,7 +1,7 @@
 /******************************************************************************
  *
  *  File: Enemy8.cs
- *  Copyright: 2026, Bad Ice Cream Team
+ *  Copyright: 2026, Apostol Laura-Elena
  *  Description: Implements the Narwhal enemy with chase, aim, dash, and rest states.
  *
  *  This code and information are provided "as is" without warranty of any kind.

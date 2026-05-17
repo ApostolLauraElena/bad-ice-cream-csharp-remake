@@ -1,7 +1,7 @@
 /******************************************************************************
  *
  *  File: Enemy10.cs
- *  Copyright: 2026, Bad Ice Cream Team
+ *  Copyright: 2026, Apostol Laura-Elena
  *  Description: Implements the Cow enemy that breaks ice walls after repeated hits.
  *
  *  This code and information are provided "as is" without warranty of any kind.
