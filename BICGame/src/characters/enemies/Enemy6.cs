@@ -1,7 +1,8 @@
-﻿using BICEngine.core;
+using BICEngine.core;
 using System.Numerics;
 
 namespace BICGame.src.characters.enemies;
+
 /// <summary>
 /// Represents a fast enemy that continuously tracks and chases the player across the map.
 /// </summary>
@@ -14,26 +15,28 @@ public class Enemy6 : Enemy
     /// <param name="player">Reference to the player node to chase and check collisions against.</param>
     /// <param name="position">The initial position of the enemy.</param>
     public Enemy6(Game game, Node2D player, Vector2 position = default)
-        : base(game, player, position) 
+        : base(game, player, position)
     {
         speed = 50f;
+        SetEnemySprite("enemies/enemy6_hatchedAlligator.png", 76f);
     }
+
     /// <summary>
-    /// Calculates the direction towards the player, updates the position to chase them, 
-    /// and checks for collisions.
+    /// Calculates the direct direction towards the player and moves without pathfinding.
     /// </summary>
     /// <param name="delta">Time elapsed since the last frame.</param>
     public override void Update(float delta)
     {
-        base.Update(delta); // Aici se va apela automat si logica de coliziune din Enemy.cs
+        base.Update(delta);
+        if (_isGameOver) return;
 
         if (Node.IsValid(ref _playerRef))
         {
-            Vector2 direction = _playerRef!.GlobalPosition - this.GlobalPosition;
+            Vector2 direction = _playerRef!.GlobalPosition - GetCurrentWorldPosition();
             if (direction.LengthSquared() > 0)
             {
                 _direction = Vector2.Normalize(direction);
-                Position += _direction * speed * delta;
+                TryMove(direction, delta);
             }
         }
     }

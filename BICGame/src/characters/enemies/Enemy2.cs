@@ -1,13 +1,13 @@
-﻿using BICEngine.core;
+using BICEngine.core;
 using BICEngine.core.resources;
-using System.Numerics;
-using System;
 using Raylib_cs;
+using System;
+using System.Numerics;
 
 namespace BICGame.src.characters.enemies;
 
 /// <summary>
-/// Enemy with 2 forms. Form 1 has a predefined pattern. Form 2 is fast and moves randomly.
+/// Enemy with 2 forms. Form 1 bounces vertically on grid obstacles. Form 2 is fast and chooses random free grid cells.
 /// Transforms into Form 2 when touching another Enemy2.
 /// </summary>
 public class Enemy2 : Enemy
@@ -19,91 +19,160 @@ public class Enemy2 : Enemy
     }
 
     private Form _currentForm = Form.Form1;
-    private float _speedForm1 = 70f; // Lent
-    private float _speedForm2 = 180f; // Rapid
+    private readonly float _speedForm1 = 70f;
+    private readonly float _speedForm2 = 180f;
 
-    // Variabile pentru Forma 1 (Pattern)
-    private float _patternTimer = 0f;
-    private float _timeToChangePattern = 2.0f;
-    private int _directionIndex = 0;
-    private readonly Vector2[] _pattern = { new Vector2(0, -1), new Vector2(0, 1) }; // Sus -> Jos
+    private bool _isMoving = false;
+    private Vector2 _targetPosition = Vector2.Zero;
+    private readonly Random _rng = new Random();
 
-    // Variabile pentru Forma 2 (Random)
-    private float _randomTimer = 0f;
-    private float _timeToChangeRandom = 1.5f;
-    private Random _rng = new Random();
+    private readonly Vector2[] _directions =
+    {
+        new Vector2(0, -1),
+        new Vector2(0, 1),
+        new Vector2(-1, 0),
+        new Vector2(1, 0)
+    };
 
+    /// <summary>
+    /// Initializes a new Enemy2 instance.
+    /// </summary>
+    /// <param name="game">Reference to the main game object.</param>
+    /// <param name="player">Reference to the player node used for collision detection.</param>
+    /// <param name="position">The initial position of the enemy.</param>
     public Enemy2(Game game, Node2D player, Vector2 position = default)
         : base(game, player, position)
     {
         speed = _speedForm1;
-        _direction = _pattern[_directionIndex];
+        _direction = new Vector2(0, -1);
 
-        Texture2D tex = AssetManager.LoadTexture("hop.png");
-        _animation.AddAnimation(0, tex, new(32, 32), 0, 0, 1, 0); 
-        _animation.AddAnimation(1, tex, new(32, 32), 1, 0, 1, 0);
-        _animation.Play(0);
+        
+        SetEnemySprite("enemies/enemy2_eggs.png", 70f);
     }
 
+    /// <summary>
+    /// Updates the current form and moves one grid cell at a time when a Grid reference is available.
+    /// </summary>
+    /// <param name="delta">Time elapsed since the last frame.</param>
     public override void Update(float delta)
     {
         base.Update(delta);
         if (_isGameOver) return;
 
         if (_currentForm == Form.Form1)
-        {
-            UpdateForm1(delta);
             CheckCollisionWithOtherEnemy2();
+
+        if (MapReference == null)
+        {
+            Position += _direction * speed * delta;
+            return;
+        }
+
+        if (!_isMoving)
+        {
+            if (_currentForm == Form.Form1)
+                TryStartForm1Step();
+            else
+                TryStartRandomStep();
         }
         else
         {
-            UpdateForm2(delta);
+            MoveToTarget(delta);
         }
-
-        Position += _direction * speed * delta;
     }
 
-    private void UpdateForm1(float delta)
+    /// <summary>
+    /// Moves Form 1 vertically and reverses direction when a real grid obstacle blocks the next cell.
+    /// </summary>
+    private void TryStartForm1Step()
     {
-        _patternTimer += delta;
-        if (_patternTimer >= _timeToChangePattern)
+        if (!TrySetTargetInDirection(_direction))
         {
-            _patternTimer = 0f;
-            _directionIndex = (_directionIndex + 1) % _pattern.Length;
-            _direction = _pattern[_directionIndex];
+            _direction = -_direction;
+            TrySetTargetInDirection(_direction);
         }
     }
 
-    private void UpdateForm2(float delta)
+    /// <summary>
+    /// Picks a random free neighboring cell for Form 2.
+    /// </summary>
+    private void TryStartRandomStep()
     {
-        _randomTimer += delta;
-        if (_randomTimer >= _timeToChangeRandom)
+        if (MapReference == null)
+            return;
+
+        Vector2 currentCell = GetCurrentCell();
+        List<Vector2> validDirections = new List<Vector2>();
+
+        foreach (Vector2 direction in _directions)
         {
-            _randomTimer = 0f;
-            // directie random (sus, jos, stanga sau dreapta)
-            int dir = _rng.Next(0, 4);
-            _direction = dir switch
-            {
-                0 => new Vector2(0, -1),
-                1 => new Vector2(0, 1),
-                2 => new Vector2(-1, 0),
-                _ => new Vector2(1, 0)
-            };
+            int targetX = (int)currentCell.X + (int)direction.X;
+            int targetY = (int)currentCell.Y + (int)direction.Y;
+
+            if (MapReference.CanMoveToCell(targetX, targetY, ignoreCharacters: true))
+                validDirections.Add(direction);
+        }
+
+        if (validDirections.Count == 0)
+            return;
+
+        _direction = validDirections[_rng.Next(validDirections.Count)];
+        TrySetTargetInDirection(_direction);
+    }
+
+    /// <summary>
+    /// Sets the target cell in the requested direction if it is free.
+    /// </summary>
+    private bool TrySetTargetInDirection(Vector2 direction)
+    {
+        if (MapReference == null)
+            return false;
+
+        Vector2 currentCell = GetCurrentCell();
+        int targetX = (int)currentCell.X + (int)direction.X;
+        int targetY = (int)currentCell.Y + (int)direction.Y;
+
+        if (!MapReference.CanMoveToCell(targetX, targetY, ignoreCharacters: true))
+            return false;
+
+        _targetPosition = MapReference.CellToLocalPosition(targetX, targetY);
+        _isMoving = true;
+        return true;
+    }
+
+    /// <summary>
+    /// Interpolates the enemy toward the selected grid cell.
+    /// </summary>
+    private void MoveToTarget(float delta)
+    {
+        float step = speed * delta;
+        Vector2 vectorToTarget = _targetPosition - Position;
+
+        if (vectorToTarget.Length() <= step)
+        {
+            Position = _targetPosition;
+            _isMoving = false;
+        }
+        else
+        {
+            Position += Vector2.Normalize(vectorToTarget) * step;
         }
     }
 
+    /// <summary>
+    /// Checks if this enemy touched another Form 1 Enemy2 and transforms both of them.
+    /// </summary>
     private void CheckCollisionWithOtherEnemy2()
     {
         if (Parent == null) return;
 
-        // Căutăm prin toți copiii nodului părinte să vedem dacă ne lovim de un alt Enemy2
         for (int i = 0; i < Parent.GetChildCount(); i++)
         {
             Node child = Parent.GetChild(i);
             if (child is Enemy2 otherEnemy && otherEnemy != this && otherEnemy._currentForm == Form.Form1)
             {
-                float distance = Vector2.Distance(this.GlobalPosition, otherEnemy.GlobalPosition);
-                if (distance < 20f) // S-au atins
+                float distance = Vector2.Distance(GlobalPosition, otherEnemy.GlobalPosition);
+                if (distance < 20f)
                 {
                     TransformToForm2();
                     otherEnemy.TransformToForm2();
@@ -112,10 +181,14 @@ public class Enemy2 : Enemy
         }
     }
 
+    /// <summary>
+    /// Transforms the enemy into its fast random movement form.
+    /// </summary>
     private void TransformToForm2()
     {
         _currentForm = Form.Form2;
         speed = _speedForm2;
-        _animation.Play(1); // Schimbă aspectul vizual
+        _isMoving = false;
+        _animation.Play(1);
     }
 }

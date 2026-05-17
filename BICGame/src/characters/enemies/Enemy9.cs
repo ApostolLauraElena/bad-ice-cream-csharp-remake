@@ -1,16 +1,16 @@
-﻿using BICEngine.core;
+using BICEngine.core;
+using Raylib_cs;
 using System.Numerics;
 
 namespace BICGame.src.characters.enemies;
 
-//Zboară peste obstacole, viteză medie. To do: e exact ca la enemy6 cand voi avea Grid-ul, Enemy 6 se va opri în ziduri, iar Enemy 9 le va ignora.
 /// <summary>
-/// Represents a fast enemy that continuously tracks and chases the player across the map.
+/// Flying enemy that continuously tracks the player and ignores grid obstacles.
 /// </summary>
 public class Enemy9 : Enemy
 {
     /// <summary>
-    /// Initializes a new Enemy6 instance with a high movement speed.
+    /// Initializes a new Enemy9 instance with medium movement speed.
     /// </summary>
     /// <param name="game">Reference to the main game object.</param>
     /// <param name="player">Reference to the player node to chase and check collisions against.</param>
@@ -19,23 +19,26 @@ public class Enemy9 : Enemy
         : base(game, player, position)
     {
         speed = 100f;
+        SetEnemySprite("enemies/enemy4_mosquitoes.png", 64f);
+        _animation.Tint = new Color(0.45f, 0.85f, 1.0f, 1.0f);
     }
+
     /// <summary>
-    /// Calculates the direction towards the player, updates the position to chase them, 
-    /// and checks for collisions.
+    /// Calculates the direct direction towards the player and flies over obstacles without pathfinding.
     /// </summary>
     /// <param name="delta">Time elapsed since the last frame.</param>
     public override void Update(float delta)
     {
-        base.Update(delta); // Aici se va apela automat si logica de coliziune din Enemy.cs
+        base.Update(delta);
+        if (_isGameOver) return;
 
         if (Node.IsValid(ref _playerRef))
         {
-            Vector2 direction = _playerRef!.GlobalPosition - this.GlobalPosition;
+            Vector2 direction = _playerRef!.GlobalPosition - GetCurrentWorldPosition();
             if (direction.LengthSquared() > 0)
             {
                 _direction = Vector2.Normalize(direction);
-                Position += _direction * speed * delta;
+                TryMove(direction, delta, ignoreObstacles: true);
             }
         }
     }
