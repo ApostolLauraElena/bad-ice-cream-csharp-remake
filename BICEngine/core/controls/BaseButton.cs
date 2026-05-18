@@ -1,5 +1,7 @@
 ﻿
+using BICEngine.core.systems;
 using BICTypes.src;
+using Raylib_cs;
 
 namespace BICEngine.core.controls;
 
@@ -8,10 +10,18 @@ namespace BICEngine.core.controls;
 /// </summary>
 public abstract class BaseButton : Control
 {
-    enum ActionModeOption
+    public enum ActionModeOption
     {
         ButtonRelease,
         ButtonPress
+    }
+
+    public enum ButtonStateOption
+    {
+        Normal,
+        Hover,
+        Press,
+        Disabled
     }
 
     public static readonly byte MouseLeft = 1 << 0;
@@ -43,6 +53,8 @@ public abstract class BaseButton : Control
     public readonly Signal Toggled;
 
     private ButtonGroup? _buttonGroup;
+    private bool _isPressed = false;
+    private bool _isMouseOverControl = false;
 
     public BaseButton(Game game) : base(game)
     {
@@ -54,8 +66,32 @@ public abstract class BaseButton : Control
 
     public byte ButtonMask { get; set; } = MouseLeft;
 
-    public bool IsPressed { get; internal set; } = false;
-    public bool IsKeepPressedOutside { get; set; } = false;
+    /// <summary>
+    /// Useful only when IsToggleModeActive is set to true.
+    /// Shows if the button is pressed down.
+    /// </summary>
+    public bool IsPressed
+    {
+        get => _isPressed;
+        internal set
+        {
+            if (value == _isPressed)
+                return;
+            if (value == true)
+                ButtonDown.EmitSignal();
+            else
+                ButtonUp.EmitSignal();
+
+            _isPressed = value;
+
+        }
+    }
+
+    public bool IsDisabled { get; set; } = false;
+
+    public bool IsToggleModeActive { get; set; } = false;
+
+    public ButtonStateOption State { get; set; } = ButtonStateOption.Normal;
 
     public ButtonGroup? ButtonGroup {
         get => _buttonGroup; 
@@ -66,10 +102,97 @@ public abstract class BaseButton : Control
         }
     }
 
-
-    public void Press()
+    public void Toggle(bool isToggled)
     {
+        if (IsToggleModeActive)
+        {
+            Toggled.EmitSignal(isToggled);
+            IsPressed = isToggled;
+        }
+    }
 
+    public override void Update(float delta)
+    {
+        base.Update(delta);
+        HandleBehaviour();
+    }
+
+
+    /// <summary>
+    /// Handles Mouse States and emitting Signals
+    /// </summary>
+    private void HandleBehaviour()
+    {
+        _isMouseOverControl = IsMouseOverControl();
+        if (IsDisabled)
+        {
+            State = ButtonStateOption.Disabled;
+            return;
+        }
+        else
+        {
+            if (State == ButtonStateOption.Disabled)
+                State = ButtonStateOption.Normal;
+        }
+
+        switch(State)
+        {
+            case ButtonStateOption.Press:
+                HandlePressState();
+                break;
+            case ButtonStateOption.Normal:
+                HandleNormalState();
+                break;
+            case ButtonStateOption.Hover:
+                HandleHoverState();
+                break;
+        }
+    }
+
+    private void HandlePressState()
+    {
+        if (Input.IsMouseButtonReleased(MouseButton.Left))
+        {
+            if (_isMouseOverControl)
+            {
+                Pressed.EmitSignal();
+                Toggle(!IsPressed);
+
+                if (IsToggleModeActive && IsPressed)
+                    return;
+                
+                State = ButtonStateOption.Hover;
+            }
+            else
+            {
+                if (IsToggleModeActive && IsPressed)
+                    return;
+                State = ButtonStateOption.Normal;
+            }
+        }
+    }
+
+    private void HandleHoverState()
+    {
+        if (_isMouseOverControl)
+        {
+            if (Input.IsMouseButtonPressed(MouseButton.Left))
+            {
+                State = ButtonStateOption.Press;
+                if (!IsToggleModeActive)
+                    IsPressed = true;
+            }
+        }
+        else
+        {
+            State = ButtonStateOption.Normal;
+        }
+    }
+
+    private void HandleNormalState()
+    {
+        if (_isMouseOverControl)
+            State = ButtonStateOption.Hover;
     }
 }
 
@@ -90,16 +213,19 @@ public class ButtonGroup : GObject
         if (_group.Contains(button))
             return;
         _group.Add(button);
-        button.Pressed.ConnectSignal(this, (args) => OnButtonPressed(button));
+        button.Pressed.ConnectSignal(this, () => OnButtonPressed(button));
     }
 
     public void OnButtonPressed(BaseButton button)
     {
-        if (_activeButton != button && Node.IsValid(ref _activeButton))
-            _activeButton!.IsPressed = false;
+        if (button is Button btn)
+            Console.WriteLine(btn.Label.Text);
+        if (_activeButton != button && Node.IsValid(ref _activeButton)) {
+            _activeButton!.Toggle(false);
+            _activeButton!.State = BaseButton.ButtonStateOption.Normal;
+        }
 
         _activeButton = button;
-        button.Press();
     }
 
     public void RemoveButton(BaseButton button)

@@ -23,6 +23,11 @@ public class Control : CanvasItem
         Ignore
     }
 
+    private Theme _defaultTheme = Theme.CreateDefaultTheme();
+    private Theme _theme;
+    private Vector2 _minS = Vector2.Zero;
+    private Vector2 _customMinSize = Vector2.Zero;
+
     // Transform
     private bool _isLocalTransformChanged = false;
     private Vector2 _size;
@@ -35,15 +40,36 @@ public class Control : CanvasItem
 
     public Control(Game game) : base(game)
     {
-
+        _theme = _defaultTheme;
+        Scale = Vector2.One;
+        ZIndex = 100;
+        UpdateGlobalProperties();
     }
 
 
-    public Theme? Theme { get; set; }
+    public Theme Theme
+    {
+        get => _theme;
+        set
+        {
+            if (value == null)
+                _theme = _defaultTheme;
+            else
+                _theme = value;
+        }
+    }
 
 
     // Layout
-    public Vector2 CustomMinimumSize { get; set; }
+    public Vector2 CustomMinimumSize
+    {
+        get => _customMinSize;
+        set
+        {
+            _customMinSize = value;
+            EnsureMinSize();
+        }
+    }
 
 
     public Vector2 Size
@@ -51,18 +77,13 @@ public class Control : CanvasItem
         get => _size;
         set
         {
-            if (value.X < CustomMinimumSize.X)
-                _size.X = CustomMinimumSize.X;
-            else
-                _size.X = value.X;
-
-
-            if (value.Y < CustomMinimumSize.Y)
-                _size.Y = CustomMinimumSize.Y;
-            else
-                _size.Y = value.Y;
+            _size = value;
+            EnsureMinSize();
+            OnSizeChanged();
         }
     }
+
+    public bool IsSizeShowing { get; set; } = true;
 
     // Mouse
     public MouseFilterOption MouseFilter { set; get; } = MouseFilterOption.Stop;
@@ -110,9 +131,6 @@ public class Control : CanvasItem
         }
     }
 
-    public Vector2 Offset { get; set; }
-
-
     /// <summary>
     /// GlobalPosition is the actual position of the node on screen.
     /// It works by adding the GlobalPosition of it's parent with the relative position of this node.
@@ -128,6 +146,16 @@ public class Control : CanvasItem
     /// GlobalRotation is the actual rotation of the node.
     /// </summary>
     public float GlobalRotation { get; private set; }
+
+    
+    private Vector2 _minSize {
+        get => _minS; 
+        set 
+        {
+            _minS = value;
+            EnsureMinSize();
+        } 
+    }
 
 
     /// <summary>
@@ -145,6 +173,26 @@ public class Control : CanvasItem
             _children[i].UpdateTree(delta);
     }
 
+    public bool IsMouseOverControl()
+    {
+        Vector2 mousePos = Raylib.GetMousePosition();
+
+        bool isInsideXAxis = (mousePos.X >= GlobalPosition.X && mousePos.X <= GlobalPosition.X + Size.X);
+        bool isInsideYAxis = (mousePos.Y >= GlobalPosition.Y && mousePos.Y <= GlobalPosition.Y + Size.Y);
+
+        return isInsideXAxis && isInsideYAxis;
+    }
+
+    internal virtual bool GUIInput(InputEvent iEvent)
+    {
+        return false;
+    }
+
+    protected virtual void OnSizeChanged()
+    {
+
+    }
+
     protected void DrawOrigin(Painter painter)
     {
         int lSize = 2;
@@ -153,6 +201,14 @@ public class Control : CanvasItem
         painter.DrawRectangle((int)GlobalPosition.X - lLength, (int)GlobalPosition.Y - lSize, lLength * 2, lSize * 2, Color.Red);
         painter.DrawCircle((int)GlobalPosition.X, (int)GlobalPosition.Y, 6, Color.Black);
     }
+
+    protected override void Draw(Painter painter)
+    {
+        base.Draw(painter);
+        if (IsSizeShowing)
+            painter.DrawRectangle((int)GlobalPosition.X, (int)GlobalPosition.Y, (int)Size.X, (int)Size.Y, new Color(0.3f, 0.5f, 1.0f, 0.5f));
+    }
+
 
     /// <summary>
     /// Update node's global transformation properties
@@ -175,10 +231,9 @@ public class Control : CanvasItem
                                   MathF.Sqrt(_globalTransform.M21 * _globalTransform.M21 + _globalTransform.M22 * _globalTransform.M22));
     }
 
-
-    internal virtual bool GUIInput(InputEvent iEvent)
+    private void EnsureMinSize()
     {
-        return false;
+        _size = Vector2.Max(Vector2.Max(_size, _minS), _customMinSize);
     }
 }
 

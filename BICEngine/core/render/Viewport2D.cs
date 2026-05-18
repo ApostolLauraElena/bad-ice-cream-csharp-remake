@@ -283,6 +283,9 @@ public class Viewport2D : Node2D, IComparable
             case 5:
                 Raylib.DrawTexturePro(command.Texture, command.Source, command.Dest, command.Origin, command.Rotation, command.Tint);
                 break;
+            case 6:
+                Raylib.DrawTextEx(command.Font, command.Text, new(command.X, command.Y), command.FontSize, command.LineSpacing, command.Tint);
+                break;
             default:
                 break;
         }

@@ -1,4 +1,9 @@
-﻿namespace BICEngine.core.controls;
+﻿using BICEngine.core.render;
+using Raylib_cs;
+using System.Diagnostics;
+using System.Numerics;
+
+namespace BICEngine.core.controls;
 
 
 /// <summary>
@@ -8,26 +13,116 @@
 public class Button : BaseButton
 {
 
-    public enum IconAlignmentOption
-    {
-        TopLeft,
-        TopMid,
-        TopRight,
-        MidLeft,
-        Centered,
-        MidRight,
-        BottomLeft,
-        BottomMid,
-        BottomRight
-    }
-
+    private AlignmentOption _iconAlignment = AlignmentOption.TopLeft;
+    private Color _defaultTint = Color.White;
+    private Color _hoverTint = new Color(0.8f, 0.8f, 0.8f);
+    private Color _pressedTint = new Color(0.6f, 0.6f, 0.6f);
+    private Color _disabledTint = new Color(0.2f, 0.2f, 0.2f);
 
     public Button(Game game) : base(game)
     {
+        Icon = new TextureRect(game);
+        Label = new Label(game);
+
+        Icon.OriginAnchor = TextureRect.OriginAnchorOption.TopLeft;
+        Icon.Scale = new(2.5f, 2.5f);
+        IconAlignment = AlignmentOption.Centered;
+
+        Label.TextAlignment = AlignmentOption.Centered;
+        Label.IsSizeShowing = false;
+
+        AddChild(Icon);
+        AddChild(Label);
+    }
+
+
+    public Label Label { get; private set; }
+    public TextureRect Icon { get; private set; }
+
+    // Icon behavior
+    public AlignmentOption IconAlignment
+    {
+        get => _iconAlignment;
+        set
+        {
+            if (_iconAlignment == value)
+                return;
+            _iconAlignment = value;
+            OnIconAligmentOptionChanged();
+        }
+    }
+    //public bool IsIconExpanded {get; set;} = false;
+
+
+    public override void OnZIndexChanged()
+    {
+        base.OnZIndexChanged();
+        if (Icon != null)
+        {
+            Icon.ZIndex = ZIndex;
+            Label.ZIndex = ZIndex;
+        }
 
     }
 
-    public IconAlignmentOption IconAlignment { get; set; } = IconAlignmentOption.TopLeft;
-    //public bool IsIconExpanded {get; set;} = false;
+
+    public override void Update(float delta)
+    {
+        base.Update(delta);
+        HandleSizeAndAligment();
+        HandleVisualAppearence();
+    }
+
+
+    protected override void Draw(Painter painter)
+    {
+        base.Draw(painter);
+    }
+
+
+    private void HandleSizeAndAligment()
+    {
+        Size = Vector2.Max(Vector2.Max(Size, Label.Size), Icon.Dest.Size);
+        Label.Size = Size;
+        // TODO: allign only when dest.size or size changes
+        Icon.Offset = -Aligment.AlignRectInsideRect(Size, Icon.Dest.Size, _iconAlignment);
+        Icon.IsSizeShowing = IsSizeShowing;
+    }
+
+    
+    private void HandleVisualAppearence()
+    {
+        switch(State)
+        {
+            case ButtonStateOption.Normal:
+                Tint = _defaultTint;
+                break;
+
+            case ButtonStateOption.Hover:
+                Tint = _hoverTint;
+                break;
+
+            case ButtonStateOption.Press:
+                Tint = _pressedTint;
+                break;
+
+            case ButtonStateOption.Disabled:
+                Tint = _disabledTint;
+                break;
+        }
+        Icon.Tint = Tint;
+        Label.Tint = Tint;
+    }
+
+
+    private void OnIconAligmentOptionChanged()
+    {
+        Icon.Offset = -Aligment.AlignRectInsideRect(Size, Icon.Dest.Size, _iconAlignment);
+    }
 
 }
+
+
+// Not implemented:
+// Text behavior having more options
+// flat button option

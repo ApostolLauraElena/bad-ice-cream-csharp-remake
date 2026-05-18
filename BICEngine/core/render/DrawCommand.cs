@@ -25,10 +25,11 @@ public struct DrawCommand()
     [FieldOffset(20)] public int Width;
     [FieldOffset(24)] public int Height;
 
-    // Used by DrawText
+    // Used by DrawText, DrawTextEx
     [FieldOffset(32)] public string Text = "";
     [FieldOffset(40)] public int FontSize;
-
+    [FieldOffset(44)] public int LineSpacing;
+    [FieldOffset(48)] public Font Font; // probably more than 60 bytes
 
     // Used by DrawTexture, DrawTexturePro
     [FieldOffset(40)] public Texture2D Texture; // 20 bytes
@@ -144,6 +145,24 @@ public struct DrawCommand()
         YSortValue = ySortValue;
         Tint = tint;
         Type = 5;
+        return this;
+    }
+
+    /// <summary>
+    /// Store values to use for Raylib.DrawText, Type 6
+    /// </summary>
+    internal DrawCommand InitTextExDrawing(Font font, string text, int x, int y, int fontSize, int lineSpacing, Color tint, int zIndex, int ySortValue)
+    {
+        Text = text;
+        X = x;
+        Y = y;
+        FontSize = fontSize;
+        Tint = tint;
+        ZIndex = zIndex;
+        YSortValue = ySortValue;
+        Type = 6;
+        LineSpacing = lineSpacing;
+        Font = font;
         return this;
     }
 }

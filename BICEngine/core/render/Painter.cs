@@ -213,4 +213,15 @@ public class Painter
         _viewport.AddDrawCommand(new DrawCommand().InitTextDrawing(text, x, y, fontSize, tint, zIndex, _ySortValue));
     }
 
+
+    public void DrawTextEx(Font font, string text, Vector2 pos, int fontSize, int lineSpacing, Color tint)
+    {
+        _viewport.AddDrawCommand(new DrawCommand().InitTextExDrawing(font, text, (int)pos.X, (int)pos.Y, fontSize, lineSpacing, tint, _zIndex, _ySortValue));
+    }
+
+    public void DrawTextEx(Font font, string text, Vector2 pos, int fontSize, int lineSpacing, Color tint, int zIndex)
+    {
+        _viewport.AddDrawCommand(new DrawCommand().InitTextExDrawing(font, text, (int)pos.X, (int)pos.Y, fontSize, lineSpacing, tint, zIndex, _ySortValue));
+    }
+
 }

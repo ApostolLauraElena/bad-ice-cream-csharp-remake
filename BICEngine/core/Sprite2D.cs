@@ -65,7 +65,6 @@ public class Sprite2D : Node2D
 
     public OriginAnchorOption OriginAnchor { set; get; } = OriginAnchorOption.BottomMid;
 
-    public Color Tint { get; set; } = Color.White;
 
 
     public bool FlipV {
@@ -137,6 +136,11 @@ public class Sprite2D : Node2D
             _isSourceRectOutdated = true;
             TextureChanged.EmitSignal();
         }
+    }
+
+    public Rectangle Dest
+    {
+        get => _dest;
     }
 
 

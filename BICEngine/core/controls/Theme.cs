@@ -71,6 +71,7 @@ public class Theme
             SHadowOffsetY = 2.0f,
             ShadowOutlineSize = 1.0f,
 
+            Font = Raylib.GetFontDefault(),
             FontSize = 16.0f
         };
     }

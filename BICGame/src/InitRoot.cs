@@ -1,4 +1,5 @@
 ﻿using BICEngine.core;
+using BICEngine.core.controls;
 using BICEngine.core.render;
 using BICEngine.core.resources;
 using BICGame.src.characters;
@@ -59,6 +60,35 @@ public class InitRoot : IScene
         Pepper testPepper = new(game, player1, new Vector2(150, 250));
         testPepper.MapReference = grid;
         grid.AddChild(testPepper);
+
+        Button button = new(game);
+        button.Position = new(200, 200);
+        button.Icon.Texture = AssetManager.LoadTexture("ui/20240707dragonHeaderB.png");
+        button.Label.Text = "Levels";
+
+
+        Button button2 = new(game);
+        button2.Position = new(200, 300);
+        button2.Icon.Texture = AssetManager.LoadTexture("ui/20240707dragonHeaderB.png");
+        button2.Label.Text = "Help";
+
+        Button button3 = new(game);
+        button3.Position = new(200, 400);
+        button3.Icon.Texture = AssetManager.LoadTexture("ui/20240707dragonHeaderB.png");
+        button3.Label.Text = "Exit";
+
+        Label label = new(game)
+        {
+            Position = new(500, 200),
+            Size = new(200, 100),
+            Text = "Levels",
+            ZIndex = 100
+        };
+
+        scene.AddChild(button);
+        scene.AddChild(button2);
+        scene.AddChild(button3);
+        scene.AddChild(label);
 
 
         return scene;

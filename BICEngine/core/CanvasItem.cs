@@ -1,4 +1,5 @@
 ﻿using BICEngine.core.render;
+using Raylib_cs;
 
 namespace BICEngine.core;
 
@@ -39,6 +40,10 @@ public abstract class CanvasItem : Node
     /// Zindex is capped at _topLevelPower without TopLevel true so it works as intended
     /// </summary>
     public bool TopLevel { get; set; }
+
+
+    public Color Tint { get; set; } = Color.White;
+
 
     /// <summary>
     /// Propriety that handles Visibility for current node and it's children when it's modified
@@ -89,6 +94,7 @@ public abstract class CanvasItem : Node
         set
         {
             _zIndex = Math.Clamp(value, -_topLevelPower, _topLevelPower - 1);
+            OnZIndexChanged();
         }
     }
 
@@ -105,6 +111,12 @@ public abstract class CanvasItem : Node
     public virtual int GetYSortValue()
     {
         return 0;
+    }
+
+
+    public virtual void OnZIndexChanged()
+    {
+
     }
 
 
