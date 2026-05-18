@@ -22,6 +22,7 @@ public class Game
     public readonly int Height = 9 * 90;
 
     private Queue<Node> _pengingFree = [];
+    private bool _isExitRequested = false;
 
     private readonly UnorderedList<IUnhandledInput> _unhandledInputListeners = [];
     private readonly UnorderedList<Control> _controlListeners = [];
@@ -41,6 +42,7 @@ public class Game
         AssetManager.Init(assetsPath);
 
         Root = new Viewport2D(this, (ushort)(Height + 200), 0, Width, Height);
+        Root.ProcessMode = Node.ProcessModeOption.ProcessModeAlways;
         Root.AddChild(initRoot.CreateScene(this));
     }
 
@@ -48,12 +50,17 @@ public class Game
 
     public Viewport2D Root { get; private set; }
 
+    public void RequestExit()
+    {
+        _isExitRequested = true;
+    }
+
     /// <summary>
     /// Runs the game, handles input update, game update, draw, and freeing nodes at the end of frame
     /// </summary>
     public void Run()
     {
-        while (!Raylib.WindowShouldClose())
+        while (!Raylib.WindowShouldClose() && !_isExitRequested)
         {
             Input.Update();
             UpdateInputListeners();

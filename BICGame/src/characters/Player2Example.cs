@@ -1,3 +1,15 @@
+/******************************************************************************
+ *
+ *  File: Player2Example.cs
+ *  Copyright: 2026, Gheorghiu Adelina Ioana
+ *  Description: Configures the second player controls, sprites, and animations.
+ *
+ *  This code and information are provided "as is" without warranty of any kind.
+ *  You are free to use this source code in the Bad Ice Cream project as long as
+ *  the original copyright notice is included.
+ *
+ ******************************************************************************/
+
 using BICEngine.core;
 using BICEngine.core.resources;
 using BICEngine.core.systems;
@@ -6,14 +18,18 @@ using System.Numerics;
 
 namespace BICGame.src.characters;
 
-/// @brief Configurare concretă pentru al doilea jucător, folosind tastele săgeți.
+/// <summary>
+/// Concrete setup for the second player using the arrow keys.
+/// </summary>
 public class Player2Example : Player
 {
-    /// @brief Inițializează al doilea jucător, animațiile și maparea input-ului.
-    /// @param game Instanța jocului.
-    /// @param position Poziția inițială în lume.
-    /// @param scale Scala inițială a jucătorului.
-    /// @param rotation Rotația inițială a jucătorului.
+    /// <summary>
+    /// Initializes the second player animations and input mapping.
+    /// </summary>
+    /// <param name="game">Reference to the main game object.</param>
+    /// <param name="position">Initial world position.</param>
+    /// <param name="scale">Initial player scale.</param>
+    /// <param name="rotation">Initial player rotation.</param>
     public Player2Example(Game game, Vector2 position = default, Vector2? scale = null, float rotation = 0.0f) : base(game, position, scale, rotation)
     {
         Texture2D moveTexture = AssetManager.LoadTexture("character_1-8.png");

@@ -1,3 +1,15 @@
+/******************************************************************************
+ *
+ *  File: Player1Example.cs
+ *  Copyright: 2026, Gheorghiu Adelina Ioana
+ *  Description: Configures the first player controls, sprites, and animations.
+ *
+ *  This code and information are provided "as is" without warranty of any kind.
+ *  You are free to use this source code in the Bad Ice Cream project as long as
+ *  the original copyright notice is included.
+ *
+ ******************************************************************************/
+
 using BICEngine.core;
 using BICEngine.core.resources;
 using BICEngine.core.systems;
@@ -6,14 +18,18 @@ using System.Numerics;
 
 namespace BICGame.src.characters;
 
-/// @brief Configurare concretă pentru primul jucător, folosind tastele WASD și Tab.
+/// <summary>
+/// Concrete setup for the first player using WASD and Tab.
+/// </summary>
 public class Player1Example : Player
 {
-    /// @brief Inițializează primul jucător, animațiile și maparea input-ului.
-    /// @param game Instanța jocului.
-    /// @param position Poziția inițială în lume.
-    /// @param scale Scala inițială a jucătorului.
-    /// @param rotation Rotația inițială a jucătorului.
+    /// <summary>
+    /// Initializes the first player animations and input mapping.
+    /// </summary>
+    /// <param name="game">Reference to the main game object.</param>
+    /// <param name="position">Initial world position.</param>
+    /// <param name="scale">Initial player scale.</param>
+    /// <param name="rotation">Initial player rotation.</param>
     public Player1Example(Game game, Vector2 position = default, Vector2? scale = null, float rotation = 0.0f) : base(game, position, scale, rotation)
     {
         Texture2D moveTexture = AssetManager.LoadTexture("character_1-8.png");
@@ -29,7 +45,6 @@ public class Player1Example : Player
         _moveUp = ActionNames.MoveUp1;
         _moveDown = ActionNames.MoveDown1;
         _useIceAbility = ActionNames.UseIceAbility1;
-
 
         InputMap.AddAction(_moveLeft, new(KeyboardKey.A));
         InputMap.AddAction(_moveRight, new(KeyboardKey.D));

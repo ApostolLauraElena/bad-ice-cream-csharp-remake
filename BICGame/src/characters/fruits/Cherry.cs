@@ -1,3 +1,15 @@
+/******************************************************************************
+ *
+ *  File: Cherry.cs
+ *  Copyright: 2026, Gheorghiu Adelina Ioana
+ *  Description: Implements the cherry fruit teleport behavior.
+ *
+ *  This code and information are provided "as is" without warranty of any kind.
+ *  You are free to use this source code in the Bad Ice Cream project as long as
+ *  the original copyright notice is included.
+ *
+ ******************************************************************************/
+
 using BICEngine.core;
 using BICGame.src.map;
 using System;
@@ -5,41 +17,46 @@ using System.Numerics;
 
 namespace BICGame.src.characters.fruits;
 
-/// @brief Fruct care se teleportează periodic după o animație de micșorare.
+/// <summary>
+/// Fruit that periodically teleports after a shrinking animation.
+/// </summary>
 internal class Cherry : Fruit
 {
     private float _timer = 0;
     private float _teleportTime = 4f;
     private Random _rng = new Random();
 
-    // Stările animației
+    /// <summary>
+    /// Animation states used during teleporting.
+    /// </summary>
     private enum CherryState { Idle, Shrinking, Growing }
     private CherryState _currentState = CherryState.Idle;
 
-    // Setările pentru efectul de Scale
-    private float _maxScale = 2f;   // Dimensiunea ei standard (din clasa de bază)
-    private float _scaleSpeed = 8f; // Cât de rapid face animația (unități pe secundă)
+    private float _maxScale = 2f;
+    private float _scaleSpeed = 8f;
 
-    /// @brief Inițializează cireșele la poziția dată.
-    /// @param game Instanța jocului.
-    /// @param playerRef Referința către jucătorul care poate colecta fructul.
-    /// @param position Poziția inițială în lume.
+    /// <summary>
+    /// Initializes the cherry fruit at the given position.
+    /// </summary>
+    /// <param name="game">Reference to the main game object.</param>
+    /// <param name="playerRef">Reference to the player that can collect the fruit.</param>
+    /// <param name="position">Initial world position.</param>
     public Cherry(Game game, Node2D playerRef, Vector2 position = default) : base(game, playerRef, "fruits/cirese.png", position)
     {
         ScoreValue = 40;
         this.Scale = new Vector2(_maxScale, _maxScale);
     }
 
-    /// @brief Actualizează animația de scalare, teleportarea și logica de bază a fructului.
-    /// @param delta Timpul scurs de la ultimul frame.
+    /// <summary>
+    /// Updates scaling animation, teleport timing, and base fruit behavior.
+    /// </summary>
+    /// <param name="delta">Elapsed time since the previous frame.</param>
     public override void Update(float delta)
     {
-        base.Update(delta); // Logica de îngheț și coliziuni
+        base.Update(delta);
 
-        // Dacă e înghețată, se oprește și animația de scale în locul în care era (efect cool!)
         if (_isCollected || MapReference == null || _isFrozen) return;
 
-        // Logica animației și a teleportării
         switch (_currentState)
         {
             case CherryState.Idle:
@@ -47,18 +64,18 @@ internal class Cherry : Fruit
                 if (_timer >= _teleportTime)
                 {
                     _timer = 0f;
-                    _currentState = CherryState.Shrinking; // Începe să se facă mică
+                    _currentState = CherryState.Shrinking;
                 }
                 break;
 
             case CherryState.Shrinking:
                 float shrinkVal = Scale.X - (_scaleSpeed * delta);
 
-                if (shrinkVal <= 0.1f) // Când s-a făcut suficient de mică
+                if (shrinkVal <= 0.1f)
                 {
                     Scale = new Vector2(0.1f, 0.1f);
-                    Teleport(); // Acum o mutăm fizic, cât timp e "invizibilă"
-                    _currentState = CherryState.Growing; // Începe să crească la loc
+                    Teleport();
+                    _currentState = CherryState.Growing;
                 }
                 else
                 {
@@ -69,10 +86,10 @@ internal class Cherry : Fruit
             case CherryState.Growing:
                 float growVal = Scale.X + (_scaleSpeed * delta);
 
-                if (growVal >= _maxScale) // Când a ajuns la loc la mărimea maximă
+                if (growVal >= _maxScale)
                 {
                     Scale = new Vector2(_maxScale, _maxScale);
-                    _currentState = CherryState.Idle; // Reîncepe cronometrul de 4 secunde
+                    _currentState = CherryState.Idle;
                 }
                 else
                 {
@@ -82,7 +99,9 @@ internal class Cherry : Fruit
         }
     }
 
-    /// @brief Mută cireșele într-o celulă liberă aleasă aleatoriu.
+    /// <summary>
+    /// Moves the cherry fruit to a random free grid cell.
+    /// </summary>
     private void Teleport()
     {
         if (MapReference == null)
@@ -98,7 +117,6 @@ internal class Cherry : Fruit
             randomGridX = _rng.Next(1, MapReference.Width - 1);
             randomGridY = _rng.Next(1, MapReference.Height - 1);
 
-            // Ne asigurăm că noua poziție e liberă de obstacole
             if (!MapReference.IsSpaceOccupied(randomGridX, randomGridY))
             {
                 foundSpot = true;

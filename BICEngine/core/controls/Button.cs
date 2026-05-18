@@ -18,6 +18,10 @@ public class Button : BaseButton
     private Color _hoverTint = new Color(0.8f, 0.8f, 0.8f);
     private Color _pressedTint = new Color(0.6f, 0.6f, 0.6f);
     private Color _disabledTint = new Color(0.2f, 0.2f, 0.2f);
+    private Color _defaultBackground = new(76, 104, 164, 235);
+    private Color _hoverBackground = new(104, 139, 210, 245);
+    private Color _pressedBackground = new(50, 74, 126, 245);
+    private Color _disabledBackground = new(42, 54, 76, 210);
 
     public Button(Game game) : base(game)
     {
@@ -96,18 +100,22 @@ public class Button : BaseButton
         {
             case ButtonStateOption.Normal:
                 Tint = _defaultTint;
+                BackgroundColor = _defaultBackground;
                 break;
 
             case ButtonStateOption.Hover:
                 Tint = _hoverTint;
+                BackgroundColor = _hoverBackground;
                 break;
 
             case ButtonStateOption.Press:
                 Tint = _pressedTint;
+                BackgroundColor = _pressedBackground;
                 break;
 
             case ButtonStateOption.Disabled:
                 Tint = _disabledTint;
+                BackgroundColor = _disabledBackground;
                 break;
         }
         Icon.Tint = Tint;

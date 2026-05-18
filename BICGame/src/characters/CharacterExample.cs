@@ -1,23 +1,42 @@
-﻿using BICEngine.core;
+/******************************************************************************
+ *
+ *  File: CharacterExample.cs
+ *  Copyright: 2026, Gheorghiu Adelina Ioana
+ *  Description: Provides a simple character example for local testing.
+ *
+ *  This code and information are provided "as is" without warranty of any kind.
+ *  You are free to use this source code in the Bad Ice Cream project as long as
+ *  the original copyright notice is included.
+ *
+ ******************************************************************************/
+
+using BICEngine.core;
 using BICEngine.core.utils;
 using System.Numerics;
 
 namespace BICGame.src.characters;
 
-
 /// <summary>
-/// Example of how to make a character class, only for testing
-/// Shouldn't be inherited from, create a new Character class
+/// Simple character example used for local testing.
 /// </summary>
 public class CharacterExample : Node2D
 {
     protected int speed = 0;
 
+    /// <summary>
+    /// Initializes the example character with its initial transform.
+    /// </summary>
+    /// <param name="game">Reference to the main game object.</param>
+    /// <param name="position">Initial world position.</param>
+    /// <param name="scale">Initial character scale.</param>
+    /// <param name="rotation">Initial character rotation.</param>
     public CharacterExample(Game game, Vector2 position = default, Vector2? scale = null, float rotation = 0.0f) : base(game, position, scale, rotation)
     {
     }
 
-
+    /// <summary>
+    /// Checks whether the movement speed was configured after entering the scene.
+    /// </summary>
     protected override void Ready()
     {
         base.Ready();

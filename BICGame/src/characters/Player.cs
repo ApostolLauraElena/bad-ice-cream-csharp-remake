@@ -1,3 +1,15 @@
+/******************************************************************************
+ *
+ *  File: Player.cs
+ *  Copyright: 2026, Gheorghiu Adelina Ioana
+ *  Description: Defines shared player movement, input handling, and ice ability behavior.
+ *
+ *  This code and information are provided "as is" without warranty of any kind.
+ *  You are free to use this source code in the Bad Ice Cream project as long as
+ *  the original copyright notice is included.
+ *
+ ******************************************************************************/
+
 using BICEngine.core;
 using BICEngine.core.interfaces;
 using BICEngine.core.systems;
@@ -8,10 +20,14 @@ using System;
 using System.Numerics;
 namespace BICGame.src.characters;
 
-/// @brief Personaj controlabil care se deplasează pe grid și poate folosi abilitatea de gheață.
+/// <summary>
+/// Controllable character that moves on the grid and uses the ice ability.
+/// </summary>
 public class Player : Character, IUnhandledInput
 {
-    /// @brief Tastele direcționale urmărite pentru deplasarea jucătorului.
+    /// <summary>
+    /// Directional and ability keys tracked for player movement.
+    /// </summary>
     protected enum KeyValues
     {
         Up,
@@ -20,7 +36,9 @@ public class Player : Character, IUnhandledInput
         Right,
     }
 
-    /// @brief Identificatorii animațiilor folosite de jucător.
+    /// <summary>
+    /// Animation identifiers used by the player.
+    /// </summary>
     protected enum AnimationNames
     {
         MoveLeft,
@@ -30,7 +48,9 @@ public class Player : Character, IUnhandledInput
         Idle
     }
 
-    /// @brief Stările principale ale jucătorului.
+    /// <summary>
+    /// Main movement states used by the player.
+    /// </summary>
     protected enum State
     {
         Move,
@@ -42,8 +62,7 @@ public class Player : Character, IUnhandledInput
     protected AnimatedSprite2D _animation;
     protected State _state = State.Idle;
     protected ActionName _moveLeft, _moveRight, _moveUp, _moveDown, _useIceAbility;
-    
-    
+
     private Vector2 _direction = new(0);
     private Vector2 _lastDirection = new(0, 1);
     private Vector2 _targetPosition;
@@ -51,28 +70,33 @@ public class Player : Character, IUnhandledInput
 
     public Grid MapReference { get; set; }
 
-    /// @brief Inițializează jucătorul, animația și valorile de randare.
-    /// @param game Instanța jocului.
-    /// @param position Poziția inițială în lume.
-    /// @param scale Scala inițială a jucătorului.
-    /// @param rotation Rotația inițială a jucătorului.
+    /// <summary>
+    /// Initializes the player, animation node, and default movement values.
+    /// </summary>
+    /// <param name="game">Reference to the main game object.</param>
+    /// <param name="position">Initial world position.</param>
+    /// <param name="scale">Initial player scale.</param>
+    /// <param name="rotation">Initial player rotation.</param>
     public Player(Game game, Vector2 position = default, Vector2? scale = null, float rotation = 0.0f) : base(game, position, scale, rotation)
     {
         speed = 150;
         _animation = new(game);
         AddChild(_animation);
 
-
     }
 
-    /// @brief Așază jucătorul pe grid după intrarea în scenă.
+    /// <summary>
+    /// Snaps the player to the grid after entering the scene.
+    /// </summary>
     protected override void Ready()
     {
         base.Ready();
         SnapToGrid();
     }
 
-    /// @brief Aliniază poziția jucătorului la cea mai apropiată celulă din grid.
+    /// <summary>
+    /// Aligns the player position to the closest grid cell.
+    /// </summary>
     private void SnapToGrid()
     {
         float snappedX = (float)Math.Round(Position.X / Grid.TILE_SIZE) * Grid.TILE_SIZE;
@@ -81,9 +105,10 @@ public class Player : Character, IUnhandledInput
         _targetPosition = Position;
     }
 
-
-    /// @brief Actualizează deplasarea, starea și animația jucătorului.
-    /// @param delta Timpul scurs de la ultimul frame.
+    /// <summary>
+    /// Updates player movement, state, and animation.
+    /// </summary>
+    /// <param name="delta">Elapsed time since the previous frame.</param>
     public override void Update(float delta)
     {
         base.Update(delta);
@@ -119,7 +144,7 @@ public class Player : Character, IUnhandledInput
             if (distanceToTarget <= step)
             {
                 Position = _targetPosition;
-                _state = State.Idle; 
+                _state = State.Idle;
             }
             else
             {
@@ -130,9 +155,11 @@ public class Player : Character, IUnhandledInput
         UpdateAnimation();
     }
 
-    /// @brief Procesează input-ul neconsumat pentru deplasare și abilitatea de gheață.
-    /// @param iEvent Evenimentul de input primit de motor.
-    /// @return True dacă evenimentul a fost consumat, altfel false.
+    /// <summary>
+    /// Processes unhandled input for movement and the ice ability.
+    /// </summary>
+    /// <param name="iEvent">Input event received by the game.</param>
+    /// <returns>True when the event was consumed; otherwise, false.</returns>
     public bool UnhandledInput(InputEvent iEvent)
     {
 
@@ -189,7 +216,9 @@ public class Player : Character, IUnhandledInput
         return false;
     }
 
-    /// @brief Încearcă să folosească abilitatea de gheață în direcția curentă.
+    /// <summary>
+    /// Tries to use the ice ability in the current facing direction.
+    /// </summary>
     private void TryUseIceAbility()
     {
         if (_state == State.Died || MapReference == null)
@@ -197,8 +226,8 @@ public class Player : Character, IUnhandledInput
 
         if (_state == State.Move)
         {
-            Position = _targetPosition; 
-            _state = State.Idle;        
+            Position = _targetPosition;
+            _state = State.Idle;
 
             _keysActive.Clear();
         }
@@ -208,7 +237,9 @@ public class Player : Character, IUnhandledInput
         ExecuteIceAbility();
     }
 
-    /// @brief Creează sau distruge pereți de gheață pe linia din fața jucătorului.
+    /// <summary>
+    /// Creates or destroys ice walls in a line in front of the player.
+    /// </summary>
     private void ExecuteIceAbility()
     {
         int startX = (int)Math.Round(Position.X / Grid.TILE_SIZE);
@@ -252,14 +283,16 @@ public class Player : Character, IUnhandledInput
                 {
                     break;
                 }
-            } 
+            }
 
             currentX += (int)_lastDirection.X;
             currentY += (int)_lastDirection.Y;
         }
     }
 
-    /// @brief Selectează animația potrivită în funcție de ultima direcție de mișcare.
+    /// <summary>
+    /// Selects the animation that matches the latest movement direction.
+    /// </summary>
     private void UpdateAnimation()
     {
         float animSpeed = (_state == State.Move) ? (speed / 150.0f) : 0f;
@@ -270,8 +303,10 @@ public class Player : Character, IUnhandledInput
         else if (_lastDirection.X == -1) _animation.Play((int)AnimationNames.MoveLeft, animSpeed, true);
     }
 
-    /// @brief Scoate o tastă din lista de taste active.
-    /// @param keyVal Tasta care a fost eliberată.
+    /// <summary>
+    /// Removes a released key from the active key list.
+    /// </summary>
+    /// <param name="keyVal">The key that was released.</param>
     private void KeyReleased(KeyValues keyVal)
     {
         for (int i = _keysActive.Count - 1; i >= 0; --i)
@@ -279,7 +314,9 @@ public class Player : Character, IUnhandledInput
                 _keysActive.RemoveAt(i);
     }
 
-    /// @brief Calculează direcția curentă pe baza ultimei taste active.
+    /// <summary>
+    /// Calculates the current direction from the latest active key.
+    /// </summary>
     private void CalculateDirection()
     {
         _direction = _keysActive.Count == 0 ? Vector2.Zero : _keysActive.Last() switch

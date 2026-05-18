@@ -1,8 +1,9 @@
-﻿using BICEngine.core;
+using BICEngine.core;
 using BICEngine.core.render;
 using BICGame.src.characters;
 using BICGame.src.characters.fruits;
-using BICGame.src.map; 
+using BICGame.src.map;
+using BICGame.src.ui;
 using System.Numerics;
 
 namespace BICGame.src;
@@ -33,7 +34,7 @@ public class InitRoot2 : IScene
         Strawberry testStrawberry = new(game, player1, new Vector2(320, 320));
         testStrawberry.MapReference = grid;
         scene.AddChild(testStrawberry);
-        
+
         Nut testNut = new(game, player1, new Vector2(200, 200));
         testNut.MapReference = grid;
         scene.AddChild(testNut);
@@ -50,6 +51,8 @@ public class InitRoot2 : IScene
         testPepper.MapReference = grid;
         scene.AddChild(testPepper);
 
+        GameUi ui = new(game);
+        scene.AddChild(ui.Root);
 
         return scene;
     }

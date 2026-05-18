@@ -1,3 +1,15 @@
+/******************************************************************************
+ *
+ *  File: PineApple.cs
+ *  Copyright: 2026, Gheorghiu Adelina Ioana
+ *  Description: Implements the flying pineapple collectible fruit.
+ *
+ *  This code and information are provided "as is" without warranty of any kind.
+ *  You are free to use this source code in the Bad Ice Cream project as long as
+ *  the original copyright notice is included.
+ *
+ ******************************************************************************/
+
 using BICEngine.core;
 using BICGame.src.map;
 using BICGame.src.map.obstacles;
@@ -6,12 +18,14 @@ using System.Numerics;
 
 namespace BICGame.src.characters.fruits;
 
-/// @brief Fruct zburător care poate trece peste obstacole și își schimbă scala peste gheață.
+/// <summary>
+/// Flying fruit that can pass over obstacles and change scale over ice.
+/// </summary>
 internal class Pineapple : Fruit
 {
-    private float _speed = 120f; // Viteză medie
+    private float _speed = 120f;
     private float _timer = 0;
-    private float _time = 1.5f; // Schimbă direcția puțin mai des
+    private float _time = 1.5f;
     private Vector2 _targetPosition;
     private Vector2 _currentDirection = Vector2.Zero;
     private bool _isMoving = false;
@@ -22,15 +36,17 @@ internal class Pineapple : Fruit
         new Vector2(0, -1), new Vector2(1, 0), new Vector2(0, 1), new Vector2(-1, 0)
     };
 
-    /// @brief Inițializează ananasul la poziția dată.
-    /// @param game Instanța jocului.
-    /// @param playerRef Referința către jucătorul care poate colecta fructul.
-    /// @param position Poziția inițială în lume.
+    /// <summary>
+    /// Initializes the pineapple fruit at the given position.
+    /// </summary>
+    /// <param name="game">Reference to the main game object.</param>
+    /// <param name="playerRef">Reference to the player that can collect the fruit.</param>
+    /// <param name="position">Initial world position.</param>
     public Pineapple(Game game, Node2D playerRef, Vector2 position = default) : base(game, playerRef, "fruits/ananas.png", position)
     {
-        ScoreValue = 70; // Scor specific pentru Ananas
+        ScoreValue = 70;
         PickRandomDirection();
-        
+
         this.Scale = new Vector2(2.2f, 2.2f);
         this.InheritYSortValue = false;
         if (_sprite != null)
@@ -40,13 +56,14 @@ internal class Pineapple : Fruit
         }
     }
 
-    /// @brief Actualizează deplasarea ananasului și efectul de zbor peste gheață.
-    /// @param delta Timpul scurs de la ultimul frame.
+    /// <summary>
+    /// Updates pineapple movement and scaling while flying over ice.
+    /// </summary>
+    /// <param name="delta">Elapsed time since the previous frame.</param>
     public override void Update(float delta)
     {
-        base.Update(delta); // Verifică automat dacă intră în gheață
+        base.Update(delta);
 
-        // Dacă e colectat, nu are hartă sau e prins în gheață, anulăm mișcarea
         if (_isCollected || MapReference == null || _isFrozen)
         {
             _isMoving = false;
@@ -66,7 +83,6 @@ internal class Pineapple : Fruit
             float nextPosY = Position.Y + (_currentDirection.Y * Grid.TILE_SIZE);
             Vector2 nextPosition = new Vector2(nextPosX, nextPosY);
 
-            // Folosește noul CanMoveTo modificat mai jos
             if (CanMoveTo(nextPosition))
             {
                 _targetPosition = nextPosition;
@@ -74,7 +90,6 @@ internal class Pineapple : Fruit
             }
             else
             {
-                // Dacă se lovește de marginea hărții sau dă de jucător, alege altă direcție
                 PickRandomDirection();
             }
         }
@@ -95,17 +110,19 @@ internal class Pineapple : Fruit
         }
     }
 
-    /// @brief Alege aleatoriu următoarea direcție de deplasare.
+    /// <summary>
+    /// Chooses the next random movement direction.
+    /// </summary>
     private void PickRandomDirection()
     {
         _currentDirection = _directions[_rng.Next(_directions.Length)];
     }
 
     /// <summary>
-    /// Suprascriem verificarea coliziunilor special pentru Ananas (Fly + Avoid Player)
+    /// Checks whether the pineapple can fly into a cell while avoiding map edges and players.
     /// </summary>
-    /// @param position Poziția în lume care trebuie verificată.
-    /// @return True dacă ananasul poate zbura în celula respectivă, altfel false.
+    /// <param name="position">World position that should be checked.</param>
+    /// <returns>True when the pineapple can fly into the cell; otherwise, false.</returns>
     protected override bool CanMoveTo(Vector2 position)
     {
         if (MapReference == null)
@@ -116,44 +133,38 @@ internal class Pineapple : Fruit
         int gridX = (int)Math.Round(position.X / Grid.TILE_SIZE);
         int gridY = (int)Math.Round(position.Y / Grid.TILE_SIZE);
 
-        // 1. Verificăm să nu iasă din marginile exterioare ale hărții
         if (gridX <= 0 || gridY <= 0 || gridX >= MapReference.Width - 1 || gridY >= MapReference.Height - 1)
         {
             return false;
         }
 
-        // 2. Zboară peste obstacole (SĂRIM PESTE verificarea MapReference.IsSpaceOccupied)
-
-        // 3. Nu calcă pe jucător
         if (MapReference.IsCharacterAt(gridX, gridY))
         {
             return false;
         }
 
-        return true; // Poate zbura aici!
+        return true;
     }
 
-    /// @brief Actualizează scala ananasului când zboară peste un perete de gheață.
+    /// <summary>
+    /// Updates pineapple scale while it flies over an ice wall.
+    /// </summary>
     protected override void CheckIceStatus()
     {
         if (MapReference == null) return;
 
-        // Aflăm pe ce căsuță din grilă zboară acum
         int currentGridX = (int)Math.Round(Position.X / Grid.TILE_SIZE);
         int currentGridY = (int)Math.Round(Position.Y / Grid.TILE_SIZE);
 
         Node2D currentNode = MapReference.GetLayer2Node(currentGridX, currentGridY);
 
-        // Dacă zboară peste un perete de gheață
         if (currentNode is IceWall)
         {
-            // Îl facem mai mare (pare că vine spre cameră)
             this.Scale = new Vector2(3f, 3f);
             _sprite.ZIndex = 100;
         }
         else
         {
-            // Revine la dimensiunea normală când zboară peste podeaua goală
             this.Scale = new Vector2(2.2f, 2.2f);
             _sprite.ZIndex = 0;
         }

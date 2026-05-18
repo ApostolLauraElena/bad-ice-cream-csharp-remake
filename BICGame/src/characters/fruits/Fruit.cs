@@ -1,3 +1,15 @@
+/******************************************************************************
+ *
+ *  File: Fruit.cs
+ *  Copyright: 2026, Gheorghiu Adelina Ioana
+ *  Description: Defines the shared behavior for collectible fruit objects.
+ *
+ *  This code and information are provided "as is" without warranty of any kind.
+ *  You are free to use this source code in the Bad Ice Cream project as long as
+ *  the original copyright notice is included.
+ *
+ ******************************************************************************/
+
 using BICEngine.core;
 using BICEngine.core.resources;
 using BICGame.src.map;
@@ -7,7 +19,9 @@ using System.Numerics;
 
 namespace BICGame.src.characters.fruits
 {
-    /// @brief Clasa de bază pentru toate fructele colectabile din joc.
+    /// <summary>
+    /// Base class for every collectible fruit in the game.
+    /// </summary>
     public abstract class Fruit : Node2D
     {
         protected Node2D? _playerRef;
@@ -20,11 +34,13 @@ namespace BICGame.src.characters.fruits
 
         public Grid MapReference { get; set; }
 
-        /// @brief Inițializează un fruct cu textura, poziția și referința către jucător.
-        /// @param game Instanța jocului.
-        /// @param playerRef Referința către jucătorul care poate colecta fructul.
-        /// @param texture Calea relativă către textura fructului.
-        /// @param position Poziția inițială în lume.
+        /// <summary>
+        /// Initializes a fruit with its texture, position, and player reference.
+        /// </summary>
+        /// <param name="game">Reference to the main game object.</param>
+        /// <param name="playerRef">Reference to the player that can collect the fruit.</param>
+        /// <param name="texture">Relative path to the fruit texture.</param>
+        /// <param name="position">Initial world position.</param>
         public Fruit(Game game, Node2D? playerRef, string texture, Vector2 position = default) : base(game, position)
         {
             _playerRef = playerRef;
@@ -38,8 +54,10 @@ namespace BICGame.src.characters.fruits
             FruitCollected = new Signal(this);
         }
 
-        /// @brief Actualizează starea fructului și verifică înghețarea sau colectarea.
-        /// @param delta Timpul scurs de la ultimul frame.
+        /// <summary>
+        /// Updates fruit state and checks whether it is frozen or collected.
+        /// </summary>
+        /// <param name="delta">Elapsed time since the previous frame.</param>
         public override void Update(float delta)
         {
             base.Update(delta);
@@ -48,6 +66,11 @@ namespace BICGame.src.characters.fruits
             CheckCollisionWithPlayer();
         }
 
+        /// <summary>
+        /// Returns the fruit position in grid coordinates.
+        /// </summary>
+        /// <param name="tileSize">Size of one grid tile in pixels.</param>
+        /// <returns>The fruit grid position, or zero when the tile size is invalid.</returns>
         public Vector2 GetPositionOnGrid(int tileSize)
         {
             if (tileSize == 0)
@@ -55,7 +78,9 @@ namespace BICGame.src.characters.fruits
             return new Vector2(GlobalPosition.X / tileSize, GlobalPosition.Y / tileSize);
         }
 
-        /// @brief Verifică dacă fructul se află pe un perete de gheață și îi actualizează starea.
+        /// <summary>
+        /// Checks whether the fruit is on an ice wall and updates the frozen state.
+        /// </summary>
         protected virtual void CheckIceStatus()
         {
             if (MapReference == null) return;
@@ -64,18 +89,16 @@ namespace BICGame.src.characters.fruits
             int currentGridY = (int)Math.Round(Position.Y / Grid.TILE_SIZE);
             Node2D currentNode = MapReference.GetLayer2Node(currentGridX, currentGridY);
 
-            // Dacă stăm pe un IceWall
             if (currentNode is IceWall)
             {
                 if (!_isFrozen)
                 {
-                    // Centram fructul pentru a arăta bine pe grilă
                     Position = new Vector2(currentGridX * Grid.TILE_SIZE, currentGridY * Grid.TILE_SIZE - 1);
                     _isFrozen = true;
                     Console.WriteLine($"{this.GetType().Name} a fost prins in gheata!");
                 }
             }
-            else // Dacă nu este IceWall
+            else
             {
                 if (_isFrozen)
                 {
@@ -85,7 +108,9 @@ namespace BICGame.src.characters.fruits
             }
         }
 
-        /// @brief Verifică dacă jucătorul este suficient de aproape pentru a colecta fructul.
+        /// <summary>
+        /// Checks whether the player is close enough to collect the fruit.
+        /// </summary>
         private void CheckCollisionWithPlayer()
         {
             if (Node.IsValid(ref  _playerRef))
@@ -101,9 +126,11 @@ namespace BICGame.src.characters.fruits
             }
         }
 
-        /// @brief Verifică dacă fructul se poate deplasa la poziția cerută.
-        /// @param position Poziția în lume care trebuie verificată.
-        /// @return True dacă poziția este validă și liberă, altfel false.
+        /// <summary>
+        /// Checks whether the fruit can move to the requested position.
+        /// </summary>
+        /// <param name="position">World position that should be checked.</param>
+        /// <returns>True when the position is valid and free; otherwise, false.</returns>
         protected virtual bool CanMoveTo(Vector2 position)
         {
             if(MapReference == null)
@@ -119,7 +146,7 @@ namespace BICGame.src.characters.fruits
                 return false;
             }
 
-            if (MapReference.IsSpaceOccupied(gridX, gridY)) 
+            if (MapReference.IsSpaceOccupied(gridX, gridY))
             {
                 return false;
             }

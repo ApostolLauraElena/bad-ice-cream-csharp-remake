@@ -1,3 +1,15 @@
+/******************************************************************************
+ *
+ *  File: Strawberry.cs
+ *  Copyright: 2026, Gheorghiu Adelina Ioana
+ *  Description: Implements a strawberry fruit that moves randomly on the grid.
+ *
+ *  This code and information are provided "as is" without warranty of any kind.
+ *  You are free to use this source code in the Bad Ice Cream project as long as
+ *  the original copyright notice is included.
+ *
+ ******************************************************************************/
+
 using BICEngine.core;
 using BICGame.src.map;
 using System;
@@ -5,7 +17,9 @@ using System.Numerics;
 
 namespace BICGame.src.characters.fruits;
 
-/// @brief Fruct care se mișcă aleatoriu pe grid și poate fi înghețat.
+/// <summary>
+/// Fruit that moves randomly on the grid and can be frozen.
+/// </summary>
 internal class Strawberry : Fruit
 {
     private float _speed = 100f;
@@ -21,10 +35,12 @@ internal class Strawberry : Fruit
         new Vector2(0, -1), new Vector2(1, 0), new Vector2(0, 1), new Vector2(-1, 0)
     };
 
-    /// @brief Inițializează căpșuna la poziția dată.
-    /// @param game Instanța jocului.
-    /// @param playerRef Referința către jucătorul care poate colecta fructul.
-    /// @param position Poziția inițială în lume.
+    /// <summary>
+    /// Initializes the strawberry fruit at the given position.
+    /// </summary>
+    /// <param name="game">Reference to the main game object.</param>
+    /// <param name="playerRef">Reference to the player that can collect the fruit.</param>
+    /// <param name="position">Initial world position.</param>
     public Strawberry(Game game, Node2D playerRef, Vector2 position = default) : base(game, playerRef, "fruits/capsuna.png", position)
     {
         ScoreValue = 30;
@@ -36,8 +52,10 @@ internal class Strawberry : Fruit
         }
     }
 
-    /// @brief Actualizează deplasarea aleatorie și starea de îngheț a căpșunii.
-    /// @param delta Timpul scurs de la ultimul frame.
+    /// <summary>
+    /// Updates random movement and frozen state.
+    /// </summary>
+    /// <param name="delta">Elapsed time since the previous frame.</param>
     public override void Update(float delta)
     {
         if (MapReference == null)
@@ -91,7 +109,9 @@ internal class Strawberry : Fruit
         }
     }
 
-    /// @brief Alege aleatoriu următoarea direcție de deplasare.
+    /// <summary>
+    /// Chooses the next random movement direction.
+    /// </summary>
     private void PickRandomDirection()
     {
         _currentDirection = _directions[_rng.Next(_directions.Length)];

@@ -1,15 +1,31 @@
+/******************************************************************************
+ *
+ *  File: Cocos.cs
+ *  Copyright: 2026, Gheorghiu Adelina Ioana
+ *  Description: Implements the basic coconut collectible fruit.
+ *
+ *  This code and information are provided "as is" without warranty of any kind.
+ *  You are free to use this source code in the Bad Ice Cream project as long as
+ *  the original copyright notice is included.
+ *
+ ******************************************************************************/
+
 using BICEngine.core;
 using System.Numerics;
 
 namespace BICGame.src.characters.fruits;
 
-/// @brief Fruct simplu de tip cocos, cu scor de bază.
+/// <summary>
+/// Basic coconut fruit with the default score value.
+/// </summary>
 internal class Cocos : Fruit
 {
-    /// @brief Inițializează nuca de cocos la poziția dată.
-    /// @param game Instanța jocului.
-    /// @param playerRef Referința către jucătorul care poate colecta fructul.
-    /// @param position Poziția inițială în lume.
+    /// <summary>
+    /// Initializes the coconut fruit at the given position.
+    /// </summary>
+    /// <param name="game">Reference to the main game object.</param>
+    /// <param name="playerRef">Reference to the player that can collect the fruit.</param>
+    /// <param name="position">Initial world position.</param>
     public Cocos(Game game, Node2D playerRef, Vector2 position = default) : base(game, playerRef, "fruits/cocos.png", position)
     {
         ScoreValue = 10;

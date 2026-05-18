@@ -84,6 +84,7 @@ public class Control : CanvasItem
     }
 
     public bool IsSizeShowing { get; set; } = true;
+    public Color BackgroundColor { get; set; } = new Color(0.3f, 0.5f, 1.0f, 0.5f);
 
     // Mouse
     public MouseFilterOption MouseFilter { set; get; } = MouseFilterOption.Stop;
@@ -206,7 +207,7 @@ public class Control : CanvasItem
     {
         base.Draw(painter);
         if (IsSizeShowing)
-            painter.DrawRectangle((int)GlobalPosition.X, (int)GlobalPosition.Y, (int)Size.X, (int)Size.Y, new Color(0.3f, 0.5f, 1.0f, 0.5f));
+            painter.DrawRectangle((int)GlobalPosition.X, (int)GlobalPosition.Y, (int)Size.X, (int)Size.Y, BackgroundColor);
     }
 
 
