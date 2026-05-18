@@ -123,6 +123,8 @@ public abstract class BaseButton : Control
     /// </summary>
     private void HandleBehaviour()
     {
+        if (!Visible)
+            return;
         _isMouseOverControl = IsMouseOverControl();
         if (IsDisabled)
         {
