@@ -85,6 +85,7 @@ public class Player : Character, IUnhandledInput
 
     }
 
+
     /// <summary>
     /// Snaps the player to the grid after entering the scene.
     /// </summary>
@@ -128,6 +129,9 @@ public class Player : Character, IUnhandledInput
                 int gridY = (int)(nextPosY / Grid.TILE_SIZE);
                 if (MapReference != null && !MapReference.IsSpaceOccupied(gridX, gridY) && !MapReference.IsCharacterAt(gridX, gridY))
                 {
+                    int currentPosGridX = (int)(Position.X / Grid.TILE_SIZE);
+                    int currentPosGridY = (int)(Position.Y / Grid.TILE_SIZE);
+                    MapReference.MoveNodeOnLayer(2, currentPosGridX, currentPosGridY, gridX, gridY);
                     _targetPosition = new Vector2(nextPosX, nextPosY);
                     _state = State.Move;
                 }

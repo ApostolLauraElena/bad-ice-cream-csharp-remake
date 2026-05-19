@@ -32,32 +32,45 @@ public class Map : Node
     private int _updatesPerSecond = 0;
     private float _elapsedTime = 0.0f;
 
-    public Map(Game game, Grid grid, int updatesPerSecond = 10) : base(game)
+    public Map(Game game, Grid grid, int updatesPerSecond = 5) : base(game)
     {
         _grid = grid;
-        _map = new Vector2[grid.Width, grid.Height];
+        _map = new Vector2[grid.Height, grid.Width];
+        Width = grid.Width;
+        Height = grid.Height;
         _updatesPerSecond = updatesPerSecond;
     }
+
+
+    public int Width { get; set; }
+    public int Height { get; set; }
 
 
     public override void Update(float delta)
     {
         base.Update(delta);
         _elapsedTime += delta;
-        if (_elapsedTime * _updatesPerSecond >= 1)
+        if (_elapsedTime * _updatesPerSecond >= 1.0f)
         {
-            _elapsedTime -= 1;
+            if (_updatesPerSecond == 0)
+                _updatesPerSecond = 1;
+            _elapsedTime -= 1.0f / _updatesPerSecond;
             GenerateMap();
         }
+    }
+
+    public Vector2[,] GetMap()
+    {
+        return _map;
     }
 
 
     public Queue<(Vector2, Vector2)> FindPlayersPositions()
     {
         Queue<(Vector2, Vector2)> positions = [];
-        for (int i = 0; i < _grid.Width; ++i)
+        for (int i = 0; i < Width; ++i)
         {
-            for (int j = 0; j < _grid.Height; ++j)
+            for (int j = 0; j < Height; ++j)
             {
                 if (_grid.GetLayer2Node(i, j) is Player)
                 {
@@ -71,9 +84,9 @@ public class Map : Node
 
     public void ResetMap()
     {
-        for (int i = 0; i < _grid.Width; ++i)
+        for (int i = 0; i < Height; ++i)
         {
-            for (int j = 0; j < _grid.Height; ++j)
+            for (int j = 0; j < Width; ++j)
             {
                 _map[i, j] = _notVisited;
             }
@@ -82,16 +95,16 @@ public class Map : Node
 
     public bool IsPosOutsideGrid(Vector2 pos)
     {
-        return ((int)pos.X < 0 || (int)pos.X >= _grid.Width || (int)pos.Y < 0 || (int)pos.Y > _grid.Height);
+        return ((int)pos.X < 0 || (int)pos.X >= Width || (int)pos.Y < 0 || (int)pos.Y > Height);
     }
 
     public void GenerateMap()
     {
         ResetMap();
         Queue<(Vector2, Vector2)> positions = FindPlayersPositions();
+
         
         int distanceToPlayers = 0;
-
 
 
         while(positions.Count > 0)

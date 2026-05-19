@@ -1,0 +1,90 @@
+﻿using BICEngine.core;
+using BICEngine.core.render;
+using Raylib_cs;
+using System.Numerics;
+
+namespace BICGame.src.map;
+
+
+public class ShowMap : Node2D
+{
+    private Map _map;
+
+    public ShowMap(Game game, Map map) : base(game)
+    {
+        _map = map;
+        ZIndex = 30;
+    }
+
+
+
+
+    protected override void Draw(Painter painter)
+    {
+        base.Draw(painter);
+
+        Vector2[,] map = _map.GetMap();
+
+        for(int i = 0; i < _map.Height; ++i)
+            for(int j = 0; j < _map.Width; ++j)
+            {
+                if (IsValidDirection(map[i, j]))
+                    DrawArrow(painter, map[i, j], new(GlobalPosition.X + i * 32.0f, GlobalPosition.Y + j * 32.0f - 16.0f));
+            }
+                
+    }
+
+    public bool IsValidDirection(Vector2 dir)
+    {
+        return (MathF.Abs(dir.X) + MathF.Abs(dir.Y) == 1.0f) && (dir.X == 0 || dir.Y == 0);
+    }
+
+
+    void DrawArrow(Painter painter, int startX, int startY, Vector2 direction, int length, int headSize)
+    {
+        // 1. Calculate the end point of the main shaft
+        int endX = startX + (int)(direction.X * length);
+        int endY = startY + (int)(direction.Y * length);
+
+        // Draw the main shaft
+        painter.DrawLine(startX, startY, endX, endY, Color.Black);
+
+        // 2. Initialize arrowhead wing coordinates
+        int leftWingX = endX;
+        int leftWingY = endY;
+        int rightWingX = endX;
+        int rightWingY = endY;
+
+        if (direction.X != 0)
+        { // Horizontal movement: (1, 0) or (-1, 0)
+          // Wings push back horizontally, spread out vertically
+            leftWingX -= (int)(direction.X * headSize);
+            leftWingY -= headSize;
+
+            rightWingX -= (int)(direction.X * headSize);
+            rightWingY += headSize;
+        }
+        else if (direction.Y != 0)
+        { // Vertical movement: (0, 1) or (0, -1)
+          // Wings push back vertically, spread out horizontally
+            leftWingX -= headSize;
+            leftWingY -= (int)(direction.Y * headSize);
+
+            rightWingX += headSize;
+            rightWingY -= (int)(direction.Y * headSize);
+        }
+
+        // Draw the arrowhead wings
+        painter.DrawLine(endX, endY, leftWingX, leftWingY, Color.Black);
+        painter.DrawLine(endX, endY, rightWingX, rightWingY, Color.Black);
+    }
+
+
+    private void DrawArrow(Painter painter, Vector2 direction, Vector2 position)
+    {
+        DrawArrow(painter, (int)position.X, (int)position.Y, direction, 12, 5);
+    }
+    
+
+
+}

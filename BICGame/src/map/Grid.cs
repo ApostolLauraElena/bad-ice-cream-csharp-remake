@@ -17,6 +17,7 @@ using BICGame.src.map.effects;
 using BICGame.src.map.obstacles;
 using BICGame.src.map.tiles;
 using System.Numerics;
+using System.Xml.Linq;
 
 namespace BICGame.src.map
 {
@@ -433,7 +434,17 @@ namespace BICGame.src.map
         public void AddCharacter(Character character)
         {
             ActiveCharacters.Add(character);
+
             //this.AddChild(character);
+        }
+
+        /// <summary>
+        /// Inregistreaza un personaj cand e creeat.
+        /// </summary>
+        public void AddCharacter(Character character, int x, int y)
+        {
+            int key = GetKey(x, y);
+            _layer2Nodes[key] = character;
         }
 
         /// <summary>
@@ -507,12 +518,6 @@ namespace BICGame.src.map
                     _layer3Nodes.Remove(oldKey);
                     _layer3Nodes[newKey] = fruit;
                 }
-            }
-
-            // Update the visual position of the node in the world
-            if (nodeToMove != null)
-            {
-                nodeToMove.Position = new Vector2(toX * TILE_SIZE, toY * TILE_SIZE);
             }
         }
 

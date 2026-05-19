@@ -17,12 +17,6 @@ namespace BICGame.src
 
         public Node CreateScene(Game game)
         {
-            InputMap.AddAction(ActionNames.MoveUp1, new InputEvent(Raylib_cs.KeyboardKey.Up));
-            InputMap.AddAction(ActionNames.MoveDown1, new InputEvent(Raylib_cs.KeyboardKey.Down));
-            InputMap.AddAction(ActionNames.MoveLeft1, new InputEvent(Raylib_cs.KeyboardKey.Left));
-            InputMap.AddAction(ActionNames.MoveRight1, new InputEvent(Raylib_cs.KeyboardKey.Right));
-            InputMap.AddAction(ActionNames.UseIceAbility1, new InputEvent(Raylib_cs.KeyboardKey.Space));
-
             // 1. Creăm nodul rădăcină al scenei
             Node scene = new(game);
 
@@ -38,6 +32,9 @@ namespace BICGame.src
             // 3. Creăm Map-ul pentru navigație (inamicii au nevoie de el)
             Map navigationMap = new Map(game, grid);
             scene.AddChild(navigationMap);
+
+            ShowMap showMap = new ShowMap(game, navigationMap);
+            grid.AddChild(showMap);
 
             // 4. Creăm LevelManager-ul - Motorul nostru de automatizare
             LevelManager levelManager = new LevelManager(game, grid);

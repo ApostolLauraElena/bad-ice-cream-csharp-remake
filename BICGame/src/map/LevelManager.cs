@@ -107,7 +107,7 @@ namespace BICGame.src.map
                 playerObj.MapReference = _grid;
                 _player.Position = new Vector2(pData.X * Grid.TILE_SIZE, pData.Y * Grid.TILE_SIZE);
                 _grid.AddChild(_player);
-                _grid.AddCharacter((Character)_player);
+                _grid.AddCharacter((Character)_player, pData.X, pData.Y);
             }
         }
 
