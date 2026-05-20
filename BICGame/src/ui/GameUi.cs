@@ -43,10 +43,10 @@ public class GameUi
         _mainBackground.BackgroundColor = new Color(20, 30, 50, 255);
 
         _mainMenu = new MainMenuUi(game, Root, ShowLevelsMenu, ShowHowToPlayMenu, game.RequestExit);
-        _levelsMenu = new LevelsMenuUi(game, Root, StartLevel, ShowMainMenu);
+        _levelsMenu = new LevelsMenuUi(game, Root, (levelId) => StartLevel(), ShowMainMenu);
         _howToPlayMenu = new HowToPlayMenuUi(game, Root, ShowMainMenu);
         _hud = new HudUi(game, Root, ShowSettingsMenu);
-        _overlayMenu = new OverlayMenuUi(game, Root, RestartLevel, StartLevel, ShowMainMenu);
+        _overlayMenu = new OverlayMenuUi(game, Root, ResumeLevel, RestartLevel, StartLevel, ShowMainMenu);
 
         Root.AddChild(_mainBackground);
         Root.AddChild(_mainMenu.Root);
@@ -190,6 +190,15 @@ public class GameUi
         SetScore(0);
         SetTimeLeft("03:00");
         StartLevel();
+    }
+
+    /// <summary>
+    /// Resume the current level from a paused state.
+    /// </summary>
+    private void ResumeLevel()
+    {
+        UiFactory.SetVisible(_overlayMenu.Root, false);
+        _game.Paused = false;
     }
 
     /// <summary>
