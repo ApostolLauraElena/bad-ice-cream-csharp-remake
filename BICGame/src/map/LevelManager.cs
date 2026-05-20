@@ -1,7 +1,7 @@
 /******************************************************************************
  *
  *  File: LevelManager.cs
- *  Copyright: 2026, Apostol Laura-Elena
+ *  Copyright: 2026, Apostol Laura-Elena, etc ...
  *  Description: Loads JSON levels and wires spawned objects into the grid.
  *
  *  This code and information are provided "as is" without warranty of any kind.

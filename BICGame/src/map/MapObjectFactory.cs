@@ -1,4 +1,16 @@
-﻿using System;
+﻿/******************************************************************************
+ *
+ *  File: LevelManager.cs
+ *  Copyright: 2026, Apostol Laura-Elena
+ *  Description: A factory class that maps string identifiers to concrete C# classes, automating the creation of Fruit, 
+ *  Enemy, and Wall objects during level generation.
+ *
+ *  This code and information are provided "as is" without warranty of any kind.
+ *  You are free to use this source code in the Bad Ice Cream project as long as
+ *  the original copyright notice is included.
+ *
+ ******************************************************************************/
+using System;
 using System.Collections.Generic;
 using System.Text;
 using BICEngine.core;

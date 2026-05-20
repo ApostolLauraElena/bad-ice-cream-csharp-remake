@@ -73,4 +73,77 @@ namespace BICGame.src.exceptions
         /// <param name="message">The explanation of the action error.</param>
         public EnemyActionException(string message) : base(message) { }
     }
+
+    /// <summary>
+    /// Base exception for player-related errors during gameplay.
+    /// </summary>
+    public class PlayerException : GameActionException
+    {
+        /// <summary>
+        /// Initializes a player exception with the provided message.
+        /// </summary>
+        /// <param name="message">The explanation of the player error.</param>
+        public PlayerException(string message) : base(message) { }
+    }
+
+    /// <summary>
+    /// Thrown when an invalid ice ability action is attempted (e.g., trying to break an indestructible wall, or placing ice out of bounds).
+    /// </summary>
+    public class IceAbilityException : PlayerException
+    {
+        /// <summary>
+        /// Initializes an ice ability exception with the provided message.
+        /// </summary>
+        /// <param name="message">The explanation of the ice ability error.</param>
+        public IceAbilityException(string message) : base(message) { }
+    }
+
+    /// <summary>
+    /// Base exception for runtime map and grid logic errors.
+    /// </summary>
+    public class GridInteractionException : GameActionException
+    {
+        /// <summary>
+        /// Initializes a grid interaction exception with the provided message.
+        /// </summary>
+        /// <param name="message">The explanation of the grid error.</param>
+        public GridInteractionException(string message) : base(message) { }
+    }
+
+    /// <summary>
+    /// Thrown when a character attempts to move to or interact with a coordinate outside the map boundaries.
+    /// </summary>
+    public class OutOfBoundsMovementException : GridInteractionException
+    {
+        /// <summary>
+        /// Initializes an out of bounds movement exception with the provided message.
+        /// </summary>
+        /// <param name="message">The explanation of the movement error.</param>
+        public OutOfBoundsMovementException(string message) : base(message) { }
+    }
+
+    /// <summary>
+    /// Thrown when trying to move an entity into a grid cell that is already occupied by a solid object.
+    /// </summary>
+    public class CellOccupiedException : GridInteractionException
+    {
+        /// <summary>
+        /// Initializes a cell occupied exception with the provided message.
+        /// </summary>
+        /// <param name="message">The explanation of the collision/occupation error.</param>
+        public CellOccupiedException(string message) : base(message) { }
+    }
+
+
+    /// <summary>
+    /// Thrown when an error occurs during the collection of a fruit or validating the fruit wave.
+    /// </summary>
+    public class FruitCollectionException : GameActionException
+    {
+        /// <summary>
+        /// Initializes a fruit collection exception with the provided message.
+        /// </summary>
+        /// <param name="message">The explanation of the fruit logic error.</param>
+        public FruitCollectionException(string message) : base(message) { }
+    }
 }

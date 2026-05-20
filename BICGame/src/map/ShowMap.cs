@@ -1,4 +1,16 @@
-﻿using BICEngine.core;
+﻿/******************************************************************************
+ *
+ *  File: LevelManager.cs
+ *  Copyright: 2026, Apostol Laura-Elena
+ *  Description: Graphical component responsible for drawing directional arrows over the grid to
+ *  visualize movement vectors and assist in debugging map logic.
+ *
+ *  This code and information are provided "as is" without warranty of any kind.
+ *  You are free to use this source code in the Bad Ice Cream project as long as
+ *  the original copyright notice is included.
+ *
+ ******************************************************************************/
+using BICEngine.core;
 using BICEngine.core.render;
 using Raylib_cs;
 using System.Numerics;
