@@ -1,10 +1,21 @@
-﻿using BICEngine.core;
+/******************************************************************************
+ *
+ *  File: LevelManager.cs
+ *  Copyright: 2026, Apostol Laura-Elena
+ *  Description: Loads JSON levels and wires spawned objects into the grid.
+ *
+ *  This code and information are provided "as is" without warranty of any kind.
+ *  You are free to use this source code in the Bad Ice Cream project as long as
+ *  the original copyright notice is included.
+ *
+ ******************************************************************************/
+
+using BICEngine.core;
 using BICGame.src.characters;
 using BICGame.src.characters.enemies;
 using BICGame.src.characters.fruits;
 using BICGame.src.map.obstacles;
 using System;
-using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Numerics;
@@ -14,35 +25,42 @@ namespace BICGame.src.map
 {
     /// <summary>
     /// Manages level loading from JSON, character spawning, and batch progression.
-    /// Supports multiple levels by calling LoadLevel with different paths.
     /// </summary>
     public class LevelManager : Node
     {
-        private Grid _grid;
+        private readonly Grid _grid;
+        private readonly Map? _navigationMap;
         private LevelData? _levelData;
         private Node2D? _player;
         private int _currentBatchIndex = 0;
         private int _fruitsRemainingInBatch = 0;
 
-        public LevelManager(Game game, Grid grid) : base(game)
+        /// <summary>
+        /// Initializes the level manager for a grid and an optional navigation map.
+        /// </summary>
+        /// <param name="game">Reference to the main game object.</param>
+        /// <param name="grid">Grid that receives spawned objects.</param>
+        /// <param name="navigationMap">Map used by enemies for path directions.</param>
+        public LevelManager(Game game, Grid grid, Map? navigationMap = null) : base(game)
         {
             _grid = grid;
+            _navigationMap = navigationMap;
         }
 
         /// <summary>
-        /// Loads a specific level file. Can be called multiple times for Level 1, 2, 3, etc.
+        /// Loads a specific level file and spawns all objects described by it.
         /// </summary>
         /// <param name="jsonPath">Path to the level JSON file.</param>
         public void LoadLevel(string jsonPath)
         {
-            // Reset progression for the new level
             _currentBatchIndex = 0;
             _fruitsRemainingInBatch = 0;
 
             string jsonString = File.ReadAllText(jsonPath);
             _levelData = JsonSerializer.Deserialize<LevelData>(jsonString);
 
-            if (_levelData == null) return;
+            if (_levelData == null)
+                return;
 
             InitializeMapLayers();
             SpawnPlayer();
@@ -50,16 +68,19 @@ namespace BICGame.src.map
             SpawnNextFruitBatch();
         }
 
+        /// <summary>
+        /// Creates walls and special entities from layer 2 of the level data.
+        /// </summary>
         private void InitializeMapLayers()
         {
-            if (_levelData?.Layers?.Layer2?.Walls == null) return;
+            if (_levelData?.Layers?.Layer2?.Walls == null)
+                return;
 
             foreach (var wall in _levelData.Layers.Layer2.Walls)
             {
-                // Generăm obiectul (poate fi Zid sau MovingWall)
-                Node2D wallNode = MapObjectFactory.CreateWall(this.Game, wall.Type);
+                Node2D wallNode = MapObjectFactory.CreateWall(Game, wall.Type);
 
-                // Funcție helper pentru a plasa nodul corect în Grid
+                // PlaceInGrid keeps the JSON loading code readable for single cells and ranges.
                 void PlaceInGrid(int x, int y, Node2D node)
                 {
                     if (node is Zid zid)
@@ -72,7 +93,6 @@ namespace BICGame.src.map
                     }
                     else
                     {
-                        // Dacă e altceva, doar îl punem ca și copil
                         node.Position = new Vector2(x * Grid.TILE_SIZE, y * Grid.TILE_SIZE);
                         _grid.AddChild(node);
                     }
@@ -84,7 +104,7 @@ namespace BICGame.src.map
                     {
                         for (int y = wall.Y_Range[0]; y <= wall.Y_Range[1]; y++)
                         {
-                            var multiNode = MapObjectFactory.CreateWall(this.Game, wall.Type);
+                            Node2D multiNode = MapObjectFactory.CreateWall(Game, wall.Type);
                             PlaceInGrid(x, y, multiNode);
                         }
                     }
@@ -96,53 +116,69 @@ namespace BICGame.src.map
             }
         }
 
+        /// <summary>
+        /// Spawns the first player and registers it on Grid layer 2 for navigation.
+        /// </summary>
         private void SpawnPlayer()
         {
             var pData = _levelData?.Layers?.Layer2?.Players?.FirstOrDefault();
-            if (pData != null)
-            {
-                var playerObj = new Player1Example(this.Game);
 
-                _player = playerObj;
-                playerObj.MapReference = _grid;
-                _player.Position = new Vector2(pData.X * Grid.TILE_SIZE, pData.Y * Grid.TILE_SIZE);
-                _grid.AddChild(_player);
-                _grid.AddCharacter((Character)_player, pData.X, pData.Y);
-            }
+            if (pData == null)
+                return;
+
+            Player1Example playerObj = new Player1Example(Game);
+            _player = playerObj;
+            playerObj.MapReference = _grid;
+            _player.Position = new Vector2(pData.X * Grid.TILE_SIZE, pData.Y * Grid.TILE_SIZE);
+            _grid.AddChild(_player);
+            _grid.AddCharacter((Character)_player, pData.X, pData.Y);
         }
 
+        /// <summary>
+        /// Spawns enemies and provides the grid plus navigation map references they need.
+        /// </summary>
         private void SpawnEnemies()
         {
-            if (_levelData?.Layers?.Layer2?.Enemies == null || _player == null) return;
+            if (_levelData?.Layers?.Layer2?.Enemies == null || _player == null)
+                return;
 
             foreach (var eData in _levelData.Layers.Layer2.Enemies)
             {
-                var enemy = MapObjectFactory.CreateEnemy(this.Game, eData.Type, _player);
+                Enemy enemy = MapObjectFactory.CreateEnemy(Game, eData.Type, _player);
                 enemy.Position = new Vector2(eData.X * Grid.TILE_SIZE, eData.Y * Grid.TILE_SIZE);
+                enemy.MapReference = _grid;
+                enemy.NavigationMap = _navigationMap;
+
+                // The active-character list is enough for enemy collision checks.
                 _grid.AddChild(enemy);
                 _grid.AddCharacter(enemy);
             }
+
+            // Generate immediately so enemies have valid directions on the first update.
+            _navigationMap?.GenerateMap();
         }
 
+        /// <summary>
+        /// Spawns the next fruit batch, or marks the level complete when no batches remain.
+        /// </summary>
         public void SpawnNextFruitBatch()
         {
             if (_levelData == null || _currentBatchIndex >= _levelData.Layers.Layer3.Count)
             {
                 Console.WriteLine("--- LEVEL COMPLETE ---");
-                // Here you could call LoadLevel("level2.json") to progress!
                 return;
             }
 
-            var batch = _levelData.Layers.Layer3[_currentBatchIndex];
+            FruitBatchData batch = _levelData.Layers.Layer3[_currentBatchIndex];
             _fruitsRemainingInBatch = batch.Positions.Count;
 
             foreach (var pos in batch.Positions)
             {
-                var fruit = MapObjectFactory.CreateFruit(this.Game, batch.Type, _player!);
+                Fruit fruit = MapObjectFactory.CreateFruit(Game, batch.Type, _player!);
                 fruit.MapReference = _grid;
                 fruit.Position = new Vector2(pos.X * Grid.TILE_SIZE, pos.Y * Grid.TILE_SIZE);
 
-                // FIXED: Using ConnectSignal with 'this' as the listening GObject
+                // The manager listens for fruit collection to unlock the next batch.
                 fruit.FruitCollected.ConnectSignal(this, () => OnFruitCollected(pos.X, pos.Y));
 
                 _grid.AddChild(fruit);
@@ -150,6 +186,11 @@ namespace BICGame.src.map
             }
         }
 
+        /// <summary>
+        /// Handles fruit collection and advances to the next batch when the current one is empty.
+        /// </summary>
+        /// <param name="x">Grid x coordinate of the collected fruit.</param>
+        /// <param name="y">Grid y coordinate of the collected fruit.</param>
         private void OnFruitCollected(int x, int y)
         {
             _grid.ClearNodeFromLayer(3, x, y);

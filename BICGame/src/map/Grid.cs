@@ -2,7 +2,7 @@
  *
  *  File: Grid.cs
  *  Copyright: 2026, Apostol Laura-Elena, ... 
- *  Description: 
+ *  Description: Stores map layers, obstacle cells, and active characters.
  *
  *  This code and information are provided "as is" without warranty of any kind.
  *  You are free to use this source code in the Bad Ice Cream project as long as
@@ -433,6 +433,10 @@ namespace BICGame.src.map
         /// </summary>
         public void AddCharacter(Character character)
         {
+            // Active characters are used for collision checks even when they are not stored on layer 2.
+            if (ActiveCharacters.Contains(character))
+                return;
+
             ActiveCharacters.Add(character);
 
             //this.AddChild(character);
@@ -443,6 +447,7 @@ namespace BICGame.src.map
         /// </summary>
         public void AddCharacter(Character character, int x, int y)
         {
+            AddCharacter(character);
             int key = GetKey(x, y);
             _layer2Nodes[key] = character;
         }

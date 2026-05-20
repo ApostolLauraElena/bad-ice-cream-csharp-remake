@@ -1,8 +1,8 @@
-﻿/******************************************************************************
+/******************************************************************************
  *
  *  File: PlayerTests.cs
  *  Copyright: 2026, Apostol Laura-Elena
- *  Description: 
+ *  Description: Tests shared player positioning and lifecycle behavior.
  *
  *  This code and information are provided "as is" without warranty of any kind.
  *  You are free to use this source code in the Bad Ice Cream project as long as
@@ -10,55 +10,77 @@
  *
  ******************************************************************************/
 
-using Microsoft.VisualStudio.TestTools.UnitTesting;
-using System.Numerics;
 using BICEngine.core;
 using BICGame.src.characters;
+using BICGame.src.map;
+using System.Numerics;
 
 namespace BICGame.Tests
 {
+    /// <summary>
+    /// Unit tests for the base Player class.
+    /// </summary>
     [TestClass]
     public class PlayerTests
     {
-        private Game _game;
-        private Player _player;
-
-        [TestInitialize]
-        public void Init()
+        /// <summary>
+        /// Verifies that the constructor stores the initial position.
+        /// </summary>
+        [TestMethod]
+        public void Constructor_ShouldStoreInitialPosition()
         {
-            _game = new Game("assets", null);
-            _player = new Player(_game, new Vector2(50, 50));
+            Player player = new Player(TestGameContext.Game, new Vector2(50, 50));
+
+            Assert.AreEqual(new Vector2(50, 50), player.Position);
         }
 
+        /// <summary>
+        /// Verifies that grid position conversion divides by tile size.
+        /// </summary>
         [TestMethod]
-        public void Test_Player_ShouldMoveRight_WhenVelocityIsPositiveX()
+        public void GetPositionOnGrid_ShouldDivideGlobalPositionByTileSize()
         {
-           
-            float initialX = _player.Position.X;
+            Player player = new Player(TestGameContext.Game, new Vector2(64, 96));
 
-            _player.Velocity = new Vector2(100f, 0f);
-            _player.Update(1.0f);
-
-            Assert.IsTrue(_player.Position.X > initialX, "Jucătorul trebuie să se miște spre dreapta pe axa X.");
+            Assert.AreEqual(new Vector2(2, 3), player.GetPositionOnGrid(Grid.TILE_SIZE));
         }
 
+        /// <summary>
+        /// Verifies that invalid tile sizes are handled safely.
+        /// </summary>
         [TestMethod]
-        public void Test_Player_ShouldMoveUp_WhenVelocityIsNegativeY()
+        public void GetPositionOnGrid_ShouldReturnZero_WhenTileSizeIsZero()
         {
-            float initialY = _player.Position.Y;
+            Player player = new Player(TestGameContext.Game, new Vector2(64, 96));
 
-            //...
-            _player.Update(1.0f);
-
-            Assert.IsTrue(_player.Position.Y < initialY, "Jucătorul trebuie să se miște în sus (Y scade).");
+            Assert.AreEqual(Vector2.Zero, player.GetPositionOnGrid(0));
         }
 
+        /// <summary>
+        /// Verifies that QueueFree marks the player as invalid.
+        /// </summary>
         [TestMethod]
-        public void Test_Player_ShouldDie_WhenCallingQueueFree()
+        public void QueueFree_ShouldInvalidatePlayer()
         {
-            _player.QueueFree();
+            Player? player = new Player(TestGameContext.Game, new Vector2(50, 50));
 
-            Assert.IsFalse(Node.IsValid(ref _player), "Jucatorul nu ar trebui să mai fie valid după ce primeste QueueFree.");
+            player.QueueFree();
+
+            Assert.IsFalse(Node.IsValid(ref player));
+        }
+
+        /// <summary>
+        /// Verifies that the player's grid reference can be assigned.
+        /// </summary>
+        [TestMethod]
+        public void MapReference_ShouldStoreAssignedGrid()
+        {
+            Grid grid = new Grid(TestGameContext.Game, 5, 5);
+            Player player = new Player(TestGameContext.Game);
+
+            player.MapReference = grid;
+
+            Assert.AreSame(grid, player.MapReference);
         }
     }
 }

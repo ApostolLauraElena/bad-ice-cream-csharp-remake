@@ -63,7 +63,7 @@ public class Enemy4 : Enemy
         {
             if (Node.IsValid(ref _playerRef))
             {
-                Vector2 direction = _playerRef!.GlobalPosition - GetCurrentWorldPosition();
+                Vector2 direction = GetDirectionTowardsPlayer();
                 if (direction.LengthSquared() > 0)
                 {
                     _direction = Vector2.Normalize(direction);

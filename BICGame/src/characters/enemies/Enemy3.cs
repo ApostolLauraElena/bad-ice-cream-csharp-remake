@@ -135,7 +135,7 @@ public class Enemy3 : Enemy
 
         if (_currentState == State.Chasing)
         {
-            Vector2 direction = _playerRef!.GlobalPosition - GetCurrentWorldPosition();
+            Vector2 direction = GetDirectionTowardsPlayer();
             if (direction.LengthSquared() > 0)
                 TryMove(direction, delta);
 
@@ -164,10 +164,10 @@ public class Enemy3 : Enemy
         if (!Node.IsValid(ref _playerRef)) return;
 
         Vector2 enemyWorldPosition = GetCurrentWorldPosition();
-        Vector2 shootDir = _playerRef!.GlobalPosition - enemyWorldPosition;
+        Vector2 shootDir = GetDirectionTowardsPlayer();
         if (shootDir.LengthSquared() > 0)
         {
-            Snowball snowball = new Snowball(Game, _playerRef, shootDir, enemyWorldPosition, MapReference);
+            Snowball snowball = new Snowball(Game, _playerRef!, shootDir, enemyWorldPosition, MapReference);
             AddIndependentSceneNode(snowball);
         }
     }

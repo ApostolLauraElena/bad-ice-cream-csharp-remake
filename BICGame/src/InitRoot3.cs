@@ -60,34 +60,41 @@ internal class InitRoot3 : IScene
 
         Player1Example player1 = new Player1Example(game, grid.CellToLocalPosition(2, 2), new Vector2(2, 2));
         player1.MapReference = grid;
-        grid.AddCharacter(player1);
         grid.AddChild(player1);
+        grid.AddCharacter(player1, 2, 2);
 
         Cam2D cam1 = new Cam2D(game, new(0, 0), new(1, 1), 0, new(0, 0), player1);
         player1.AddChild(cam1);
 
-        AddEnemy(grid, new Enemy1(game, player1, grid.CellToLocalPosition(5, 2)));
-        AddEnemy(grid, new Enemy2(game, player1, grid.CellToLocalPosition(10, 6)));
-        AddEnemy(grid, new Enemy2(game, player1, grid.CellToLocalPosition(10, 8)));
-        AddEnemy(grid, new Enemy3(game, player1, grid.CellToLocalPosition(16, 2)));
-        AddEnemy(grid, new Enemy4(game, player1, grid.CellToLocalPosition(17, 5)));
-        AddEnemy(grid, new Enemy5(game, player1, grid.CellToLocalPosition(5, 12)));
-        AddEnemy(grid, new Enemy6(game, player1, grid.CellToLocalPosition(14, 12)));
-        AddEnemy(grid, new Enemy7(game, player1, grid.CellToLocalPosition(8, 10)));
-        AddEnemy(grid, new Enemy8(game, player1, grid.CellToLocalPosition(17, 12)));
-        AddEnemy(grid, new Enemy9(game, player1, grid.CellToLocalPosition(13, 3)));
-        AddEnemy(grid, new Enemy10(game, player1, grid.CellToLocalPosition(5, 8)));
-        AddEnemy(grid, new Enemy11(game, player1, grid.CellToLocalPosition(14, 8)));
+        AddEnemy(grid, map, new Enemy1(game, player1, grid.CellToLocalPosition(5, 2)));
+        AddEnemy(grid, map, new Enemy2(game, player1, grid.CellToLocalPosition(10, 6)));
+        AddEnemy(grid, map, new Enemy2(game, player1, grid.CellToLocalPosition(10, 8)));
+        AddEnemy(grid, map, new Enemy3(game, player1, grid.CellToLocalPosition(16, 2)));
+        AddEnemy(grid, map, new Enemy4(game, player1, grid.CellToLocalPosition(17, 5)));
+        AddEnemy(grid, map, new Enemy5(game, player1, grid.CellToLocalPosition(5, 12)));
+        AddEnemy(grid, map, new Enemy6(game, player1, grid.CellToLocalPosition(14, 12)));
+        AddEnemy(grid, map, new Enemy7(game, player1, grid.CellToLocalPosition(8, 10)));
+        AddEnemy(grid, map, new Enemy8(game, player1, grid.CellToLocalPosition(17, 12)));
+        AddEnemy(grid, map, new Enemy9(game, player1, grid.CellToLocalPosition(13, 3)));
+        AddEnemy(grid, map, new Enemy10(game, player1, grid.CellToLocalPosition(5, 8)));
+        AddEnemy(grid, map, new Enemy11(game, player1, grid.CellToLocalPosition(14, 8)));
+
+        // Generate once before the first frame so path-aware enemies start with a valid direction map.
+        map.GenerateMap();
 
         return scene;
     }
 
     /// <summary>
-    /// Adds an enemy to the grid and wires its MapReference for obstacle checks.
+    /// Adds an enemy to the grid and wires its references for obstacle and navigation checks.
     /// </summary>
-    private static void AddEnemy(Grid grid, Enemy enemy)
+    /// <param name="grid">Grid used for collision and ice-wall interactions.</param>
+    /// <param name="navigationMap">Navigation map used to read directions toward the player.</param>
+    /// <param name="enemy">Enemy instance to add to the scene.</param>
+    private static void AddEnemy(Grid grid, Map navigationMap, Enemy enemy)
     {
         enemy.MapReference = grid;
+        enemy.NavigationMap = navigationMap;
         grid.AddCharacter(enemy);
         grid.AddChild(enemy);
     }

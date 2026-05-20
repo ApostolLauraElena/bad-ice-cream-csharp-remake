@@ -12,6 +12,7 @@
 
 using BICEngine.core;
 using BICEngine.core.resources;
+using BICGame.src.map;
 using Raylib_cs;
 using System.Numerics;
 
@@ -89,7 +90,7 @@ public class Enemy7 : Enemy
     /// </summary>
     private void MoveTowardsPlayer(float delta)
     {
-        Vector2 direction = _playerRef!.GlobalPosition - GetCurrentWorldPosition();
+        Vector2 direction = GetDirectionTowardsPlayer();
         if (direction.LengthSquared() > 0)
             TryMove(direction, delta);
     }
@@ -99,7 +100,7 @@ public class Enemy7 : Enemy
     /// </summary>
     private void CaptureCastDirection()
     {
-        Vector2 direction = _playerRef!.GlobalPosition - GetCurrentWorldPosition();
+        Vector2 direction = GetDirectionTowardsPlayer();
         Vector2 cardinalDirection = ToCardinalDirection(direction);
 
         if (cardinalDirection != Vector2.Zero)
@@ -111,14 +112,10 @@ public class Enemy7 : Enemy
     /// </summary>
     private void CastIceLine()
     {
-        if (MapReference == null)
-        {
-            System.Console.WriteLine("Enemy 7 has no MapReference set.");
-            return;
-        }
+        Grid grid = RequireMapReference("cast an ice line");
 
         Vector2 currentCell = GetCurrentCell();
-        int changedTiles = MapReference.ToggleIceLineFromCell(
+        int changedTiles = grid.ToggleIceLineFromCell(
             (int)currentCell.X,
             (int)currentCell.Y,
             _castDirection
