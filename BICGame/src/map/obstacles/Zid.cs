@@ -1,4 +1,15 @@
-﻿using BICEngine;
+﻿/******************************************************************************
+ *
+ *  File: GameUi.cs
+ *  Copyright: 2026, Hermeziu Claudiu Alexandru
+ *  Description: Base class user for all the object in the second Layer.
+ *
+ *  This code and information are provided "as is" without warranty of any kind.
+ *  You are free to use this source code in the Bad Ice Cream project as long as
+ *  the original copyright notice is included.
+ *
+ ******************************************************************************/
+using BICEngine;
 using BICEngine.core;
 using BICEngine.core.resources;
 using Raylib_cs;
@@ -25,7 +36,7 @@ namespace BICGame.src.map.obstacles
 
             // Texture path matches AssetManager logic
             _sprite.Texture = AssetManager.LoadTexture("tiles/" + textureRelativePath);
-
+            _sprite.ZIndex = 10;
             this.AddChild(_sprite);
         }
 

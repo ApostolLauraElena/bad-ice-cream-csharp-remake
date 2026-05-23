@@ -26,7 +26,7 @@ internal class Banana : Fruit
     /// <param name="game">Reference to the main game object.</param>
     /// <param name="playerRef">Reference to the player that can collect the fruit.</param>
     /// <param name="position">Initial world position.</param>
-    public Banana(Game game, Node2D playerRef, Vector2 position = default) : base(game, playerRef, "fruits/banana.png", position)
+    public Banana(Game game, Node2D playerRef, Vector2 position = default) : base(game, playerRef, "fruits/banane.png", position)
     {
         ScoreValue = 10;
     }

@@ -18,40 +18,52 @@
     "2": {
       "walls": [
         {
-          "type": "IndWall",
+          "type": "indwall",
           "orientation": "horizontal",
           "y": 0,
           "x_range": [ 0, 19 ]
         },
         {
-          "type": "IndWall",
+          "type": "indwall",
           "orientation": "horizontal",
           "y": 14,
           "x_range": [ 0, 19 ]
         },
         {
-          "type": "IndWall",
+          "type": "indwall",
           "orientation": "vertical",
           "x": 0,
           "y_range": [ 1, 13 ]
         },
         {
-          "type": "IndWall",
+          "type": "indwall",
           "orientation": "vertical",
           "x": 19,
           "y_range": [ 1, 13 ]
-        }
-      ],
-      "enemies": [
-        {
-          "type": "enemy1",
-          "x": 5,
-          "y": 5
         },
         {
-          "type": "enemy2",
-          "x": 14,
-          "y": 9
+          "type": "indwall",
+          "orientation": "vertical",
+          "x": 4,
+          "y_range": [ 3, 11 ]
+        },
+        {
+          "type": "indwall",
+          "orientation": "vertical",
+          "x": 15,
+          "y_range": [ 3, 11 ]
+        },
+        {
+          "type": "icewall",
+          "orientation": "horizontal",
+          "y": 4,
+          "x_range": [ 5, 14 ]
+        },
+        {
+          "type": "icewall",
+          "orientation": "horizontal",
+          "y": 10,
+          "x_range": [ 5, 14 ]
         }
       ],
       "players": [
@@ -60,116 +72,70 @@
           "x": 10,
           "y": 7
         }
+      ],
+      "enemies": [
+        {
+          "type": "enemy1",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "type": "enemy1",
+          "x": 17,
+          "y": 12
+        }
       ]
     },
     "3": [
       {
-        "type": "pear",
+        "type": "banana",
         "positions": [
           {
-            "x": 2,
-            "y": 2
+            "x": 7,
+            "y": 6
           },
-          {
-            "x": 2,
-            "y": 12
-          },
-          {
-            "x": 17,
-            "y": 2
-          },
-          {
-            "x": 17,
-            "y": 12
-          }
-        ]
-      },
-      {
-        "type": "nut",
-        "positions": [
-          {
-            "x": 4,
-            "y": 4
-          },
-          {
-            "x": 4,
-            "y": 10
-          },
-          {
-            "x": 15,
-            "y": 7
-          }
-        ]
-      },
-      {
-        "type": "pepper",
-        "positions": [
           {
             "x": 8,
-            "y": 3
-          },
-          {
-            "x": 11,
-            "y": 3
+            "y": 6
           },
           {
             "x": 9,
-            "y": 11
-          }
-        ]
-      },
-      {
-        "type": "pineapple",
-        "positions": [
-          {
-            "x": 6,
-            "y": 2
+            "y": 6
           },
           {
-            "x": 6,
-            "y": 12
+            "x": 11,
+            "y": 6
+          },
+          {
+            "x": 12,
+            "y": 6
           },
           {
             "x": 13,
-            "y": 2
-          }
-        ]
-      },
-      {
-        "type": "strawberry",
-        "positions": [
-          {
-            "x": 3,
-            "y": 7
+            "y": 6
           },
           {
-            "x": 16,
-            "y": 7
+            "x": 7,
+            "y": 8
           },
           {
-            "x": 10,
-            "y": 4
-          }
-        ]
-      },
-      {
-        "type": "cherry",
-        "positions": [
+            "x": 8,
+            "y": 8
+          },
           {
             "x": 9,
-            "y": 9
-          },
-          {
-            "x": 10,
-            "y": 9
+            "y": 8
           },
           {
             "x": 11,
-            "y": 9
+            "y": 8
+          },
+          {
+            "x": 12,
+            "y": 8
           }
         ]
       }
-    ],
-    "layer4_special": []
+    ]
   }
 }

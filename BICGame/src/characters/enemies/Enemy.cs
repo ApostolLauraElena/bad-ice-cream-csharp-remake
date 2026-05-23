@@ -31,6 +31,8 @@ public class Enemy : Character
     protected Node2D? _playerRef;
     protected float _hitboxRadius = 25f;
 
+    public readonly Signal PlayerHit;
+
     /// <summary>
     /// Reference to the game grid used for obstacle checks and ice interactions.
     /// </summary>
@@ -71,6 +73,8 @@ public class Enemy : Character
         _playerRef = playerRef ?? throw new EnemyConfigurationException("An enemy must be created with a valid player reference.");
         _animation = new AnimatedSprite2D(game);
         AddChild(_animation);
+
+        PlayerHit = new Signal(this);
     }
 
     /// <inheritdoc/>
@@ -285,8 +289,11 @@ public class Enemy : Character
             {
                 Console.WriteLine($"[Collision] The player was killed by {GetType().Name}!");
 
-                _playerRef.QueueFree();
-                _isGameOver = true;
+                //_playerRef.QueueFree();
+
+                 PlayerHit.EmitSignal();
+
+                //_playerRef = null;
             }
         }
     }

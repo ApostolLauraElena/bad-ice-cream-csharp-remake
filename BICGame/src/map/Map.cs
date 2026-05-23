@@ -1,7 +1,7 @@
 /******************************************************************************
  *
  *  File: Map.cs
- *  Copyright: 2026, Apostol Laura-Elena, etc...
+ *  Copyright: 2026, Apostol Laura-Elena
  *  Description: Builds a grid navigation map with directions toward players.
  *
  *  This code and information are provided "as is" without warranty of any kind.

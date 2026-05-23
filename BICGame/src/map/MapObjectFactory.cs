@@ -1,7 +1,7 @@
 ﻿/******************************************************************************
  *
  *  File: LevelManager.cs
- *  Copyright: 2026, Apostol Laura-Elena
+ *  Copyright: 2026, Apostol Laura-Elena, Hermeziu Clauiu Alexandru
  *  Description: A factory class that maps string identifiers to concrete C# classes, automating the creation of Fruit, 
  *  Enemy, and Wall objects during level generation.
  *
@@ -10,13 +10,14 @@
  *  the original copyright notice is included.
  *
  ******************************************************************************/
-using System;
-using System.Collections.Generic;
-using System.Text;
 using BICEngine.core;
 using BICGame.src.characters.enemies;
 using BICGame.src.characters.fruits;
 using BICGame.src.map.obstacles;
+using BICGame.src.map.tiles;
+using System;
+using System.Collections.Generic;
+using System.Text;
 
 namespace BICGame.src.map
 {
@@ -76,7 +77,25 @@ namespace BICGame.src.map
                 _ => new Enemy(game, playerRef) // Default fallback
             };
         }
-
+        /// <summary>
+        /// Instantiates a specific Tile based on the type string.
+        /// </summary>
+        /// <param name="game">The game instance.</param>
+        /// <param name="type">The name of the tile from JSON (e.g., "icefloor").</param>
+        /// <returns>A new instance of a Tile.</returns>
+        public static Tile CreateTile(Game game, string type)
+        {
+            return type.ToLower() switch
+            {
+                "decoration" => new DecorationTile(game),
+                "heat" => new HeatTile(game),
+                "icefloor" => new IceFloorTile(game),
+                "regen" => new RegenTile(game),
+                "speed" => new SpeedTile(game),
+                "teleport" => new TeleportTile(game),
+                _ => new DecorationTile(game) // Default fallback
+            };
+        }
         /// <summary>
         /// Instantiates a Wall or Obstacle based on the type string.
         /// </summary>

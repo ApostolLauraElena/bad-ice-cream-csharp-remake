@@ -1,7 +1,7 @@
 ﻿/******************************************************************************
  *
  *  File: LevelManager.cs
- *  Copyright: 2026, Apostol Laura-Elena, etc ...
+ *  Copyright: 2026, Apostol Laura-Elena, Hermeziu Claudiu Alexandru
  *  Description: Defines the data models used for deserializing JSON level files. 
  *  It includes the structural representation of the game map, layers, tiles, walls, entities, and fruits.
  *

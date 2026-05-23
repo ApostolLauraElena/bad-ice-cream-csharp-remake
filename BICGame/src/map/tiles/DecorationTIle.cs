@@ -1,4 +1,15 @@
-﻿using System;
+﻿/******************************************************************************
+ *
+ *  File: GameUi.cs
+ *  Copyright: 2026, Hermeziu Claudiu Alexandru
+ *  Description: Implements a tile only used for decoration(the backround of the level).
+ *
+ *  This code and information are provided "as is" without warranty of any kind.
+ *  You are free to use this source code in the Bad Ice Cream project as long as
+ *  the original copyright notice is included.
+ *
+ ******************************************************************************/
+using System;
 using System.Collections.Generic;
 using System.Text;
 using BICEngine;
