@@ -11,6 +11,10 @@ public abstract class GObject
     private readonly UnorderedList<Signal> _signals = new();
 
 
+    /// <summary>
+    /// Is true if Free() was called on this node
+    /// </summary>
+    public bool IsFreed { get; private set; }
 
     /// <summary>
     /// Dissconnects signals that have methods connected to this Node.
@@ -18,7 +22,8 @@ public abstract class GObject
     /// </summary>
     internal virtual void Free()
     {
-        for(int i = 0; i < _subscribedTo.Count; ++i)
+        IsFreed = true;
+        for (int i = 0; i < _subscribedTo.Count; ++i)
             _subscribedTo[i].Dissconnect(this);
         _subscribedTo.Clear();
         for (int i = 0; i < _signals.Count; ++i)

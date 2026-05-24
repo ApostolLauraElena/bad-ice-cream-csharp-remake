@@ -70,10 +70,7 @@ public class Node : GObject
     /// </summary>
     public Game Game { get;}
 
-    /// <summary>
-    /// Is true if QueueFree() was called on this node
-    /// </summary>
-    public bool IsFreed { get; private set; }
+    
 
     /// <summary>
     /// Defines when it processes, it can influence it's children
@@ -206,7 +203,6 @@ public class Node : GObject
     public void QueueFree()
     {
         Game.PendFree(this);
-        IsFreed = true;
     }
 
     /// <summary>
