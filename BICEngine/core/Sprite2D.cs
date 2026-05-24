@@ -1,4 +1,16 @@
-﻿using BICEngine.core.render;
+﻿/******************************************************************************
+ *
+ *  File: Sprite2D.cs
+ *  Copyright: 2026, Epure Gabriel
+ *  Description: A class which displays an entire 2D texture or a part of it.
+ *
+ *  This code and information are provided "as is" without warranty of any kind.
+ *  You are free to use this source code in the Bad Ice Cream project as long as
+ *  the original copyright notice is included.
+ *
+ ******************************************************************************/
+
+using BICEngine.core.render;
 using Raylib_cs;
 using System.Diagnostics;
 using System.Numerics;

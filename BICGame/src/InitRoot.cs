@@ -1,11 +1,22 @@
-﻿using BICEngine.core;
+﻿/******************************************************************************
+ *
+ *  File: InitRoot.cs
+ *  Copyright: 2026, Epure Gabriel
+ *  Description: Inits a scene for testing.
+ *
+ *  This code and information are provided "as is" without warranty of any kind.
+ *  You are free to use this source code in the Bad Ice Cream project as long as
+ *  the original copyright notice is included.
+ *
+ ******************************************************************************/
+
+using BICEngine.core;
 using BICEngine.core.controls;
 using BICEngine.core.render;
 using BICEngine.core.resources;
 using BICGame.src.characters;
 using BICGame.src.characters.fruits;
 using BICGame.src.map;
-using Raylib_cs;
 using System.Numerics;
 
 namespace BICGame.src;

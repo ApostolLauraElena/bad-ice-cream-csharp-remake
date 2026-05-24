@@ -1,4 +1,16 @@
-﻿using Raylib_cs;
+﻿/******************************************************************************
+ *
+ *  File: Cam2D.cs
+ *  Copyright: 2026, Epure Gabriel
+ *  Description: Follows target and determines what is shown on the screen.
+ *
+ *  This code and information are provided "as is" without warranty of any kind.
+ *  You are free to use this source code in the Bad Ice Cream project as long as
+ *  the original copyright notice is included.
+ *
+ ******************************************************************************/
+
+using Raylib_cs;
 using System.Diagnostics;
 using System.Numerics;
 

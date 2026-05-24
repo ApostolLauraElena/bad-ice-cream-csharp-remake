@@ -1,4 +1,16 @@
-﻿namespace BICEngine.core;
+﻿/******************************************************************************
+ *
+ *  File: Scene.cs
+ *  Copyright: 2026, Epure Gabriel
+ *  Description: Initializer for a scene (a tree of nodes).
+ *
+ *  This code and information are provided "as is" without warranty of any kind.
+ *  You are free to use this source code in the Bad Ice Cream project as long as
+ *  the original copyright notice is included.
+ *
+ ******************************************************************************/
+
+namespace BICEngine.core;
 
 /// <summary>
 /// Interface for creating a class that can create a scene

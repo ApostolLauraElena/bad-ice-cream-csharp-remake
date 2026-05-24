@@ -1,4 +1,18 @@
-﻿using Raylib_cs;
+﻿/******************************************************************************
+ *
+ *  File: Theme.cs
+ *  Copyright: 2026, Epure Gabriel
+ *  Description: Stores data which specifies how to draw UI elements.
+ *
+ *  This code and information are provided "as is" without warranty of any kind.
+ *  You are free to use this source code in the Bad Ice Cream project as long as
+ *  the original copyright notice is included.
+ *
+ ******************************************************************************/
+
+// !!NOTE!! because of limited time, only a few elements of Theme change UI appearence
+
+using Raylib_cs;
 
 namespace BICEngine.core.controls;
 

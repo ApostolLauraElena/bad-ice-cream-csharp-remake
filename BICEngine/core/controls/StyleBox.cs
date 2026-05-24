@@ -1,6 +1,22 @@
-﻿using Raylib_cs;
+﻿/******************************************************************************
+ *
+ *  File: Stylebox.cs
+ *  Copyright: 2026, Epure Gabriel
+ *  Description: Classes for changing UI appearence.
+ *
+ *  This code and information are provided "as is" without warranty of any kind.
+ *  You are free to use this source code in the Bad Ice Cream project as long as
+ *  the original copyright notice is included.
+ *
+ ******************************************************************************/
+
+// !!NOTE!! because of limited time, these classes don't actually change UI appearence
+
+
+using Raylib_cs;
 
 namespace BICEngine.core.controls;
+
 
 /// <summary>
 /// StyleBox is an abstract base class for drawing stylized boxes for UI elements.

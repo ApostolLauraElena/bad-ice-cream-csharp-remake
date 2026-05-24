@@ -1,4 +1,16 @@
-﻿using BICEngine.core.render;
+﻿/******************************************************************************
+ *
+ *  File: CanvasItem.cs
+ *  Copyright: 2026, Epure Gabriel
+ *  Description: Base class for everything that is drawn on screen.
+ *
+ *  This code and information are provided "as is" without warranty of any kind.
+ *  You are free to use this source code in the Bad Ice Cream project as long as
+ *  the original copyright notice is included.
+ *
+ ******************************************************************************/
+
+using BICEngine.core.render;
 using Raylib_cs;
 
 namespace BICEngine.core;

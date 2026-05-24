@@ -1,4 +1,16 @@
-﻿using BICTypes.src;
+﻿/******************************************************************************
+ *
+ *  File: Input.cs
+ *  Copyright: 2026, Epure Gabriel
+ *  Description: Global functions for simple input and input mapping.
+ *
+ *  This code and information are provided "as is" without warranty of any kind.
+ *  You are free to use this source code in the Bad Ice Cream project as long as
+ *  the original copyright notice is included.
+ *
+ ******************************************************************************/
+
+using BICTypes.src;
 using Raylib_cs;
 using System.Diagnostics;
 

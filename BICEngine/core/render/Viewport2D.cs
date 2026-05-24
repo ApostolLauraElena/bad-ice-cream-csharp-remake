@@ -1,4 +1,16 @@
-﻿using BICEngine.core.controls;
+﻿/******************************************************************************
+ *
+ *  File: Viewport2D.cs
+ *  Copyright: 2026, Epure Gabriel
+ *  Description: Used to draw on a texture instead of drawing on the screen.
+ *
+ *  This code and information are provided "as is" without warranty of any kind.
+ *  You are free to use this source code in the Bad Ice Cream project as long as
+ *  the original copyright notice is included.
+ *
+ ******************************************************************************/
+
+using BICEngine.core.controls;
 using Raylib_cs;
 using System.Diagnostics;
 

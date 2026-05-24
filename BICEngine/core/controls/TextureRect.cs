@@ -1,4 +1,16 @@
-﻿using BICEngine.core.render;
+﻿/******************************************************************************
+ *
+ *  File: TextureRect.cs
+ *  Copyright: 2026, Epure Gabriel
+ *  Description: UI element which shows a texture on screen.
+ *
+ *  This code and information are provided "as is" without warranty of any kind.
+ *  You are free to use this source code in the Bad Ice Cream project as long as
+ *  the original copyright notice is included.
+ *
+ ******************************************************************************/
+
+using BICEngine.core.render;
 using Raylib_cs;
 using System.Diagnostics;
 using System.Numerics;

@@ -1,10 +1,25 @@
-﻿using BICEngine.core.render;
+﻿/******************************************************************************
+ *
+ *  File: Label.cs
+ *  Copyright: 2026, Epure Gabriel
+ *  Description: Used to draw text on screen.
+ *
+ *  This code and information are provided "as is" without warranty of any kind.
+ *  You are free to use this source code in the Bad Ice Cream project as long as
+ *  the original copyright notice is included.
+ *
+ ******************************************************************************/
+
+using BICEngine.core.render;
 using Raylib_cs;
 using System.Numerics;
 
 namespace BICEngine.core.controls;
 
 
+/// <summary>
+/// Class for drawing text on screen
+/// </summary>
 public class Label : Control
 {
 
@@ -69,6 +84,6 @@ public class Label : Control
     /// </summary>
     private void OnTextAligmentOptionChanged()
     {
-        _textOffset = Aligment.AlignRectInsideRect(Size, TextSize, _textAlignment);
+        _textOffset = Alignment.AlignRectInsideRect(Size, TextSize, _textAlignment);
     }
 }

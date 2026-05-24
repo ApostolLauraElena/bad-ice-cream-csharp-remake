@@ -1,6 +1,17 @@
-﻿using BICEngine.core.render;
+﻿/******************************************************************************
+ *
+ *  File: Button.cs
+ *  Copyright: 2026, Epure Gabriel
+ *  Description: Button which can display text and an icon (texture).
+ *
+ *  This code and information are provided "as is" without warranty of any kind.
+ *  You are free to use this source code in the Bad Ice Cream project as long as
+ *  the original copyright notice is included.
+ *
+ ******************************************************************************/
+
+using BICEngine.core.render;
 using Raylib_cs;
-using System.Diagnostics;
 using System.Numerics;
 
 namespace BICEngine.core.controls;
@@ -89,7 +100,7 @@ public class Button : BaseButton
         Size = Vector2.Max(Vector2.Max(Size, Label.Size), Icon.Dest.Size);
         Label.Size = Size;
         // TODO: allign only when dest.size or size changes
-        Icon.Offset = -Aligment.AlignRectInsideRect(Size, Icon.Dest.Size, _iconAlignment);
+        Icon.Offset = -Alignment.AlignRectInsideRect(Size, Icon.Dest.Size, _iconAlignment);
         Icon.IsSizeShowing = IsSizeShowing;
     }
 
@@ -125,7 +136,7 @@ public class Button : BaseButton
 
     private void OnIconAligmentOptionChanged()
     {
-        Icon.Offset = -Aligment.AlignRectInsideRect(Size, Icon.Dest.Size, _iconAlignment);
+        Icon.Offset = -Alignment.AlignRectInsideRect(Size, Icon.Dest.Size, _iconAlignment);
     }
 
 }

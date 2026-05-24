@@ -1,3 +1,16 @@
+/******************************************************************************
+ *
+ *  File: Game.cs
+ *  Copyright: 2026, Epure Gabriel
+ *  Description: Handles everything related to the Game.
+ *
+ *  This code and information are provided "as is" without warranty of any kind.
+ *  You are free to use this source code in the Bad Ice Cream project as long as
+ *  the original copyright notice is included.
+ *
+ ******************************************************************************/
+
+
 using BICEngine.core.controls;
 using BICEngine.core.interfaces;
 using BICEngine.core.render;
