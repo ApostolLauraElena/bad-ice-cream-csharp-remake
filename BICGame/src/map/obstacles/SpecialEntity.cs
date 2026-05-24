@@ -1,4 +1,15 @@
-﻿using BICEngine;
+﻿/******************************************************************************
+ *
+ *  File: GameUi.cs
+ *  Copyright: 2026, Hermeziu Claudiu Alexandru
+ *  Description: Used for implementing obstacles that have special effects.
+ *
+ *  This code and information are provided "as is" without warranty of any kind.
+ *  You are free to use this source code in the Bad Ice Cream project as long as
+ *  the original copyright notice is included.
+ *
+ ******************************************************************************/
+using BICEngine;
 using BICEngine.core;
 using System;
 using System.Collections.Generic;

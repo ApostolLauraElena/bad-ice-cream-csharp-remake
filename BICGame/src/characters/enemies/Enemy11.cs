@@ -12,6 +12,7 @@
 
 using BICEngine.core;
 using BICEngine.core.resources;
+using BICGame.src.map;
 using Raylib_cs;
 using System.Numerics;
 
@@ -45,7 +46,7 @@ public class Enemy11 : Enemy
         base.Update(delta);
         if (_isGameOver || !Node.IsValid(ref _playerRef)) return;
 
-        Vector2 direction = _playerRef!.GlobalPosition - GetCurrentWorldPosition();
+        Vector2 direction = GetDirectionTowardsPlayer();
         if (direction.LengthSquared() > 0)
             TryMove(direction, delta);
 
@@ -57,11 +58,10 @@ public class Enemy11 : Enemy
     /// </summary>
     private void BreakSurroundingWalls()
     {
-        if (MapReference == null)
-            return;
+        Grid grid = RequireMapReference("break surrounding ice walls");
 
         Vector2 currentCell = GetCurrentCell();
-        int destroyed = MapReference.DestroyIceWallsAround((int)currentCell.X, (int)currentCell.Y);
+        int destroyed = grid.DestroyIceWallsAround((int)currentCell.X, (int)currentCell.Y);
 
         if (destroyed > 0)
             System.Console.WriteLine($"Enemy 11 broke {destroyed} nearby ice walls.");

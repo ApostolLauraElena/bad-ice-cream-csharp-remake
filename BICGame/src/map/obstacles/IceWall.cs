@@ -1,4 +1,15 @@
-﻿using BICEngine;
+﻿/******************************************************************************
+ *
+ *  File: GameUi.cs
+ *  Copyright: 2026, Hermeziu Claudiu Alexandru
+ *  Description: Implements a basic ice destroyable wall.
+ *
+ *  This code and information are provided "as is" without warranty of any kind.
+ *  You are free to use this source code in the Bad Ice Cream project as long as
+ *  the original copyright notice is included.
+ *
+ ******************************************************************************/
+using BICEngine;
 using BICEngine.core;
 using Raylib_cs;
 using System;

@@ -1,8 +1,8 @@
 ﻿/******************************************************************************
  *
  *  File: Grid.cs
- *  Copyright: 2026, Apostol Laura-Elena, ... 
- *  Description: 
+ *  Copyright: 2026, Apostol Laura-Elena, Hermeziu Claudiu Alexandru 
+ *  Description: Stores map layers, obstacle cells, and active characters.
  *
  *  This code and information are provided "as is" without warranty of any kind.
  *  You are free to use this source code in the Bad Ice Cream project as long as
@@ -56,6 +56,7 @@ namespace BICGame.src.map
             if (_layer1Nodes.TryGetValue(GetKey(x, y), out Tile? tile)) return tile;
             return null;
         }
+
 
         public Node2D? GetLayer2Node(int x, int y)
         {
@@ -156,6 +157,28 @@ namespace BICGame.src.map
             DisableYSortRecursive(this);
         }
 
+        public void ClearAll()
+        {
+            // 1. Manually iterate and Free every child to avoid engine index collisions
+            int childCount = this.GetChildCount();
+            for (int i = childCount - 1; i >= 0; i--)
+            {
+                var child = this.GetChild(i);
+                // Only free if it's a game-managed object (like Wall, Enemy, Fruit)
+                // If your engine allows checking type, ensure we don't accidentally free the Camera/Grid itself
+                child.QueueFree();
+            }
+
+            // 2. Clear all tracking dictionaries
+            _layer1Nodes.Clear();
+            _layer2Nodes.Clear();
+            _layer3Nodes.Clear();
+            _layer4Nodes.Clear();
+            ActiveCharacters.Clear();
+
+            // 3. Reset state
+            Array.Clear(_layer1Data, 0, _layer1Data.Length);
+        }
 
         /// <summary>
         /// Spawns visual nodes for the background layer (Layer 1) based on the grid data.
@@ -433,6 +456,10 @@ namespace BICGame.src.map
         /// </summary>
         public void AddCharacter(Character character)
         {
+            // Active characters are used for collision checks even when they are not stored on layer 2.
+            if (ActiveCharacters.Contains(character))
+                return;
+
             ActiveCharacters.Add(character);
 
             //this.AddChild(character);
@@ -443,6 +470,7 @@ namespace BICGame.src.map
         /// </summary>
         public void AddCharacter(Character character, int x, int y)
         {
+            AddCharacter(character);
             int key = GetKey(x, y);
             _layer2Nodes[key] = character;
         }
@@ -546,6 +574,50 @@ namespace BICGame.src.map
                 fruit.QueueFree();
             }
             _layer3Nodes.Clear();
+        }
+        public void ClearGrid()
+        {
+            // Simply call QueueFree() on the nodes. 
+            // The Engine handles the removal from the parent automatically.
+
+            foreach (var tile in _layer1Nodes.Values) tile?.QueueFree();
+            _layer1Nodes.Clear();
+
+            foreach (var node in _layer2Nodes.Values) node?.QueueFree();
+            _layer2Nodes.Clear();
+
+            foreach (var fruit in _layer3Nodes.Values) fruit?.QueueFree();
+            _layer3Nodes.Clear();
+
+            foreach (var fire in _layer4Nodes.Values) fire?.QueueFree();
+            _layer4Nodes.Clear();
+
+            foreach (var character in ActiveCharacters) character?.QueueFree();
+            ActiveCharacters.Clear();
+
+            // Reset your data array
+            Array.Clear(_layer1Data, 0, _layer1Data.Length);
+        }
+
+        public void Clear()
+        {
+            // 1. Clean up visual nodes (tiles, walls, fruits)
+            // We use QueueFree() so the engine cleans them up safely
+            foreach (var node in _layer1Nodes.Values) node?.QueueFree();
+            foreach (var node in _layer2Nodes.Values) node?.QueueFree();
+            foreach (var node in _layer3Nodes.Values) node?.QueueFree();
+            foreach (var node in _layer4Nodes.Values) node?.QueueFree();
+            foreach (var chara in ActiveCharacters) chara?.QueueFree();
+
+            // 2. Clear dictionaries
+            _layer1Nodes.Clear();
+            _layer2Nodes.Clear();
+            _layer3Nodes.Clear();
+            _layer4Nodes.Clear();
+            ActiveCharacters.Clear();
+
+            // 3. Reset the raw data
+            Array.Clear(_layer1Data, 0, _layer1Data.Length);
         }
     }
 }

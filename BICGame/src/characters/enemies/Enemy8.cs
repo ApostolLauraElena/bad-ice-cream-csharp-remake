@@ -109,7 +109,7 @@ public class Enemy8 : Enemy
     /// </summary>
     private void MoveTowardsPlayer(float delta)
     {
-        Vector2 direction = _playerRef!.GlobalPosition - GetCurrentWorldPosition();
+        Vector2 direction = GetDirectionTowardsPlayer();
         if (direction.LengthSquared() > 0)
             TryMove(direction, delta);
     }

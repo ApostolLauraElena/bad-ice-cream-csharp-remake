@@ -192,7 +192,7 @@ public class Enemy5 : Enemy
     {
         _spitCooldownTimer += delta;
 
-        Vector2 dirToPlayer = _playerRef!.GlobalPosition - GetCurrentWorldPosition();
+        Vector2 dirToPlayer = GetDirectionTowardsPlayer();
         if (dirToPlayer.LengthSquared() > 0)
         {
             _direction = Vector2.Normalize(dirToPlayer);

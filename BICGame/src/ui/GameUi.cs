@@ -12,6 +12,7 @@
 
 using BICEngine.core;
 using BICEngine.core.controls;
+using BICGame.src.map;
 using Raylib_cs;
 using System.Numerics;
 
@@ -30,6 +31,8 @@ public class GameUi
     private readonly OverlayMenuUi _overlayMenu;
     private readonly Control _mainBackground;
 
+    private LevelManager? _levelManager;
+    private int _currentLevelId = 1;
     /// <summary>
     /// Initializes every UI group and shows the main menu.
     /// </summary>
@@ -39,21 +42,22 @@ public class GameUi
         _game = game;
         Root = UiFactory.CreateRoot(game);
 
-        _mainBackground = UiFactory.CreatePanel(game, Vector2.Zero, new Vector2(game.Width, game.Height), 950, true);
-        _mainBackground.BackgroundColor = new Color(20, 30, 50, 255);
-
-        _mainMenu = new MainMenuUi(game, Root, ShowLevelsMenu, ShowHowToPlayMenu, game.RequestExit);
-        _levelsMenu = new LevelsMenuUi(game, Root, (levelId) => StartLevel(), ShowMainMenu);
-        _howToPlayMenu = new HowToPlayMenuUi(game, Root, ShowMainMenu);
-        _hud = new HudUi(game, Root, ShowSettingsMenu);
-        _overlayMenu = new OverlayMenuUi(game, Root, ResumeLevel, RestartLevel, StartLevel, ShowMainMenu);
-
+        _mainBackground = UiFactory.CreatePanel(game, Vector2.Zero, new Vector2(game.Width, game.Height), 950);
         Root.AddChild(_mainBackground);
-        Root.AddChild(_mainMenu.Root);
+
+        _levelsMenu = new LevelsMenuUi(game, Root, (levelId) => StartSelectedLevel(levelId), ShowMainMenu);
         Root.AddChild(_levelsMenu.Root);
+
+        _howToPlayMenu = new HowToPlayMenuUi(game, Root, ShowMainMenu);
         Root.AddChild(_howToPlayMenu.Root);
-        Root.AddChild(_hud.Root);
+
+        _overlayMenu = new OverlayMenuUi(game, Root, ResumeLevel, RestartLevel, NextLevel, ShowMainMenu);
         Root.AddChild(_overlayMenu.Root);
+
+        _hud = new HudUi(game, Root, ShowSettingsMenu);
+        Root.AddChild(_hud.Root);
+
+        _mainMenu = new MainMenuUi(game, Root, ShowLevelsMenu, ShowHowToPlayMenu, _game.RequestExit); Root.AddChild(_mainMenu.Root);
 
         ShowMainMenu();
     }
@@ -95,6 +99,31 @@ public class GameUi
     {
         TimeLeftLabel.Text = $"Time left: {timeLeft}";
     }
+    /// <summary>
+    /// Connects the UI context explicitly to the level automation system.
+    /// </summary>
+    public void LinkGameplaySystems(LevelManager levelManager)
+    {
+        // 1. Ne dezabonăm pentru a preveni bug-uri în care meniurile apar de mai multe ori la restart
+        if (_levelManager != null)
+        {
+            _levelManager.OnLevelCompleted -= ShowWinMenu;
+            _levelManager.OnLevelFailed -= ShowLoseMenu;
+            _levelManager.OnTimeUpdated -= SetTimeLeft;
+            _levelManager.OnScoreUpdated -= SetScore;
+        }
+
+        _levelManager = levelManager;
+
+        // 2. Ne abonăm la evenimentele de joc folosind funcțiile deja existente în GameUi
+        if (_levelManager != null)
+        {
+            _levelManager.OnLevelCompleted += ShowWinMenu;
+            _levelManager.OnLevelFailed += ShowLoseMenu;
+            _levelManager.OnTimeUpdated += SetTimeLeft;
+            _levelManager.OnScoreUpdated += SetScore;
+        }
+    }
 
     /// <summary>
     /// Updates the visible fruit objective text.
@@ -117,6 +146,8 @@ public class GameUi
         UiFactory.SetVisible(_mainMenu.Root, true);
         _game.Paused = true;
     }
+
+
 
     /// <summary>
     /// Shows the level selection menu.
@@ -142,16 +173,47 @@ public class GameUi
         _game.Paused = true;
     }
 
-    /// <summary>
+    //// <summary>
     /// Shows the HUD and resumes gameplay.
+    /// Manages the dynamic loading of level files based on the selected ID.
     /// </summary>
-    public void StartLevel()
+    private void StartLevel()
     {
         HideMenus();
         UiFactory.SetVisible(_hud.Root, true);
+        UiFactory.SetVisible(_mainBackground, false);
         _game.Paused = false;
-    }
 
+        SetScore(0);
+        SetTimeLeft("03:00");
+
+        if (_levelManager != null)
+        {
+            // 1. Build the dynamic filename (grid.json for Level 1, grid2.json for Level 2, etc.)
+            string fileName = (_currentLevelId == 1) ? "grid.json" : $"grid{_currentLevelId}.json";
+
+            // 2. Combine it with the path to your map folder
+            string baseDirectory = "..\\..\\..\\src\\map\\";
+            string jsonPath = System.IO.Path.Combine(baseDirectory, fileName);
+
+            // 3. Load the specific level file
+            _levelManager.LoadLevel(jsonPath);
+
+            // 4. Update the UI with the fruits for the current level
+            var currentData = _levelManager.CurrentLevelData;
+            if (currentData?.Layers?.Layer3 != null)
+            {
+                var targetFruits = currentData.Layers.Layer3.Select(b => b.Type);
+                string fruitsListString = string.Join(" | ", targetFruits);
+                SetFruitsToCollect(fruitsListString);
+            }
+        }
+    }
+    private void StartSelectedLevel(int levelId)
+    {
+        _currentLevelId = levelId;
+        StartLevel();
+    }
     /// <summary>
     /// Shows the settings overlay and pauses gameplay.
     /// </summary>
@@ -187,9 +249,8 @@ public class GameUi
     /// </summary>
     private void RestartLevel()
     {
-        SetScore(0);
-        SetTimeLeft("03:00");
-        StartLevel();
+        UiFactory.SetVisible(_overlayMenu.Root, false);
+        StartLevel(); // Triggers ClearLevel() and reloads the map automatically
     }
 
     /// <summary>
@@ -200,7 +261,18 @@ public class GameUi
         UiFactory.SetVisible(_overlayMenu.Root, false);
         _game.Paused = false;
     }
-
+    private void NextLevel()
+    {
+        _currentLevelId++;
+        if (_currentLevelId > _levelsMenu.TotalLevels)
+        {
+            _currentLevelId = 1;
+            ShowMainMenu();
+            return;
+        }
+        UiFactory.SetVisible(_overlayMenu.Root, false);
+        StartLevel();
+    }
     /// <summary>
     /// Hides every menu and overlay group.
     /// </summary>

@@ -12,6 +12,7 @@
 
 using BICEngine.core;
 using BICEngine.core.resources;
+using BICGame.src.map;
 using BICGame.src.map.obstacles;
 using Raylib_cs;
 using System.Numerics;
@@ -55,7 +56,7 @@ public class Enemy10 : Enemy
         if (_hitCooldownTimer > 0)
             _hitCooldownTimer -= delta;
 
-        Vector2 direction = _playerRef!.GlobalPosition - GetCurrentWorldPosition();
+        Vector2 direction = GetDirectionTowardsPlayer();
         if (direction.LengthSquared() == 0)
             return;
 
@@ -122,9 +123,11 @@ public class Enemy10 : Enemy
         _wallHits++;
         System.Console.WriteLine($"Enemy 10 hit an ice wall. (Hit {_wallHits}/3)");
 
-        if (_wallHits >= 3 && MapReference != null)
+        if (_wallHits >= 3)
         {
-            if (MapReference.TryDestroyIceWall(gridX, gridY))
+            Grid grid = RequireMapReference("break an ice wall");
+
+            if (grid.TryDestroyIceWall(gridX, gridY))
                 System.Console.WriteLine("Enemy 10 broke the ice wall.");
 
             _wallHits = 0;

@@ -1,0 +1,233 @@
+{
+  "details": {
+    "Level": 2,
+    "width": 20,
+    "height": 15
+  },
+  "layers": {
+    "1": {
+      "type": "range_fill",
+      "fills": [
+        {
+          "tile": "snow_tile",
+          "x_range": [ 0, 19 ],
+          "y_range": [ 0, 14 ]
+        }
+      ]
+    },
+    "2": {
+      "walls": [
+        {
+          "type": "indwall",
+          "orientation": "horizontal",
+          "y": 0,
+          "x_range": [ 0, 19 ]
+        },
+        {
+          "type": "indwall",
+          "orientation": "horizontal",
+          "y": 14,
+          "x_range": [ 0, 19 ]
+        },
+        {
+          "type": "indwall",
+          "orientation": "vertical",
+          "x": 0,
+          "y_range": [ 1, 13 ]
+        },
+        {
+          "type": "indwall",
+          "orientation": "vertical",
+          "x": 19,
+          "y_range": [ 1, 13 ]
+        },
+        {
+          "type": "indwall",
+          "orientation": "horizontal",
+          "y": 5,
+          "x_range": [ 2, 7 ]
+        },
+        {
+          "type": "indwall",
+          "orientation": "horizontal",
+          "y": 9,
+          "x_range": [ 12, 17 ]
+        },
+        {
+          "type": "icewall",
+          "orientation": "vertical",
+          "x": 7,
+          "y_range": [ 1, 5 ]
+        },
+        {
+          "type": "icewall",
+          "orientation": "vertical",
+          "x": 12,
+          "y_range": [ 9, 13 ]
+        },
+        {
+          "type": "icewall",
+          "orientation": "horizontal",
+          "y": 7,
+          "x_range": [ 4, 15 ]
+        }
+      ],
+      "players": [
+        {
+          "type": "player1",
+          "x": 2,
+          "y": 12
+        }
+      ],
+      "enemies": [
+        {
+          "type": "enemy2",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "type": "enemy3",
+          "x": 14,
+          "y": 12
+        }
+      ]
+    },
+    "3": [
+      {
+        "type": "banana",
+        "positions": [
+          {
+            "x": 2,
+            "y": 2
+          },
+          {
+            "x": 3,
+            "y": 2
+          },
+          {
+            "x": 4,
+            "y": 2
+          },
+          {
+            "x": 2,
+            "y": 3
+          },
+          {
+            "x": 3,
+            "y": 3
+          },
+          {
+            "x": 4,
+            "y": 3
+          },
+          {
+            "x": 2,
+            "y": 4
+          },
+          {
+            "x": 3,
+            "y": 4
+          },
+          {
+            "x": 4,
+            "y": 4
+          },
+          {
+            "x": 5,
+            "y": 4
+          }
+        ]
+      },
+      {
+        "type": "orange",
+        "positions": [
+          {
+            "x": 15,
+            "y": 10
+          },
+          {
+            "x": 16,
+            "y": 10
+          },
+          {
+            "x": 17,
+            "y": 10
+          },
+          {
+            "x": 15,
+            "y": 11
+          },
+          {
+            "x": 16,
+            "y": 11
+          },
+          {
+            "x": 17,
+            "y": 11
+          },
+          {
+            "x": 15,
+            "y": 12
+          },
+          {
+            "x": 16,
+            "y": 12
+          },
+          {
+            "x": 17,
+            "y": 12
+          },
+          {
+            "x": 14,
+            "y": 10
+          }
+        ]
+      },
+      {
+        "type": "cherry",
+        "positions": [
+          {
+            "x": 8,
+            "y": 6
+          },
+          {
+            "x": 9,
+            "y": 6
+          },
+          {
+            "x": 10,
+            "y": 6
+          },
+          {
+            "x": 11,
+            "y": 6
+          },
+          {
+            "x": 8,
+            "y": 8
+          },
+          {
+            "x": 9,
+            "y": 8
+          },
+          {
+            "x": 10,
+            "y": 8
+          },
+          {
+            "x": 11,
+            "y": 8
+          },
+          {
+            "x": 9,
+            "y": 7
+          },
+          {
+            "x": 10,
+            "y": 7
+          }
+        ]
+      }
+    ]
+  }
+}

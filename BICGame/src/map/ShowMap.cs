@@ -1,4 +1,16 @@
-﻿using BICEngine.core;
+﻿/******************************************************************************
+ *
+ *  File: LevelManager.cs
+ *  Copyright: 2026, Apostol Laura-Elena
+ *  Description: Graphical component responsible for drawing directional arrows over the grid to
+ *  visualize movement vectors and assist in debugging map logic.
+ *
+ *  This code and information are provided "as is" without warranty of any kind.
+ *  You are free to use this source code in the Bad Ice Cream project as long as
+ *  the original copyright notice is included.
+ *
+ ******************************************************************************/
+using BICEngine.core;
 using BICEngine.core.render;
 using Raylib_cs;
 using System.Numerics;
@@ -25,13 +37,26 @@ public class ShowMap : Node2D
 
         Vector2[,] map = _map.GetMap();
 
-        for(int i = 0; i < _map.Height; ++i)
-            for(int j = 0; j < _map.Width; ++j)
+        // Dynamically retrieve sizes to ensure out-of-bound stability
+        int rows = map.GetLength(0); // i tracks rows (Y)
+        int cols = map.GetLength(1); // j tracks columns (X)
+
+        for (int i = 0; i < rows; ++i)
+        {
+            for (int j = 0; j < cols; ++j)
             {
                 if (IsValidDirection(map[i, j]))
-                    DrawArrow(painter, map[i, j], new(GlobalPosition.X + i * 32.0f, GlobalPosition.Y + j * 32.0f - 16.0f));
+                {
+                    // FIX: Swap i and j in the coordinate multiplications!
+                    // Columns (j) modify X positioning space
+                    // Rows (i) modify Y positioning space
+                    float renderX = GlobalPosition.X + j * 32.0f;
+                    float renderY = GlobalPosition.Y + i * 32.0f;
+
+                    DrawArrow(painter, map[i, j], new Vector2(renderX, renderY));
+                }
             }
-                
+        }
     }
 
     public bool IsValidDirection(Vector2 dir)

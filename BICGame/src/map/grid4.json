@@ -1,0 +1,310 @@
+{
+  "details": {
+    "Level": 4,
+    "width": 20,
+    "height": 15
+  },
+  "layers": {
+    "1": {
+      "type": "range_fill",
+      "fills": [
+        {
+          "tile": "snow_tile",
+          "x_range": [ 0, 19 ],
+          "y_range": [ 0, 14 ]
+        }
+      ]
+    },
+    "2": {
+      "walls": [
+        {
+          "type": "indwall",
+          "orientation": "horizontal",
+          "y": 0,
+          "x_range": [ 0, 19 ]
+        },
+        {
+          "type": "indwall",
+          "orientation": "horizontal",
+          "y": 14,
+          "x_range": [ 0, 19 ]
+        },
+        {
+          "type": "indwall",
+          "orientation": "vertical",
+          "x": 0,
+          "y_range": [ 1, 13 ]
+        },
+        {
+          "type": "indwall",
+          "orientation": "vertical",
+          "x": 19,
+          "y_range": [ 1, 13 ]
+        },
+        {
+          "type": "indwall",
+          "orientation": "horizontal",
+          "y": 4,
+          "x_range": [ 4, 15 ]
+        },
+        {
+          "type": "indwall",
+          "orientation": "horizontal",
+          "y": 10,
+          "x_range": [ 4, 15 ]
+        },
+        {
+          "type": "icewall",
+          "orientation": "vertical",
+          "x": 3,
+          "y_range": [ 1, 13 ]
+        },
+        {
+          "type": "icewall",
+          "orientation": "vertical",
+          "x": 16,
+          "y_range": [ 1, 13 ]
+        },
+        {
+          "type": "icewall",
+          "orientation": "horizontal",
+          "y": 7,
+          "x_range": [ 5, 14 ]
+        }
+      ],
+      "players": [
+        {
+          "type": "player1",
+          "x": 9,
+          "y": 7
+        }
+      ],
+      "enemies": [
+        {
+          "type": "enemy7",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "type": "enemy8",
+          "x": 18,
+          "y": 7
+        }
+      ]
+    },
+    "3": [
+      {
+        "type": "banana",
+        "positions": [
+          {
+            "x": 5,
+            "y": 2
+          },
+          {
+            "x": 6,
+            "y": 2
+          },
+          {
+            "x": 7,
+            "y": 2
+          },
+          {
+            "x": 8,
+            "y": 2
+          },
+          {
+            "x": 11,
+            "y": 2
+          },
+          {
+            "x": 12,
+            "y": 2
+          },
+          {
+            "x": 13,
+            "y": 2
+          },
+          {
+            "x": 14,
+            "y": 2
+          },
+          {
+            "x": 6,
+            "y": 3
+          },
+          {
+            "x": 7,
+            "y": 3
+          },
+          {
+            "x": 12,
+            "y": 3
+          },
+          {
+            "x": 13,
+            "y": 3
+          }
+        ]
+      },
+      {
+        "type": "pepper",
+        "positions": [
+          {
+            "x": 5,
+            "y": 5
+          },
+          {
+            "x": 6,
+            "y": 5
+          },
+          {
+            "x": 7,
+            "y": 5
+          },
+          {
+            "x": 8,
+            "y": 5
+          },
+          {
+            "x": 11,
+            "y": 5
+          },
+          {
+            "x": 12,
+            "y": 5
+          },
+          {
+            "x": 13,
+            "y": 5
+          },
+          {
+            "x": 14,
+            "y": 5
+          },
+          {
+            "x": 6,
+            "y": 6
+          },
+          {
+            "x": 7,
+            "y": 6
+          },
+          {
+            "x": 12,
+            "y": 6
+          },
+          {
+            "x": 13,
+            "y": 6
+          }
+        ]
+      },
+      {
+        "type": "cherry",
+        "positions": [
+          {
+            "x": 5,
+            "y": 8
+          },
+          {
+            "x": 6,
+            "y": 8
+          },
+          {
+            "x": 7,
+            "y": 8
+          },
+          {
+            "x": 8,
+            "y": 8
+          },
+          {
+            "x": 11,
+            "y": 8
+          },
+          {
+            "x": 12,
+            "y": 8
+          },
+          {
+            "x": 13,
+            "y": 8
+          },
+          {
+            "x": 14,
+            "y": 8
+          },
+          {
+            "x": 6,
+            "y": 9
+          },
+          {
+            "x": 7,
+            "y": 9
+          },
+          {
+            "x": 12,
+            "y": 9
+          },
+          {
+            "x": 13,
+            "y": 9
+          }
+        ]
+      },
+      {
+        "type": "nut",
+        "positions": [
+          {
+            "x": 5,
+            "y": 12
+          },
+          {
+            "x": 6,
+            "y": 12
+          },
+          {
+            "x": 7,
+            "y": 12
+          },
+          {
+            "x": 8,
+            "y": 12
+          },
+          {
+            "x": 11,
+            "y": 12
+          },
+          {
+            "x": 12,
+            "y": 12
+          },
+          {
+            "x": 13,
+            "y": 12
+          },
+          {
+            "x": 14,
+            "y": 12
+          },
+          {
+            "x": 6,
+            "y": 11
+          },
+          {
+            "x": 7,
+            "y": 11
+          },
+          {
+            "x": 12,
+            "y": 11
+          },
+          {
+            "x": 13,
+            "y": 11
+          }
+        ]
+      }
+    ]
+  }
+}

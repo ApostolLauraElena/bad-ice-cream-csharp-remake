@@ -12,6 +12,7 @@
 
 using BICEngine.core;
 using BICEngine.core.resources;
+using BICGame.src.exceptions;
 using BICGame.src.map;
 using Raylib_cs;
 using System;
@@ -30,10 +31,17 @@ public class Enemy : Character
     protected Node2D? _playerRef;
     protected float _hitboxRadius = 25f;
 
+    public readonly Signal PlayerHit;
+
     /// <summary>
     /// Reference to the game grid used for obstacle checks and ice interactions.
     /// </summary>
     public Grid? MapReference { get; set; }
+
+    /// <summary>
+    /// Reference to the navigation map used for path directions toward the closest player.
+    /// </summary>
+    public Map? NavigationMap { get; set; }
 
     /// <summary>
     /// True after this enemy has killed the player and the game-over delay has started.
@@ -62,9 +70,11 @@ public class Enemy : Character
         : base(game, position, scale, rotation)
     {
         speed = 100f;
-        _playerRef = playerRef;
+        _playerRef = playerRef ?? throw new EnemyConfigurationException("An enemy must be created with a valid player reference.");
         _animation = new AnimatedSprite2D(game);
         AddChild(_animation);
+
+        PlayerHit = new Signal(this);
     }
 
     /// <inheritdoc/>
@@ -99,6 +109,19 @@ public class Enemy : Character
     }
 
     /// <summary>
+    /// Returns the grid reference or throws a game-specific exception when it is missing.
+    /// </summary>
+    /// <param name="actionName">Enemy action that requires the grid.</param>
+    /// <returns>The configured grid reference.</returns>
+    protected Grid RequireMapReference(string actionName)
+    {
+        if (MapReference == null)
+            throw new EnemyNavigationException($"{GetType().Name} cannot {actionName} without a Grid MapReference.");
+
+        return MapReference;
+    }
+
+    /// <summary>
     /// Returns the current world position, including the Grid offset when the enemy is parented to the Grid.
     /// </summary>
     protected Vector2 GetCurrentWorldPosition()
@@ -107,6 +130,33 @@ public class Enemy : Character
             return MapReference.GlobalPosition + Position;
 
         return GlobalPosition;
+    }
+
+    /// <summary>
+    /// Gets the preferred direction toward the closest player.
+    /// </summary>
+    /// <returns>A map-generated direction when available; otherwise the direct vector to the player.</returns>
+    protected Vector2 GetDirectionTowardsPlayer()
+    {
+        if (NavigationMap != null && MapReference != null)
+        {
+            Vector2 currentCell = GetCurrentCell();
+
+            // Enemies update inside the Grid tree, so refresh here before reading a route.
+            NavigationMap.GenerateMap();
+
+            // NavigationMap stores cardinal one-cell directions generated from player positions.
+            if (NavigationMap.TryGetDirectionTowardsClosestPlayer(currentCell, out Vector2 mapDirection)
+                && mapDirection.LengthSquared() > 0)
+            {
+                return mapDirection;
+            }
+        }
+
+        if (!Node.IsValid(ref _playerRef))
+            return Vector2.Zero;
+
+        return _playerRef!.GlobalPosition - GetCurrentWorldPosition();
     }
 
     /// <summary>
@@ -239,8 +289,11 @@ public class Enemy : Character
             {
                 Console.WriteLine($"[Collision] The player was killed by {GetType().Name}!");
 
-                _playerRef.QueueFree();
-                _isGameOver = true;
+                //_playerRef.QueueFree();
+
+                 PlayerHit.EmitSignal();
+
+                //_playerRef = null;
             }
         }
     }

@@ -1,4 +1,17 @@
-﻿using System;
+﻿/******************************************************************************
+ *
+ *  File: LevelManager.cs
+ *  Copyright: 2026, Apostol Laura-Elena, Hermeziu Claudiu Alexandru
+ *  Description: Defines the data models used for deserializing JSON level files. 
+ *  It includes the structural representation of the game map, layers, tiles, walls, entities, and fruits.
+ *
+ *  This code and information are provided "as is" without warranty of any kind.
+ *  You are free to use this source code in the Bad Ice Cream project as long as
+ *  the original copyright notice is included.
+ *
+ ******************************************************************************/
+
+using System;
 using System.Collections.Generic;
 using System.Text;
 using System.Collections.Generic;
