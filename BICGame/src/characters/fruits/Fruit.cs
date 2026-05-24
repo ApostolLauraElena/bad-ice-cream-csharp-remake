@@ -24,15 +24,45 @@ namespace BICGame.src.characters.fruits
     /// </summary>
     public abstract class Fruit : Node2D
     {
+        /// <summary>
+        /// Player reference used for collection checks.
+        /// </summary>
         protected Node2D? _playerRef;
+
+        /// <summary>
+        /// Radius used to detect player collection.
+        /// </summary>
         protected float _hitboxRadius = 25f;
+
+        /// <summary>
+        /// Score awarded when this fruit is collected.
+        /// </summary>
         public int ScoreValue { get; protected set; } = 10;
+
+        /// <summary>
+        /// True after the fruit has been collected.
+        /// </summary>
         protected bool _isCollected = false;
+
+        /// <summary>
+        /// Visual sprite for the fruit.
+        /// </summary>
         protected Sprite2D _sprite;
+
+        /// <summary>
+        /// Signal emitted when the fruit is collected.
+        /// </summary>
         public readonly Signal FruitCollected;
+
+        /// <summary>
+        /// True while the fruit is trapped in ice.
+        /// </summary>
         protected bool _isFrozen = false;
 
-        public Grid MapReference { get; set; }
+        /// <summary>
+        /// Grid used to inspect obstacle and ice-wall state.
+        /// </summary>
+        public Grid? MapReference { get; set; }
 
         /// <summary>
         /// Initializes a fruit with its texture, position, and player reference.
@@ -87,7 +117,7 @@ namespace BICGame.src.characters.fruits
 
             int currentGridX = (int)Math.Round(Position.X / Grid.TILE_SIZE);
             int currentGridY = (int)Math.Round(Position.Y / Grid.TILE_SIZE);
-            Node2D currentNode = MapReference.GetLayer2Node(currentGridX, currentGridY);
+            Node2D? currentNode = MapReference.GetLayer2Node(currentGridX, currentGridY);
 
             if (currentNode is IceWall)
             {
@@ -95,7 +125,7 @@ namespace BICGame.src.characters.fruits
                 {
                     Position = new Vector2(currentGridX * Grid.TILE_SIZE, currentGridY * Grid.TILE_SIZE - 1);
                     _isFrozen = true;
-                    Console.WriteLine($"{this.GetType().Name} a fost prins in gheata!");
+                    Console.WriteLine($"{GetType().Name} was trapped in ice.");
                 }
             }
             else
@@ -103,7 +133,7 @@ namespace BICGame.src.characters.fruits
                 if (_isFrozen)
                 {
                     _isFrozen = false;
-                    Console.WriteLine($"{this.GetType().Name} s-a dezghetat!");
+                    Console.WriteLine($"{GetType().Name} thawed out.");
                 }
             }
         }
@@ -118,7 +148,7 @@ namespace BICGame.src.characters.fruits
                 float distance = Vector2.Distance(this.GlobalPosition, _playerRef!.GlobalPosition);
                 if(distance < _hitboxRadius)
                 {
-                    Console.WriteLine($"Ai colectat {this.GetType().Name} + {ScoreValue} puncte.");
+                    Console.WriteLine($"Collected {GetType().Name} for {ScoreValue} points.");
                     _isCollected=true;
                     FruitCollected.EmitSignal(ScoreValue);
                     this.QueueFree();

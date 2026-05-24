@@ -1,6 +1,6 @@
 ﻿/******************************************************************************
  *
- *  File: GameUi.cs
+ *  File: HeatTile.cs
  *  Copyright: 2026, Hermeziu Claudiu Alexandru
  *  Description: Implements an tile that can melt Ice Walls after a short period of time.
  *
@@ -17,11 +17,19 @@ using System.Text;
 
 namespace BICGame.src.map.tiles
 {
+    /// <summary>
+    /// Heat tile prototype that tracks when ice should melt.
+    /// The full grid interaction was not implemented in time, but the class is kept for map references.
+    /// </summary>
     public class HeatTile : Tile
     {
         private float meltTime = 3.0f;
         private float timer = 0f;
 
+        /// <summary>
+        /// Initializes the heat tile visual.
+        /// </summary>
+        /// <param name="game">Reference to the main game object.</param>
         public HeatTile(Game game) : base(game, 8, "heat_tile.png")
         {
         }

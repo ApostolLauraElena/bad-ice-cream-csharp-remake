@@ -1,49 +1,65 @@
-﻿using BICEngine.core;
-using BICEngine.core.render;
-using BICEngine.core.resources;
-using BICEngine.core.systems;
-using BICGame.src.characters;
+/******************************************************************************
+ *
+ *  File: InitRoot5.cs
+ *  Copyright: 2026,
+ *  Description: Builds the current game scene with grid, navigation, level manager, and UI.
+ *
+ *  This code and information are provided "as is" without warranty of any kind.
+ *  You are free to use this source code in the Bad Ice Cream project as long as
+ *  the original copyright notice is included.
+ *
+ ******************************************************************************/
+
+using BICEngine.core;
 using BICGame.src.map;
 using BICGame.src.ui;
-using System;
-using System.Collections.Generic;
 using System.Numerics;
-using System.Text;
 
 namespace BICGame.src
 {
+    /// <summary>
+    /// Current startup scene used by the final game flow.
+    /// </summary>
     public class InitRoot5 : IScene
     {
+        /// <summary>
+        /// Initializes the current game scene root.
+        /// </summary>
         public InitRoot5() { }
 
+        /// <summary>
+        /// Creates the playable scene and connects gameplay systems to the UI.
+        /// </summary>
+        /// <param name="game">Reference to the main game object.</param>
+        /// <returns>The root node of the game scene.</returns>
         public Node CreateScene(Game game)
         {
-            // 1. Structural base parent node container
+            // Structural base parent node container.
             Node scene = new(game);
 
-            // 2. Initialize Grid positioning space explicitly (20 width, 15 height)
+            // Initialize the grid positioning space explicitly.
             Grid grid = new Grid(game, 20, 15);
             grid.InitializeMap();
             grid.Position = new Vector2(100.0f, 100.0f);
             scene.AddChild(grid);
 
-            // 3. Initialize Navigation Map routing details passing the grid object
+            // Initialize navigation routing details with the grid object.
             Map navigationMap = new Map(game, grid);
             scene.AddChild(navigationMap);
 
-            // 4. Attach debugging arrows layer to the grid
+            // Attach the optional debugging arrows layer to the grid.
             ShowMap showMap = new ShowMap(game, navigationMap);
             grid.AddChild(showMap);
 
-            // 5. Initialize LevelManager
+            // Initialize the level manager.
             LevelManager levelManager = new LevelManager(game, grid, navigationMap);
             scene.AddChild(levelManager);
 
-            // 6. Create Game UI Tree and attach it to the scene roots
+            // Create the game UI tree and attach it to the scene root.
             GameUi gameUi = new GameUi(game);
             scene.AddChild(gameUi.Root);
 
-            // 7. Hand control over to UI button binds
+            // Hand control over to UI button callbacks.
             gameUi.LinkGameplaySystems(levelManager);
 
             return scene;

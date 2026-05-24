@@ -11,8 +11,11 @@
  ******************************************************************************/
 
 using BICEngine.core;
+using BICEngine.core.systems;
 using BICGame.src.characters;
+using BICGame.src.exceptions;
 using BICGame.src.map;
+using Raylib_cs;
 using System.Numerics;
 
 namespace BICGame.Tests
@@ -23,6 +26,29 @@ namespace BICGame.Tests
     [TestClass]
     public class PlayerTests
     {
+        /// <summary>
+        /// Test double exposing protected input mapping needed for ability tests.
+        /// </summary>
+        private sealed class IceAbilityTestPlayer : Player
+        {
+            /// <summary>
+            /// Initializes the test player.
+            /// </summary>
+            /// <param name="game">Reference to the shared test game.</param>
+            public IceAbilityTestPlayer(Game game) : base(game)
+            {
+            }
+
+            /// <summary>
+            /// Configures the protected ice action used by UnhandledInput.
+            /// </summary>
+            /// <param name="actionName">Action name mapped by the test.</param>
+            public void ConfigureIceAction(ActionName actionName)
+            {
+                _useIceAbility = actionName;
+            }
+        }
+
         /// <summary>
         /// Verifies that the constructor stores the initial position.
         /// </summary>
@@ -57,16 +83,17 @@ namespace BICGame.Tests
         }
 
         /// <summary>
-        /// Verifies that QueueFree marks the player as invalid.
+        /// Verifies that QueueFree is deferred until the engine free queue is processed.
         /// </summary>
         [TestMethod]
-        public void QueueFree_ShouldInvalidatePlayer()
+        public void QueueFree_ShouldKeepPlayerValidUntilFreeQueueRuns()
         {
             Player? player = new Player(TestGameContext.Game, new Vector2(50, 50));
 
             player.QueueFree();
 
-            Assert.IsFalse(Node.IsValid(ref player));
+            // QueueFree only schedules deletion; the Game free queue runs at the end of a frame.
+            Assert.IsTrue(Node.IsValid(ref player));
         }
 
         /// <summary>
@@ -81,6 +108,22 @@ namespace BICGame.Tests
             player.MapReference = grid;
 
             Assert.AreSame(grid, player.MapReference);
+        }
+
+        /// <summary>
+        /// Verifies that the ice ability reports a missing grid through the custom player exception.
+        /// </summary>
+        [TestMethod]
+        public void UnhandledInput_ShouldThrowIceAbilityException_WhenGridIsMissing()
+        {
+            IceAbilityTestPlayer player = new IceAbilityTestPlayer(TestGameContext.Game);
+            ActionName testIceAction = new ActionName("test_ice_ability_missing_grid");
+            player.ConfigureIceAction(testIceAction);
+            InputMap.AddAction(testIceAction, new InputEvent(KeyboardKey.Space));
+
+            // Pressing the configured ability action without a grid should be explicit.
+            TestGameContext.Throws<IceAbilityException>(() =>
+                player.UnhandledInput(new InputEvent(KeyboardKey.Space)));
         }
     }
 }

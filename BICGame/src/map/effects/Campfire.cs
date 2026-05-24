@@ -37,5 +37,21 @@ namespace BICGame.src.map.effects
         {
             IsLit = false;
         }
+
+        /// <summary>
+        /// Updates the optional reignite timer for future campfire behavior.
+        /// </summary>
+        /// <param name="delta">Elapsed time since the previous frame.</param>
+        public override void Update(float delta)
+        {
+            base.Update(delta);
+
+            // Reignite support is reserved for future levels that use campfires.
+            if (!IsLit && reigniteTimer > 0f)
+            {
+                reigniteTimer -= delta;
+                IsLit = reigniteTimer <= 0f;
+            }
+        }
     }
 }

@@ -12,6 +12,7 @@
 
 using BICEngine.core;
 using BICEngine.core.controls;
+using BICGame.src.exceptions;
 using BICGame.src.map;
 using Raylib_cs;
 using System.Numerics;
@@ -104,7 +105,7 @@ public class GameUi
     /// </summary>
     public void LinkGameplaySystems(LevelManager levelManager)
     {
-        // 1. Ne dezabonăm pentru a preveni bug-uri în care meniurile apar de mai multe ori la restart
+        // Detach old signals first so restart flows do not duplicate menu callbacks.
         if (_levelManager != null)
         {
             _levelManager.OnLevelCompleted -= ShowWinMenu;
@@ -115,7 +116,7 @@ public class GameUi
 
         _levelManager = levelManager;
 
-        // 2. Ne abonăm la evenimentele de joc folosind funcțiile deja existente în GameUi
+        // Attach the active level manager to the existing UI callbacks.
         if (_levelManager != null)
         {
             _levelManager.OnLevelCompleted += ShowWinMenu;
@@ -166,6 +167,8 @@ public class GameUi
     /// </summary>
     public void ShowHowToPlayMenu()
     {
+        HelpSystem.TryOpenUserHelp();
+
         HideMenus();
         UiFactory.SetVisible(_hud.Root, false);
         UiFactory.SetVisible(_mainBackground, true);
@@ -173,7 +176,7 @@ public class GameUi
         _game.Paused = true;
     }
 
-    //// <summary>
+    /// <summary>
     /// Shows the HUD and resumes gameplay.
     /// Manages the dynamic loading of level files based on the selected ID.
     /// </summary>
@@ -189,17 +192,27 @@ public class GameUi
 
         if (_levelManager != null)
         {
-            // 1. Build the dynamic filename (grid.json for Level 1, grid2.json for Level 2, etc.)
+            // Build the dynamic filename (grid.json for Level 1, grid2.json for Level 2, etc.).
             string fileName = (_currentLevelId == 1) ? "grid.json" : $"grid{_currentLevelId}.json";
 
-            // 2. Combine it with the path to your map folder
+            // Combine it with the path to the map folder.
             string baseDirectory = "..\\..\\..\\src\\map\\";
             string jsonPath = System.IO.Path.Combine(baseDirectory, fileName);
 
-            // 3. Load the specific level file
-            _levelManager.LoadLevel(jsonPath);
+            try
+            {
+                _levelManager.LoadLevel(jsonPath);
+            }
+            catch (BadIceCreamException exception)
+            {
+                // Level loading failures are reported with custom game exceptions.
+                Console.WriteLine($"[Level Loading] {exception.Message}");
+                SetTimeLeft("00:00");
+                ShowLoseMenu();
+                return;
+            }
 
-            // 4. Update the UI with the fruits for the current level
+            // Update the UI with the fruits for the current level.
             var currentData = _levelManager.CurrentLevelData;
             if (currentData?.Layers?.Layer3 != null)
             {
@@ -209,6 +222,11 @@ public class GameUi
             }
         }
     }
+
+    /// <summary>
+    /// Stores the selected level ID and starts it.
+    /// </summary>
+    /// <param name="levelId">Level number selected from the level menu.</param>
     private void StartSelectedLevel(int levelId)
     {
         _currentLevelId = levelId;
@@ -250,7 +268,7 @@ public class GameUi
     private void RestartLevel()
     {
         UiFactory.SetVisible(_overlayMenu.Root, false);
-        StartLevel(); // Triggers ClearLevel() and reloads the map automatically
+        StartLevel(); // Triggers ClearLevel() and reloads the map automatically.
     }
 
     /// <summary>
@@ -261,6 +279,10 @@ public class GameUi
         UiFactory.SetVisible(_overlayMenu.Root, false);
         _game.Paused = false;
     }
+
+    /// <summary>
+    /// Advances to the next level or returns to the main menu after the last unlocked level.
+    /// </summary>
     private void NextLevel()
     {
         _currentLevelId++;

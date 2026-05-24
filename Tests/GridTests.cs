@@ -12,6 +12,7 @@
 
 using BICEngine.core;
 using BICGame.src.characters;
+using BICGame.src.exceptions;
 using BICGame.src.map;
 using BICGame.src.map.obstacles;
 using System.Numerics;
@@ -308,6 +309,47 @@ namespace BICGame.Tests
 
             Assert.IsNull(grid.GetLayer2Node(1, 1));
             Assert.AreSame(player, grid.GetLayer2Node(2, 1));
+        }
+
+        /// <summary>
+        /// Verifies that invalid layer numbers are reported with a grid exception.
+        /// </summary>
+        [TestMethod]
+        public void SetNodeOnLayer_ShouldThrowGridInteractionException_ForUnknownLayer()
+        {
+            Grid grid = CreateGrid();
+            Player player = new Player(TestGameContext.Game, grid.CellToLocalPosition(1, 1));
+
+            // Unsupported layers should never be silently ignored.
+            TestGameContext.Throws<GridInteractionException>(() => grid.SetNodeOnLayer(9, 1, 1, player));
+        }
+
+        /// <summary>
+        /// Verifies that layer movement validates destination bounds.
+        /// </summary>
+        [TestMethod]
+        public void MoveNodeOnLayer_ShouldThrowOutOfBoundsMovementException_ForOutsideDestination()
+        {
+            Grid grid = CreateGrid();
+            Player player = new Player(TestGameContext.Game, grid.CellToLocalPosition(1, 1));
+            grid.AddCharacter(player, 1, 1);
+
+            TestGameContext.Throws<OutOfBoundsMovementException>(() => grid.MoveNodeOnLayer(2, 1, 1, 99, 1));
+        }
+
+        /// <summary>
+        /// Verifies that layer movement refuses to overwrite occupied cells.
+        /// </summary>
+        [TestMethod]
+        public void MoveNodeOnLayer_ShouldThrowCellOccupiedException_ForOccupiedDestination()
+        {
+            Grid grid = CreateGrid();
+            Player player = new Player(TestGameContext.Game, grid.CellToLocalPosition(1, 1));
+            Player blocker = new Player(TestGameContext.Game, grid.CellToLocalPosition(2, 1));
+            grid.AddCharacter(player, 1, 1);
+            grid.AddCharacter(blocker, 2, 1);
+
+            TestGameContext.Throws<CellOccupiedException>(() => grid.MoveNodeOnLayer(2, 1, 1, 2, 1));
         }
 
         /// <summary>

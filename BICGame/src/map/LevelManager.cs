@@ -13,6 +13,7 @@
 using BICEngine.core;
 using BICGame.src.characters;
 using BICGame.src.characters.enemies;
+using BICGame.src.exceptions;
 using BICGame.src.characters.fruits;
 using BICGame.src.map.obstacles;
 using System;
@@ -28,6 +29,9 @@ namespace BICGame.src.map
     /// </summary>
     public class LevelManager : Node
     {
+        /// <summary>
+        /// Most recently loaded level data.
+        /// </summary>
         public LevelData? CurrentLevelData => _levelData;
         private Grid _grid;
         private Map? _navigationMap;
@@ -36,10 +40,24 @@ namespace BICGame.src.map
         private int _currentBatchIndex = 0;
         private int _fruitsRemainingInBatch = 0;
 
-        //Events user for the Game Ui.
+        /// <summary>
+        /// Raised when all fruit batches were collected.
+        /// </summary>
         public event Action? OnLevelCompleted;
+
+        /// <summary>
+        /// Raised when the timer expires or the player is defeated.
+        /// </summary>
         public event Action? OnLevelFailed;
+
+        /// <summary>
+        /// Raised when the displayed timer text changes.
+        /// </summary>
         public event Action<string>? OnTimeUpdated;
+
+        /// <summary>
+        /// Raised when the current score changes.
+        /// </summary>
         public event Action<int>? OnScoreUpdated;
 
         private float _levelTimer = 180f; // 3 minute standard
@@ -64,18 +82,18 @@ namespace BICGame.src.map
         /// <param name="jsonPath">Path to the level JSON file.</param>
         public void LoadLevel(string jsonPath)
         {
+            LevelData loadedData = ReadLevelData(jsonPath);
+
             _grid.ClearGrid();
             ClearLevel();
-            _levelTimer = 180f; _currentScore = 0; _isLevelActive = true; OnScoreUpdated?.Invoke(_currentScore);
+            _levelTimer = 180f;
+            _currentScore = 0;
+            _isLevelActive = true;
+            OnScoreUpdated?.Invoke(_currentScore);
 
             _currentBatchIndex = 0;
             _fruitsRemainingInBatch = 0;
-
-            string jsonString = File.ReadAllText(jsonPath);
-            _levelData = JsonSerializer.Deserialize<LevelData>(jsonString);
-
-            if (_levelData == null)
-                return;
+            _levelData = loadedData;
 
             InitializeMapLayers();
             SpawnPlayer();
@@ -83,6 +101,96 @@ namespace BICGame.src.map
             SpawnNextFruitBatch();
         }
 
+        /// <summary>
+        /// Reads, deserializes, and validates level data from disk.
+        /// </summary>
+        /// <param name="jsonPath">Path to the level JSON file.</param>
+        /// <returns>Validated level data.</returns>
+        /// <exception cref="LevelFileException">Thrown when the level file cannot be read.</exception>
+        /// <exception cref="InvalidLevelDataException">Thrown when the JSON payload is invalid.</exception>
+        private static LevelData ReadLevelData(string jsonPath)
+        {
+            string jsonString;
+
+            try
+            {
+                jsonString = File.ReadAllText(jsonPath);
+            }
+            catch (Exception exception) when (IsFileAccessException(exception))
+            {
+                // Disk read errors become a game-specific setup exception.
+                throw new LevelFileException($"Could not read level file '{jsonPath}': {exception.Message}");
+            }
+
+            LevelData? levelData;
+            try
+            {
+                levelData = JsonSerializer.Deserialize<LevelData>(jsonString);
+            }
+            catch (JsonException exception)
+            {
+                throw new InvalidLevelDataException($"Level file '{jsonPath}' contains invalid JSON: {exception.Message}");
+            }
+            catch (NotSupportedException exception)
+            {
+                throw new InvalidLevelDataException($"Level file '{jsonPath}' contains unsupported JSON data: {exception.Message}");
+            }
+
+            if (levelData == null)
+                throw new InvalidLevelDataException($"Level file '{jsonPath}' did not contain level data.");
+
+            ValidateLevelData(levelData, jsonPath);
+            return levelData;
+        }
+
+        /// <summary>
+        /// Validates the required sections used by the runtime level loader.
+        /// </summary>
+        /// <param name="levelData">Parsed level data.</param>
+        /// <param name="jsonPath">Source file path used in error messages.</param>
+        /// <exception cref="InvalidLevelDataException">Thrown when a required level section is missing.</exception>
+        private static void ValidateLevelData(LevelData levelData, string jsonPath)
+        {
+            if (levelData.Details == null)
+                throw new InvalidLevelDataException($"Level file '{jsonPath}' is missing the details section.");
+
+            if (levelData.Layers == null)
+                throw new InvalidLevelDataException($"Level file '{jsonPath}' is missing the layers section.");
+
+            if (levelData.Layers.Layer2 == null)
+                throw new InvalidLevelDataException($"Level file '{jsonPath}' is missing layer 2 data.");
+
+            if (levelData.Layers.Layer3 == null)
+                throw new InvalidLevelDataException($"Level file '{jsonPath}' is missing layer 3 fruit batches.");
+
+            foreach (FruitBatchData batch in levelData.Layers.Layer3)
+            {
+                if (string.IsNullOrWhiteSpace(batch.Type))
+                    throw new InvalidLevelDataException($"Level file '{jsonPath}' contains a fruit batch without a type.");
+
+                if (batch.Positions == null)
+                    throw new InvalidLevelDataException($"Level file '{jsonPath}' contains a fruit batch without positions.");
+            }
+        }
+
+        /// <summary>
+        /// Returns true for exceptions commonly raised while reading files.
+        /// </summary>
+        /// <param name="exception">Exception raised by file or path APIs.</param>
+        /// <returns>True when the exception should be reported as a level-file access issue.</returns>
+        private static bool IsFileAccessException(Exception exception)
+        {
+            return exception is IOException
+                or UnauthorizedAccessException
+                or ArgumentException
+                or NotSupportedException
+                or PathTooLongException;
+        }
+
+        /// <summary>
+        /// Updates level timer state and failure conditions.
+        /// </summary>
+        /// <param name="delta">Elapsed time since the previous frame.</param>
         public override void Update(float delta)
         {
             base.Update(delta);
@@ -102,35 +210,61 @@ namespace BICGame.src.map
             int seconds = (int)_levelTimer % 60;
             OnTimeUpdated?.Invoke($"{minutes:00}:{seconds:00}");
         }
+        /// <summary>
+        /// Loads a level by converting a level number to the matching JSON file name.
+        /// </summary>
+        /// <param name="levelNumber">Level number to load.</param>
         public void LoadLevelByNumber(int levelNumber)
         {
-            // Build the path directly to your map files
-            string baseDirectory = "..\\..\\..\\src\\map\\";
-            string fileName = levelNumber == 1 ? "grid.json" : $"grid{levelNumber}.json";
-            string fullPath = System.IO.Path.Combine(baseDirectory, fileName);
-
-            System.Diagnostics.Debug.WriteLine($"Attempting to load level from: {fullPath}");
-            if (System.IO.File.Exists(fullPath))
+            try
             {
-                // Set our tracking variable so the manager knows we switched
+                // Build the path directly to the map files.
+                string baseDirectory = "..\\..\\..\\src\\map\\";
+                string fileName = levelNumber == 1 ? "grid.json" : $"grid{levelNumber}.json";
+                string fullPath = System.IO.Path.Combine(baseDirectory, fileName);
+
+                System.Diagnostics.Debug.WriteLine($"Attempting to load level from: {fullPath}");
+
+                if (!LevelFileExists(fullPath))
+                    throw new LevelFileException($"Could not find level file: {fullPath}");
+
+                // Set the tracking variable so the manager knows we switched.
                 _currentBatchIndex = 0;
 
-                // Run your dynamic JSON loader
+                // Run the dynamic JSON loader.
                 LoadLevel(fullPath);
 
-                // Make sure the engine unpauses so the game starts instantly!
+                // Make sure the engine unpauses so the game starts instantly.
                 Game.Paused = false;
             }
-            else
+            catch (GameSetupException exception)
             {
-                System.Diagnostics.Debug.WriteLine($"Error: Could not find level file: {fullPath}");
+                System.Diagnostics.Debug.WriteLine($"Level loading error: {exception.Message}");
+                throw;
             }
         }
+
+        /// <summary>
+        /// Checks for a level file while converting disk/path errors into a custom exception.
+        /// </summary>
+        /// <param name="path">Path to check.</param>
+        /// <returns>True when the file exists.</returns>
+        private static bool LevelFileExists(string path)
+        {
+            try
+            {
+                return File.Exists(path);
+            }
+            catch (Exception exception) when (IsFileAccessException(exception))
+            {
+                throw new LevelFileException($"Could not inspect level file '{path}': {exception.Message}");
+            }
+        }
+
         /// <summary>
         /// Safely wipes out characters, permanent walls, broken ice fragments, 
         /// and item drops before reloading a pristine level layout.
         /// </summary>
-        // Inside LevelManager.cs
         public void ClearLevel()
         {
             if (_grid == null) return;
@@ -228,15 +362,15 @@ namespace BICGame.src.map
             // --- FIX: BYPASS MISSING FACTORY METHOD VIA DIRECT INSTANTIATION ---
             // If MapObjectFactory doesn't have CreateCharacter, instantiate the player class directly
             // Using default scale and transform values matching your InitRoot2 test setup
-            var playerInstance = new Player1Example(Game, new Vector2(spawnX * Grid.TILE_SIZE, spawnY * Grid.TILE_SIZE), new Vector2(2, 2));
+            Player1Example playerInstance = new Player1Example(Game, new Vector2(spawnX * Grid.TILE_SIZE, spawnY * Grid.TILE_SIZE), new Vector2(2, 2));
             playerInstance.MapReference = _grid;
 
             // Track the object within the manager's state
             _player = playerInstance;
 
             // Attach to the structural tree hierarchy
-            _grid.AddChild(_player);
-            _grid.AddCharacter(_player as Character);
+            _grid.AddChild(playerInstance);
+            _grid.AddCharacter(playerInstance);
 
             // Attach the Cam2D camera view node to focus right onto the player node
             var gameCamera = new BICEngine.core.render.Cam2D(
@@ -245,9 +379,9 @@ namespace BICGame.src.map
                 Vector2.One,
                 0f,
                 Vector2.Zero,
-                _player as Character
+                playerInstance
             );
-            _player.AddChild(gameCamera);
+            playerInstance.AddChild(gameCamera);
         }
 
         /// <summary>
@@ -291,12 +425,18 @@ namespace BICGame.src.map
         /// </summary>
         public void SpawnNextFruitBatch()
         {
-            // CONDIȚIA DE WIN: Nu mai există batch-uri de fructe în JSON
+            if (_levelData == null)
+                throw new FruitCollectionException("Cannot spawn fruit batches before level data is loaded.");
+
+            if (_player == null)
+                throw new FruitCollectionException("Cannot spawn fruit batches without an active player.");
+
+            // Win condition: there are no fruit batches left in the JSON data.
             if (_levelData == null || _currentBatchIndex >= _levelData.Layers.Layer3.Count)
             {
                 Console.WriteLine("--- LEVEL COMPLETE ---");
                 _isLevelActive = false;
-                OnLevelCompleted?.Invoke(); // Va apela ShowWinMenu() din GameUi
+                OnLevelCompleted?.Invoke(); // Calls ShowWinMenu() from GameUi.
                 return;
             }
 
@@ -321,10 +461,14 @@ namespace BICGame.src.map
         /// </summary>
         /// <param name="x">Grid x coordinate of the collected fruit.</param>
         /// <param name="y">Grid y coordinate of the collected fruit.</param>
+        /// <param name="scoreToAdd">Score value awarded by the collected fruit.</param>
         private void OnFruitCollected(int x, int y, int scoreToAdd)
         {
             _grid.ClearNodeFromLayer(3, x, y);
             _fruitsRemainingInBatch--;
+
+            if (_fruitsRemainingInBatch < 0)
+                throw new FruitCollectionException("Fruit collection count went below zero.");
 
             _currentScore += scoreToAdd;
             OnScoreUpdated?.Invoke(_currentScore);

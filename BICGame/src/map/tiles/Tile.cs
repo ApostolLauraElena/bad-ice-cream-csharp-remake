@@ -1,6 +1,6 @@
 ﻿/******************************************************************************
  *
- *  File: GameUi.cs
+ *  File: Tile.cs
  *  Copyright: 2026, Hermeziu Claudiu Alexandru
  *  Description: Coordinates all the tiles inside the folder.
  *
@@ -19,16 +19,22 @@ using System.Numerics;
 
 namespace BICGame.src.map.tiles
 {
+    /// <summary>
+    /// Base visual tile node used by layer 1 of the grid.
+    /// </summary>
     public class Tile : Node2D
     {
+        /// <summary>
+        /// Numeric identifier used by level data for this tile type.
+        /// </summary>
         public int TileId { get; private set; }
         protected Sprite2D _sprite;
         /// <summary>
         /// Initializes a new tile with an ID and loads its texture from the tiles subfolder.
         /// </summary>
-        /// <param name="game"></param>
-        /// <param name="id"></param>
-        /// <param name="textureRelativePath"></param>
+        /// <param name="game">Reference to the main game object.</param>
+        /// <param name="id">Tile identifier.</param>
+        /// <param name="textureRelativePath">Texture path relative to the tiles folder.</param>
         public Tile(Game game, int id, string textureRelativePath)
             : base(game, new Vector2(0, 0), new Vector2(1, 1), 0f)
         {
@@ -43,8 +49,8 @@ namespace BICGame.src.map.tiles
         /// <summary>
         /// Sets the tile's world position based on grid coordinates and tile size.
         /// </summary>
-        /// <param name="x"></param>
-        /// <param name="y"></param>
+        /// <param name="x">Grid x coordinate.</param>
+        /// <param name="y">Grid y coordinate.</param>
         public void SetGridPosition(int x, int y)
         {
             this.Position = new Vector2(x * 32, y * 32);

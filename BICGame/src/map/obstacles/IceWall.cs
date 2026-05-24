@@ -1,6 +1,6 @@
 ﻿/******************************************************************************
  *
- *  File: GameUi.cs
+ *  File: IceWall.cs
  *  Copyright: 2026, Hermeziu Claudiu Alexandru
  *  Description: Implements a basic ice destroyable wall.
  *
@@ -24,6 +24,7 @@ namespace BICGame.src.map.obstacles
     public class IceWall : Zid
     {
         /// <summary> Initializes the ice wall with its specific texture. </summary>
+        /// <param name="game">Reference to the main game object.</param>
         public IceWall(Game game) : base(game, "wall_ice.png")
         {
             _sprite.Tint = new Color(0.5f, 0.5f, 0.5f, 0.6f);
@@ -35,7 +36,7 @@ namespace BICGame.src.map.obstacles
         public void DestroyWall()
         {
             this.HasCollision = false;
-            // Marks the node to be removed safely at the end of the frame
+            // Mark the node to be removed safely at the end of the frame.
             QueueFree();
         }
     }

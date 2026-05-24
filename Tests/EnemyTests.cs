@@ -27,6 +27,30 @@ namespace BICGame.Tests
     public class EnemyTests
     {
         /// <summary>
+        /// Test enemy that exposes protected sprite loading for exception validation.
+        /// </summary>
+        private sealed class SpritePathEnemy : Enemy
+        {
+            /// <summary>
+            /// Initializes the test enemy.
+            /// </summary>
+            /// <param name="game">Reference to the shared test game.</param>
+            /// <param name="player">Player reference required by the base enemy.</param>
+            public SpritePathEnemy(Game game, Node2D player) : base(game, player)
+            {
+            }
+
+            /// <summary>
+            /// Calls the protected sprite loader with a custom path.
+            /// </summary>
+            /// <param name="texturePath">Texture path to validate.</param>
+            public void LoadSprite(string texturePath)
+            {
+                SetEnemySprite(texturePath);
+            }
+        }
+
+        /// <summary>
         /// Creates a grid, player, and generated navigation map.
         /// </summary>
         /// <param name="playerCell">Cell where the player is registered.</param>
@@ -55,17 +79,21 @@ namespace BICGame.Tests
         }
 
         /// <summary>
-        /// Verifies that enemy-player collision invalidates the player.
+        /// Verifies that enemy-player collision emits the PlayerHit signal.
         /// </summary>
         [TestMethod]
-        public void Update_ShouldKillPlayer_WhenEnemyCollidesWithPlayer()
+        public void Update_ShouldEmitPlayerHit_WhenEnemyCollidesWithPlayer()
         {
-            Player? player = new Player(TestGameContext.Game, Vector2.Zero);
+            Player player = new Player(TestGameContext.Game, Vector2.Zero);
             Enemy enemy = new Enemy1(TestGameContext.Game, player, Vector2.Zero);
+            bool wasHit = false;
+
+            // Runtime level logic decides what to do with a player hit.
+            enemy.PlayerHit.ConnectSignal(player, () => wasHit = true);
 
             enemy.Update(0.1f);
 
-            Assert.IsFalse(Node.IsValid(ref player));
+            Assert.IsTrue(wasHit);
         }
 
         /// <summary>
@@ -216,6 +244,19 @@ namespace BICGame.Tests
             enemy.SwallowIce();
 
             Assert.IsTrue(enemy.Position == Vector2.Zero);
+        }
+
+        /// <summary>
+        /// Verifies that enemy sprite setup uses a custom action exception for invalid paths.
+        /// </summary>
+        [TestMethod]
+        public void SetEnemySprite_ShouldThrowEnemyActionException_WhenPathIsMissing()
+        {
+            Player player = new Player(TestGameContext.Game, new Vector2(500, 500));
+            SpritePathEnemy enemy = new SpritePathEnemy(TestGameContext.Game, player);
+
+            // Empty sprite paths are configuration errors, not AssetManager lookups.
+            TestGameContext.Throws<EnemyActionException>(() => enemy.LoadSprite(""));
         }
     }
 }

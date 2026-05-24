@@ -1,6 +1,6 @@
 ﻿/******************************************************************************
  *
- *  File: LevelManager.cs
+ *  File: MapObjectFactory.cs
  *  Copyright: 2026, Apostol Laura-Elena, Hermeziu Clauiu Alexandru
  *  Description: A factory class that maps string identifiers to concrete C# classes, automating the creation of Fruit, 
  *  Enemy, and Wall objects during level generation.
@@ -12,6 +12,7 @@
  ******************************************************************************/
 using BICEngine.core;
 using BICGame.src.characters.enemies;
+using BICGame.src.exceptions;
 using BICGame.src.characters.fruits;
 using BICGame.src.map.obstacles;
 using BICGame.src.map.tiles;
@@ -35,7 +36,7 @@ namespace BICGame.src.map
         /// <returns>A new instance of a Fruit.</returns>
         public static Fruit CreateFruit(Game game, string type, Node2D playerRef)
         {
-            return type.ToLower() switch
+            return NormalizeType(type, "fruit") switch
             {
                 "apple" => new Apple(game, playerRef),
                 "banana" => new Banana(game, playerRef),
@@ -48,7 +49,7 @@ namespace BICGame.src.map
                 "pineapple" => new Pineapple(game, playerRef),
                 "strawberry" => new Strawberry(game, playerRef),
                 "watermelon" => new Watermelon(game, playerRef),
-                _ => new Apple(game, playerRef) // Default fallback
+                _ => throw new UnknownMapObjectException($"Unknown fruit type '{type}'.")
             };
         }
 
@@ -61,7 +62,7 @@ namespace BICGame.src.map
         /// <returns>A new instance of an Enemy.</returns>
         public static Enemy CreateEnemy(Game game, string type, Node2D playerRef)
         {
-            return type.ToLower() switch
+            return NormalizeType(type, "enemy") switch
             {
                 "enemy1" => new Enemy1(game, playerRef),
                 "enemy2" => new Enemy2(game, playerRef),
@@ -74,7 +75,7 @@ namespace BICGame.src.map
                 "enemy9" => new Enemy9(game, playerRef),
                 "enemy10" => new Enemy10(game, playerRef),
                 "enemy11" => new Enemy11(game, playerRef),
-                _ => new Enemy(game, playerRef) // Default fallback
+                _ => throw new UnknownMapObjectException($"Unknown enemy type '{type}'.")
             };
         }
         /// <summary>
@@ -85,7 +86,7 @@ namespace BICGame.src.map
         /// <returns>A new instance of a Tile.</returns>
         public static Tile CreateTile(Game game, string type)
         {
-            return type.ToLower() switch
+            return NormalizeType(type, "tile") switch
             {
                 "decoration" => new DecorationTile(game),
                 "heat" => new HeatTile(game),
@@ -93,7 +94,7 @@ namespace BICGame.src.map
                 "regen" => new RegenTile(game),
                 "speed" => new SpeedTile(game),
                 "teleport" => new TeleportTile(game),
-                _ => new DecorationTile(game) // Default fallback
+                _ => throw new UnknownMapObjectException($"Unknown tile type '{type}'.")
             };
         }
         /// <summary>
@@ -104,14 +105,29 @@ namespace BICGame.src.map
         /// <returns>A new instance of a Zid.</returns>
         public static Node2D CreateWall(Game game, string type)
         {
-            return type.ToLower() switch
+            return NormalizeType(type, "wall") switch
             {
                 "indwall" => new IndestructibleWall(game),
                 "icewall" => new IceWall(game),
                 "movingwall" => new MovingWall(game),
                 "invisibleblock" => new InvisibleBlock(game),
-                _ => new IndestructibleWall(game)
+                _ => throw new UnknownMapObjectException($"Unknown wall type '{type}'.")
             };
+        }
+
+        /// <summary>
+        /// Normalizes a JSON object type and rejects missing names with a setup exception.
+        /// </summary>
+        /// <param name="type">Raw object type from JSON.</param>
+        /// <param name="category">Category name used in the error message.</param>
+        /// <returns>Normalized lowercase type.</returns>
+        private static string NormalizeType(string type, string category)
+        {
+            if (string.IsNullOrWhiteSpace(type))
+                throw new UnknownMapObjectException($"Missing {category} type.");
+
+            // Trim JSON text before switch matching so small formatting mistakes are harmless.
+            return type.Trim().ToLowerInvariant();
         }
     }
 }

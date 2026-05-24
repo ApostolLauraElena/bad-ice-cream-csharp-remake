@@ -22,6 +22,9 @@ namespace BICGame.src.ui;
 /// </summary>
 internal sealed class LevelsMenuUi
 {
+    /// <summary>
+    /// Total number of level buttons shown by the menu.
+    /// </summary>
     public readonly int TotalLevels = 10;
 
     /// <summary>

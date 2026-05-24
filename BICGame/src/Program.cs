@@ -25,7 +25,7 @@ internal static class Program
     [System.STAThread]
     public static void Main()
     {
-        Game game = new("..\\..\\..\\assets\\textures", new InitRoot4());
+        Game game = new("..\\..\\..\\assets\\textures", new InitRoot5());
         game.Run();
     }
 }

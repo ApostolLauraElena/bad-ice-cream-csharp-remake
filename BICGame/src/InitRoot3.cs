@@ -21,6 +21,7 @@ namespace BICGame.src;
 
 /// <summary>
 /// Test scene for enemy integration with the official Grid implementation.
+/// It is kept for manual enemy debugging and is not part of the final startup flow.
 /// </summary>
 internal class InitRoot3 : IScene
 {

@@ -1,14 +1,33 @@
-﻿using BICEngine.core;
+/******************************************************************************
+ *
+ *  File: PlayerExample.cs
+ *  Copyright: 2026, Gheorghiu Adelina Ioana
+ *  Description: Keeps an older free-movement player prototype for reference.
+ *
+ *  This code and information are provided "as is" without warranty of any kind.
+ *  You are free to use this source code in the Bad Ice Cream project as long as
+ *  the original copyright notice is included.
+ *
+ ******************************************************************************/
+
+using BICEngine.core;
 using BICEngine.core.interfaces;
 using BICEngine.core.systems;
 using BICTypes.src;
-using System.Numerics;
 using System;
+using System.Numerics;
+
 namespace BICGame.src.characters;
 
-
+/// <summary>
+/// Older prototype player kept because some experimental scenes still reference it.
+/// It was not fully implemented in the final game due to time constraints.
+/// </summary>
 public class PlayerExample : CharacterExample, IUnhandledInput
 {
+    /// <summary>
+    /// Directional keys tracked by the prototype player.
+    /// </summary>
     protected enum KeyValues
     {
         Up,
@@ -17,6 +36,9 @@ public class PlayerExample : CharacterExample, IUnhandledInput
         Right,
     }
 
+    /// <summary>
+    /// Animation identifiers used by the prototype player.
+    /// </summary>
     protected enum AnimationNames
     {
         MoveLeft,
@@ -26,6 +48,9 @@ public class PlayerExample : CharacterExample, IUnhandledInput
         Idle
     }
 
+    /// <summary>
+    /// Movement states used by the prototype player.
+    /// </summary>
     protected enum State
     {
         Move,
@@ -35,12 +60,26 @@ public class PlayerExample : CharacterExample, IUnhandledInput
     }
 
     protected AnimatedSprite2D _animation;
+
+    /// <summary>
+    /// Current movement state of the prototype player.
+    /// </summary>
     protected State _state = State.Idle;
+
+    /// <summary>
+    /// Action names used by the prototype input handler.
+    /// </summary>
     protected ActionName _moveLeft, _moveRight, _moveUp, _moveDown, _useIceAbility;
     private Vector2 _direction = new(0);
     private readonly UnorderedList<KeyValues> _keysActive = new();
 
-
+    /// <summary>
+    /// Initializes the prototype player movement and animation container.
+    /// </summary>
+    /// <param name="game">Reference to the main game object.</param>
+    /// <param name="position">Initial world position.</param>
+    /// <param name="scale">Initial scale.</param>
+    /// <param name="rotation">Initial rotation.</param>
     public PlayerExample(Game game, Vector2 position = default, Vector2? scale = null, float rotation = 0.0f) : base(game, position, scale, rotation)
     {
         speed = 150;
@@ -48,12 +87,14 @@ public class PlayerExample : CharacterExample, IUnhandledInput
         AddChild(_animation);
     }
 
-
+    /// <summary>
+    /// Updates the prototype player's free movement.
+    /// </summary>
+    /// <param name="delta">Elapsed time since the previous frame.</param>
     public override void Update(float delta)
     {
         base.Update(delta);
         CalculateDirection();
-            
 
         if (_state == State.Idle || _state == State.Move)
         {
@@ -62,9 +103,13 @@ public class PlayerExample : CharacterExample, IUnhandledInput
         }
     }
 
+    /// <summary>
+    /// Handles movement and ability input for the prototype player.
+    /// </summary>
+    /// <param name="iEvent">Input event received by the game.</param>
+    /// <returns>True when the input was consumed.</returns>
     public bool UnhandledInput(InputEvent iEvent)
     {
-
         if (iEvent.IsActionPressed(_useIceAbility))
         {
             TryUseIceAbility();
@@ -118,28 +163,40 @@ public class PlayerExample : CharacterExample, IUnhandledInput
         return false;
     }
 
+    /// <summary>
+    /// Placeholder for the old ice ability prototype.
+    /// </summary>
     private void TryUseIceAbility()
     {
         if (_direction == Vector2.Zero)
             return;
+
         float tileSize = 64f;
-        Vector2 startIcePosition = this.GlobalPosition + (_direction * tileSize);
+        Vector2 startIcePosition = GlobalPosition + (_direction * tileSize);
 
-        Console.WriteLine($"[Ice Ability] Folosita spre directia: {_direction}");
+        Console.WriteLine($"[Ice Ability] Used toward direction: {_direction}");
 
+        // Prototype hook kept for the old map API that was not completed in time.
         //if (Map.IsIce(startIcePosition)
         //    Map.DestroyIceRow(startIcePosition, _direction);
         //else
         //    Map.CreateIceRow(startIcePosition, _direction);
     }
 
+    /// <summary>
+    /// Removes a released key from the active key list.
+    /// </summary>
+    /// <param name="keyVal">Released key.</param>
     private void KeyReleased(KeyValues keyVal)
     {
-        for(int i = _keysActive.Count - 1; i >= 0; --i)
+        for (int i = _keysActive.Count - 1; i >= 0; --i)
             if (_keysActive[i] == keyVal)
                 _keysActive.RemoveAt(i);
     }
 
+    /// <summary>
+    /// Calculates the movement direction from the latest active key.
+    /// </summary>
     private void CalculateDirection()
     {
         _direction = _keysActive.Count == 0 ? Vector2.Zero : _keysActive.Last() switch
@@ -152,6 +209,9 @@ public class PlayerExample : CharacterExample, IUnhandledInput
         };
     }
 
+    /// <summary>
+    /// Plays the animation that matches the current movement direction.
+    /// </summary>
     private void SetMovingAnimation()
     {
         float playingSpeed = speed / 300.0f;

@@ -137,7 +137,7 @@ internal class Pepper : Fruit
 
         if (MapReference.IsSpaceOccupied(gridX, gridY))
         {
-            Node2D node = MapReference.GetLayer2Node(gridX, gridY);
+            Node2D? node = MapReference.GetLayer2Node(gridX, gridY);
 
             if (node is IceWall)
             {
@@ -160,7 +160,7 @@ internal class Pepper : Fruit
         int currentGridX = (int)Math.Round(Position.X / Grid.TILE_SIZE);
         int currentGridY = (int)Math.Round(Position.Y / Grid.TILE_SIZE);
 
-        Node2D currentNode = MapReference.GetLayer2Node(currentGridX, currentGridY);
+        Node2D? currentNode = MapReference.GetLayer2Node(currentGridX, currentGridY);
 
         if (currentNode is IceWall iceWall)
         {
@@ -168,7 +168,7 @@ internal class Pepper : Fruit
 
             MapReference.ClearNodeFromLayer(2, currentGridX, currentGridY);
 
-            Console.WriteLine("[ChiliPepper] Un perete de gheata s-a topit!");
+            Console.WriteLine("[ChiliPepper] An ice wall melted.");
         }
     }
 }

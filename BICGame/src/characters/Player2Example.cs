@@ -44,9 +44,12 @@ public class Player2Example : Player
         _moveRight = ActionNames.MoveRight2;
         _moveUp = ActionNames.MoveUp2;
         _moveDown = ActionNames.MoveDown2;
+        _useIceAbility = ActionNames.UseIceAbility2;
+
         InputMap.AddAction(_moveLeft, new(KeyboardKey.Left));
         InputMap.AddAction(_moveRight, new(KeyboardKey.Right));
         InputMap.AddAction(_moveUp, new(KeyboardKey.Up));
         InputMap.AddAction(_moveDown, new(KeyboardKey.Down));
+        InputMap.AddAction(_useIceAbility, new(KeyboardKey.Space));
     }
 }

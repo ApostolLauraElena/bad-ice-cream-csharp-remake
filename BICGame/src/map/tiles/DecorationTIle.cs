@@ -1,8 +1,8 @@
 ﻿/******************************************************************************
  *
- *  File: GameUi.cs
+ *  File: DecorationTile.cs
  *  Copyright: 2026, Hermeziu Claudiu Alexandru
- *  Description: Implements a tile only used for decoration(the backround of the level).
+ *  Description: Implements a decorative floor tile used as the background of the level.
  *
  *  This code and information are provided "as is" without warranty of any kind.
  *  You are free to use this source code in the Bad Ice Cream project as long as
@@ -24,7 +24,8 @@ namespace BICGame.src.map.tiles
     /// </summary>
     public class DecorationTile : Tile
     {
-        /// <summary> Initializes a decorative tile using the floor.png texture. </summary>
+        /// <summary> Initializes a decorative tile using the floor texture. </summary>
+        /// <param name="game">Reference to the main game object.</param>
         public DecorationTile(Game game) : base(game, 0, "floor_tile.png")
         {
             _sprite.ZIndex = -100;

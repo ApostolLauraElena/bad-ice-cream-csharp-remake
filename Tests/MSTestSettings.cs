@@ -12,4 +12,7 @@
 
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 
+/// <summary>
+/// Disables parallel execution so Raylib-backed tests share one game window safely.
+/// </summary>
 [assembly: DoNotParallelize]

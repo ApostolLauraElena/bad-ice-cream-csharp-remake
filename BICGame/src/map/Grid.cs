@@ -12,17 +12,23 @@
 
 using BICEngine.core;
 using BICGame.src.characters;
+using BICGame.src.exceptions;
 using BICGame.src.characters.fruits;
 using BICGame.src.map.effects;
 using BICGame.src.map.obstacles;
 using BICGame.src.map.tiles;
 using System.Numerics;
-using System.Xml.Linq;
 
 namespace BICGame.src.map
 {
+    /// <summary>
+    /// Stores map layers, obstacle cells, item cells, and active character positions.
+    /// </summary>
     public class Grid : Node2D
     {
+        /// <summary>
+        /// Tile size in pixels for every grid cell.
+        /// </summary>
         public const int TILE_SIZE = 32;
 
 
@@ -33,10 +39,27 @@ namespace BICGame.src.map
         private Dictionary<int, Fruit> _layer3Nodes = new Dictionary<int, Fruit>();
         private Dictionary<int, Campfire> _layer4Nodes = new Dictionary<int, Campfire>();
 
+        /// <summary>
+        /// Grid width in cells.
+        /// </summary>
         public int Width { get; private set; }
+
+        /// <summary>
+        /// Grid height in cells.
+        /// </summary>
         public int Height { get; private set; }
+
+        /// <summary>
+        /// Characters currently participating in grid collision checks.
+        /// </summary>
         public List<Character> ActiveCharacters { get; private set; } = new List<Character>();
 
+        /// <summary>
+        /// Initializes an empty grid with the provided cell dimensions.
+        /// </summary>
+        /// <param name="game">Reference to the main game object.</param>
+        /// <param name="width">Grid width in cells.</param>
+        /// <param name="height">Grid height in cells.</param>
         public Grid(Game game, int width, int height)
             : base(game, new Vector2(0, 0), new Vector2(1, 1), 0f)
         {
@@ -46,30 +69,47 @@ namespace BICGame.src.map
         }
 
         /// <summary>
-        /// Converts 2D grid coordinates to a unique 1D dictionary key.
+        /// Gets the floor tile registered on layer 1 at the provided cell.
         /// </summary>
-        /// <param name="x"></param>
-        /// <param name="y"></param>
-        /// <returns></returns>
+        /// <param name="x">Grid x coordinate.</param>
+        /// <param name="y">Grid y coordinate.</param>
+        /// <returns>The tile at the coordinate, or null when no tile is registered.</returns>
         public Tile? GetLayer1Tile(int x, int y)
         {
             if (_layer1Nodes.TryGetValue(GetKey(x, y), out Tile? tile)) return tile;
             return null;
         }
 
-
+        /// <summary>
+        /// Gets an obstacle, special entity component, or character registered on layer 2.
+        /// </summary>
+        /// <param name="x">Grid x coordinate.</param>
+        /// <param name="y">Grid y coordinate.</param>
+        /// <returns>The node at the coordinate, or null when the cell is empty.</returns>
         public Node2D? GetLayer2Node(int x, int y)
         {
             if (_layer2Nodes.TryGetValue(GetKey(x, y), out Node2D? node)) return node;
             return null;
         }
 
+        /// <summary>
+        /// Gets the fruit registered on layer 3 at the provided cell.
+        /// </summary>
+        /// <param name="x">Grid x coordinate.</param>
+        /// <param name="y">Grid y coordinate.</param>
+        /// <returns>The fruit at the coordinate, or null when the cell is empty.</returns>
         public Fruit? GetLayer3Node(int x, int y)
         {
             if (_layer3Nodes.TryGetValue(GetKey(x, y), out Fruit? node)) return node;
             return null;
         }
 
+        /// <summary>
+        /// Gets the campfire registered on layer 4 at the provided cell.
+        /// </summary>
+        /// <param name="x">Grid x coordinate.</param>
+        /// <param name="y">Grid y coordinate.</param>
+        /// <returns>The campfire at the coordinate, or null when the cell is empty.</returns>
         public Campfire? GetLayer4Node(int x, int y)
         {
             if (_layer4Nodes.TryGetValue(GetKey(x, y), out Campfire? fire)) return fire;
@@ -119,21 +159,49 @@ namespace BICGame.src.map
             return x > 0 && y > 0 && x < Width - 1 && y < Height - 1;
         }
 
+        /// <summary>
+        /// Registers a node on a supported gameplay layer.
+        /// </summary>
+        /// <param name="layer">Layer number to update.</param>
+        /// <param name="x">Grid x coordinate.</param>
+        /// <param name="y">Grid y coordinate.</param>
+        /// <param name="node">Node to register.</param>
         public void SetNodeOnLayer(int layer, int x, int y, Node2D node)
         {
+            RequireInsideGrid(x, y, "set a node on a layer");
+
             int key = GetKey(x, y);
-            if (layer == 2) _layer2Nodes[key] = node;
-            else if (layer == 3) _layer3Nodes[key] = (Fruit)node;
+            if (layer == 2)
+            {
+                _layer2Nodes[key] = node;
+            }
+            else if (layer == 3)
+            {
+                if (node is not Fruit fruit)
+                    throw new GridInteractionException("Layer 3 can only store Fruit nodes.");
+
+                _layer3Nodes[key] = fruit;
+            }
+            else
+            {
+                throw new GridInteractionException($"Unsupported grid layer '{layer}'.");
+            }
         }
 
         /// <summary> Removes an entity from a specific coordinate (used when moving). </summary>
         public void ClearNodeFromLayer(int layer, int x, int y)
         {
+            RequireInsideGrid(x, y, "clear a node from a layer");
+
             int key = GetKey(x, y);
             if (layer == 2) _layer2Nodes.Remove(key);
             else if (layer == 3) _layer3Nodes.Remove(key);
+            else throw new GridInteractionException($"Unsupported grid layer '{layer}'.");
         }
 
+        /// <summary>
+        /// Initializes base map data and creates border walls around the playable area.
+        /// </summary>
         public void InitializeMap()
         {
             for (int x = 0; x < Width; x++)
@@ -157,26 +225,28 @@ namespace BICGame.src.map
             DisableYSortRecursive(this);
         }
 
+        /// <summary>
+        /// Clears all visual and tracked objects from every grid layer.
+        /// </summary>
         public void ClearAll()
         {
-            // 1. Manually iterate and Free every child to avoid engine index collisions
+            // Manually iterate and free every child to avoid engine index collisions.
             int childCount = this.GetChildCount();
             for (int i = childCount - 1; i >= 0; i--)
             {
                 var child = this.GetChild(i);
-                // Only free if it's a game-managed object (like Wall, Enemy, Fruit)
-                // If your engine allows checking type, ensure we don't accidentally free the Camera/Grid itself
+                // Only free game-managed objects such as walls, enemies, and fruit.
                 child.QueueFree();
             }
 
-            // 2. Clear all tracking dictionaries
+            // Clear all tracking dictionaries.
             _layer1Nodes.Clear();
             _layer2Nodes.Clear();
             _layer3Nodes.Clear();
             _layer4Nodes.Clear();
             ActiveCharacters.Clear();
 
-            // 3. Reset state
+            // Reset the raw layer state.
             Array.Clear(_layer1Data, 0, _layer1Data.Length);
         }
 
@@ -232,6 +302,8 @@ namespace BICGame.src.map
         /// <param name="zid"></param>
         public void AddObstacle(int x, int y, Zid zid)
         {
+            RequireInsideGrid(x, y, "add an obstacle");
+
             int key = GetKey(x, y);
             zid.Position = new Vector2(x * TILE_SIZE, y * TILE_SIZE);
 
@@ -401,6 +473,10 @@ namespace BICGame.src.map
                 : new Vector2(0, Math.Sign(direction.Y));
         }
 
+        /// <summary>
+        /// Loads a text map into the grid using W for indestructible walls and I for ice walls.
+        /// </summary>
+        /// <param name="layout">Array of strings with one row per grid row.</param>
         public void LoadMapFromStrings(string[] layout)
         {
             for (int y = 0; y < Height; y++)
@@ -432,8 +508,16 @@ namespace BICGame.src.map
             }
         }
 
+        /// <summary>
+        /// Adds a multi-tile special entity and registers all of its components on layer 2.
+        /// </summary>
+        /// <param name="x">Grid x coordinate for the entity origin.</param>
+        /// <param name="y">Grid y coordinate for the entity origin.</param>
+        /// <param name="entity">Special entity to add.</param>
         public void AddSpecialEntity(int x, int y, SpecialEntity entity)
         {
+            RequireInsideGrid(x, y, "add a special entity");
+
             entity.Position = new Vector2(x * TILE_SIZE, y * TILE_SIZE);
             this.AddChild(entity);
 
@@ -441,19 +525,30 @@ namespace BICGame.src.map
             {
                 int gridX = x + (int)(comp.Position.X / TILE_SIZE);
                 int gridY = y + (int)(comp.Position.Y / TILE_SIZE);
+                RequireInsideGrid(gridX, gridY, "add a special entity component");
                 _layer2Nodes[GetKey(gridX, gridY)] = comp;
             }
         }
+
+        /// <summary>
+        /// Adds a campfire effect to layer 4.
+        /// </summary>
+        /// <param name="x">Grid x coordinate.</param>
+        /// <param name="y">Grid y coordinate.</param>
+        /// <param name="fire">Campfire node to add.</param>
         public void AddCampfire(int x, int y, Campfire fire)
         {
+            RequireInsideGrid(x, y, "add a campfire");
+
             fire.Position = new Vector2(x * TILE_SIZE, y * TILE_SIZE);
             _layer4Nodes[GetKey(x, y)] = fire;
             this.AddChild(fire);
         }
 
         /// <summary>
-        /// Inregistreaza un personaj cand e creeat.
+        /// Registers a character when it is created.
         /// </summary>
+        /// <param name="character">Character to track for collision checks.</param>
         public void AddCharacter(Character character)
         {
             // Active characters are used for collision checks even when they are not stored on layer 2.
@@ -466,18 +561,26 @@ namespace BICGame.src.map
         }
 
         /// <summary>
-        /// Inregistreaza un personaj cand e creeat.
+        /// Registers a character and stores it at a specific layer 2 coordinate.
         /// </summary>
+        /// <param name="character">Character to track for collision checks.</param>
+        /// <param name="x">Grid x coordinate.</param>
+        /// <param name="y">Grid y coordinate.</param>
         public void AddCharacter(Character character, int x, int y)
         {
+            RequireInsideGrid(x, y, "add a character");
+
             AddCharacter(character);
             int key = GetKey(x, y);
             _layer2Nodes[key] = character;
         }
 
         /// <summary>
-        /// Verifica daca un personaj se afla in celula (x, y) a gridului.
+        /// Checks whether a character is positioned in the requested grid cell.
         /// </summary>
+        /// <param name="x">Grid x coordinate.</param>
+        /// <param name="y">Grid y coordinate.</param>
+        /// <returns>True when a tracked character occupies the cell.</returns>
         public bool IsCharacterAt(int x, int y)
         {
             foreach (var character in ActiveCharacters)
@@ -491,24 +594,24 @@ namespace BICGame.src.map
 
                 if (charGridX == x && charGridY == y)
                 {
-                    return true; // Am gasit un personaj fix pe celula asta
+                    return true; // A character was found exactly on this cell.
                 }
             }
             return false;
         }
         /// <summary>
-        /// Nodul curent
+        /// Disables inherited Y sorting recursively for a node and all of its children.
         /// </summary>
-        /// <param name="current"></param>
+        /// <param name="current">Current node in the traversal.</param>
         private void DisableYSortRecursive(Node current)
         {
-            // Daca nodul este de tip Node2D, ii oprim YSort-ul
+            // Stop Y sorting for every Node2D in this subtree.
             if (current is Node2D node2d)
             {
                 node2d.InheritYSortValue = false;
             }
 
-            // Parcurgem absolut toti copiii acestui nod (inclusiv Sprite-urile din interior)
+            // Visit every child, including sprites inside compound objects.
             for (int i = 0; i < current.GetChildCount(); i++)
             {
                 DisableYSortRecursive(current.GetChild(i));
@@ -526,9 +629,16 @@ namespace BICGame.src.map
         /// <param name="toY">Target grid Y coordinate.</param>
         public void MoveNodeOnLayer(int layer, int fromX, int fromY, int toX, int toY)
         {
+            RequireSupportedLayer(layer);
+            RequireInsideGrid(fromX, fromY, "move a node from a grid cell");
+            RequireInsideGrid(toX, toY, "move a node to a grid cell");
+
             int oldKey = GetKey(fromX, fromY);
             int newKey = GetKey(toX, toY);
             Node2D? nodeToMove = null;
+
+            if (oldKey != newKey && IsLayerOccupied(layer, newKey))
+                throw new CellOccupiedException($"Cannot move a layer {layer} node to occupied cell ({toX}, {toY}).");
 
             if (layer == 2)
             {
@@ -575,10 +685,12 @@ namespace BICGame.src.map
             }
             _layer3Nodes.Clear();
         }
+        /// <summary>
+        /// Clears every layer dictionary and queues all tracked nodes for deletion.
+        /// </summary>
         public void ClearGrid()
         {
-            // Simply call QueueFree() on the nodes. 
-            // The Engine handles the removal from the parent automatically.
+            // QueueFree lets the engine remove nodes from their parents safely.
 
             foreach (var tile in _layer1Nodes.Values) tile?.QueueFree();
             _layer1Nodes.Clear();
@@ -595,29 +707,69 @@ namespace BICGame.src.map
             foreach (var character in ActiveCharacters) character?.QueueFree();
             ActiveCharacters.Clear();
 
-            // Reset your data array
+            // Reset the raw layer data.
             Array.Clear(_layer1Data, 0, _layer1Data.Length);
         }
 
+        /// <summary>
+        /// Clears all tracked runtime nodes and raw layer data.
+        /// </summary>
         public void Clear()
         {
-            // 1. Clean up visual nodes (tiles, walls, fruits)
-            // We use QueueFree() so the engine cleans them up safely
+            // QueueFree makes the engine clean visual nodes safely.
             foreach (var node in _layer1Nodes.Values) node?.QueueFree();
             foreach (var node in _layer2Nodes.Values) node?.QueueFree();
             foreach (var node in _layer3Nodes.Values) node?.QueueFree();
             foreach (var node in _layer4Nodes.Values) node?.QueueFree();
             foreach (var chara in ActiveCharacters) chara?.QueueFree();
 
-            // 2. Clear dictionaries
+            // Clear dictionaries after the visual nodes have been queued for deletion.
             _layer1Nodes.Clear();
             _layer2Nodes.Clear();
             _layer3Nodes.Clear();
             _layer4Nodes.Clear();
             ActiveCharacters.Clear();
 
-            // 3. Reset the raw data
+            // Reset the raw data.
             Array.Clear(_layer1Data, 0, _layer1Data.Length);
+        }
+
+        /// <summary>
+        /// Throws when a coordinate is outside the grid.
+        /// </summary>
+        /// <param name="x">Grid x coordinate.</param>
+        /// <param name="y">Grid y coordinate.</param>
+        /// <param name="action">Action being attempted.</param>
+        private void RequireInsideGrid(int x, int y, string action)
+        {
+            if (!IsInsideGrid(x, y))
+                throw new OutOfBoundsMovementException($"Cannot {action} outside the grid at ({x}, {y}).");
+        }
+
+        /// <summary>
+        /// Throws when a layer number is not supported by the grid dictionaries.
+        /// </summary>
+        /// <param name="layer">Layer number to validate.</param>
+        private static void RequireSupportedLayer(int layer)
+        {
+            if (layer != 2 && layer != 3)
+                throw new GridInteractionException($"Unsupported grid layer '{layer}'.");
+        }
+
+        /// <summary>
+        /// Checks whether a supported layer already contains a node at the given key.
+        /// </summary>
+        /// <param name="layer">Layer number to inspect.</param>
+        /// <param name="key">Linear grid key.</param>
+        /// <returns>True when the layer contains a node at the key.</returns>
+        private bool IsLayerOccupied(int layer, int key)
+        {
+            return layer switch
+            {
+                2 => _layer2Nodes.ContainsKey(key),
+                3 => _layer3Nodes.ContainsKey(key),
+                _ => throw new GridInteractionException($"Unsupported grid layer '{layer}'.")
+            };
         }
     }
 }

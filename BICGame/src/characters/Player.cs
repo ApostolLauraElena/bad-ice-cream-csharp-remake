@@ -13,6 +13,7 @@
 using BICEngine.core;
 using BICEngine.core.interfaces;
 using BICEngine.core.systems;
+using BICGame.src.exceptions;
 using BICGame.src.map;
 using BICGame.src.map.obstacles;
 using BICTypes.src;
@@ -60,7 +61,15 @@ public class Player : Character, IUnhandledInput
     }
 
     protected AnimatedSprite2D _animation;
+
+    /// <summary>
+    /// Current movement state of the player.
+    /// </summary>
     protected State _state = State.Idle;
+
+    /// <summary>
+    /// Action names used to map movement and ice ability input.
+    /// </summary>
     protected ActionName _moveLeft, _moveRight, _moveUp, _moveDown, _useIceAbility;
 
     private Vector2 _direction = new(0);
@@ -68,7 +77,10 @@ public class Player : Character, IUnhandledInput
     private Vector2 _targetPosition;
     private readonly UnorderedList<KeyValues> _keysActive = new();
 
-    public Grid MapReference { get; set; }
+    /// <summary>
+    /// Grid used by the player for movement collision and ice ability interactions.
+    /// </summary>
+    public Grid? MapReference { get; set; }
 
     /// <summary>
     /// Initializes the player, animation node, and default movement values.
@@ -225,18 +237,22 @@ public class Player : Character, IUnhandledInput
     /// </summary>
     private void TryUseIceAbility()
     {
-        if (_state == State.Died || MapReference == null)
-            return;
+        if (_state == State.Died)
+            throw new PlayerException("A defeated player cannot use the ice ability.");
+
+        if (MapReference == null)
+            throw new IceAbilityException("The player cannot use the ice ability without a Grid MapReference.");
 
         if (_state == State.Move)
         {
+            // Finish the current tile movement before changing the ice line.
             Position = _targetPosition;
             _state = State.Idle;
 
             _keysActive.Clear();
         }
 
-        Console.WriteLine($"[Ice Ability] Folosita spre directia: {_lastDirection}");
+        Console.WriteLine($"[Ice Ability] Used toward direction: {_lastDirection}");
 
         ExecuteIceAbility();
     }
@@ -246,30 +262,32 @@ public class Player : Character, IUnhandledInput
     /// </summary>
     private void ExecuteIceAbility()
     {
+        Grid grid = MapReference ?? throw new IceAbilityException("The player cannot use the ice ability without a Grid MapReference.");
+
         int startX = (int)Math.Round(Position.X / Grid.TILE_SIZE);
         int startY = (int)Math.Round(Position.Y / Grid.TILE_SIZE);
 
         int currentX = startX + (int)_lastDirection.X;
         int currentY = startY + (int)_lastDirection.Y;
 
-        Node2D firstNode = MapReference.GetLayer2Node(currentX, currentY);
+        Node2D? firstNode = grid.GetLayer2Node(currentX, currentY);
         bool isDestroying = firstNode is IceWall;
 
-        while (currentX > 0 && currentX < MapReference.Width - 1 && currentY > 0 && currentY < MapReference.Height - 1)
+        while (currentX > 0 && currentX < grid.Width - 1 && currentY > 0 && currentY < grid.Height - 1)
         {
-            if (MapReference.IsCharacterAt(currentX, currentY))
+            if (grid.IsCharacterAt(currentX, currentY))
             {
                 break;
             }
 
-            Node2D currentNode = MapReference.GetLayer2Node(currentX, currentY);
+            Node2D? currentNode = grid.GetLayer2Node(currentX, currentY);
 
             if (isDestroying)
             {
                 if (currentNode is IceWall iceWall)
                 {
                     iceWall.DestroyWall();
-                    MapReference.ClearNodeFromLayer(2, currentX, currentY);
+                    grid.ClearNodeFromLayer(2, currentX, currentY);
                 }
                 else
                 {
@@ -278,10 +296,10 @@ public class Player : Character, IUnhandledInput
             }
             else
             {
-                if (!MapReference.IsSpaceOccupied(currentX, currentY))
+                if (!grid.IsSpaceOccupied(currentX, currentY))
                 {
                     IceWall newIce = new IceWall(this.Game);
-                    MapReference.AddObstacle(currentX, currentY, newIce);
+                    grid.AddObstacle(currentX, currentY, newIce);
                 }
                 else
                 {

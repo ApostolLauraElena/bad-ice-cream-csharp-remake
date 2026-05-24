@@ -1,6 +1,6 @@
 ﻿/******************************************************************************
  *
- *  File: GameUi.cs
+ *  File: IceFloorTile.cs
  *  Copyright: 2026, Hermeziu Claudiu Alexandru
  *  Description: Implements a slippery tile.
  *
@@ -18,11 +18,16 @@ using System.Text;
 
 namespace BICGame.src.map.tiles
 {
-    /// <summary> 
-    /// Ice floor tile. When the player is on this, they slide until hitting a wall. 
-    /// </summary>
+        /// <summary> 
+        /// Ice floor tile. When the player is on this, they slide until hitting a wall. 
+        /// Sliding behavior was not fully implemented in time, but the tile remains available for map references.
+        /// </summary>
     public class IceFloorTile : Tile
     {
+        /// <summary>
+        /// Initializes the ice floor tile visual.
+        /// </summary>
+        /// <param name="game">Reference to the main game object.</param>
         public IceFloorTile(Game game) : base(game, 1, "ice_floor.png")
         {
             _sprite.ZIndex = -100;

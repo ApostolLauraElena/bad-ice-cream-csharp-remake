@@ -21,12 +21,23 @@ using System.Numerics;
 
 namespace BICGame.src;
 
+/// <summary>
+/// Older manual test scene kept for local UI and player experiments.
+/// It is not used by the final game flow due to time constraints.
+/// </summary>
 public class InitRoot : IScene
 {
+    /// <summary>
+    /// Initializes the local prototype scene root.
+    /// </summary>
     public InitRoot() { }
 
 
-    // This is where u should test your own code, but don't push the changes of this class to Github
+    /// <summary>
+    /// Creates a manual scene with sample buttons, fruit, a player, and a grid.
+    /// </summary>
+    /// <param name="game">Reference to the main game object.</param>
+    /// <returns>The root node of the prototype scene.</returns>
     public Node CreateScene(Game game)
     {
         Node scene = new(game);

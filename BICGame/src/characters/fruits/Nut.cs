@@ -91,14 +91,14 @@ internal class Nut : Fruit
                 {
                     int checkX = currentGridX + (int)dir.X;
                     int checkY = currentGridY + (int)dir.Y;
-                    Node2D node = MapReference?.GetLayer2Node(checkX, checkY);
+                    Node2D? node = MapReference?.GetLayer2Node(checkX, checkY);
 
                     if (node is IceWall)
                     {
                         _targetPosition = new Vector2(checkX * Grid.TILE_SIZE, checkY * Grid.TILE_SIZE);
                         _isMoving = true;
                         isGoingToIce = true;
-                        Console.WriteLine("[Nut] Nuca fuge in gheata!");
+                        Console.WriteLine("[Nut] The nut runs toward the ice.");
                         break;
                     }
                 }

@@ -1,6 +1,6 @@
 ﻿/******************************************************************************
  *
- *  File: GameUi.cs
+ *  File: IndestructibleWall.cs
  *  Copyright: 2026, Hermeziu Claudiu Alexandru
  *  Description: Implements an indestructible wall.
  *
@@ -24,6 +24,7 @@ namespace BICGame.src.map.obstacles
     public class IndestructibleWall : Zid
     {
         /// <summary> Initializes the indestructible wall with its specific texture. </summary>
+        /// <param name="game">Reference to the main game object.</param>
         public IndestructibleWall(Game game) : base(game, "wall_indestructible.png")
         {
         }

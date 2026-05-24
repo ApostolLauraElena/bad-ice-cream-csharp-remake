@@ -1,6 +1,6 @@
 ﻿/******************************************************************************
  *
- *  File: GameUi.cs
+ *  File: InvisibleBlock.cs
  *  Copyright: 2026, Hermeziu Claudiu Alexandru
  *  Description: Implements an invisible wall that can't be destroyed or passed through.
  *
@@ -20,6 +20,7 @@ namespace BICGame.src.map.obstacles
     /// <summary> 
     /// A wall that is invisible during gameplay. 
     /// Can selectively block players or enemies. 
+    /// Selective blocking was not fully implemented in the final game due to time constraints.
     /// </summary>
     public class InvisibleBlock : Zid
     {

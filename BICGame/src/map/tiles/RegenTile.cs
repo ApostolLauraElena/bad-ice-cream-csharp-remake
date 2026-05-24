@@ -1,6 +1,6 @@
 ﻿/******************************************************************************
  *
- *  File: GameUi.cs
+ *  File: RegenTile.cs
  *  Copyright: 2026, Hermeziu Claudiu Alexandru
  *  Description: Implements a tile that can automatically generate Ice Walls on itself.
  *
@@ -19,6 +19,10 @@ using System.Text;
 
 namespace BICGame.src.map.tiles
 {
+    /// <summary>
+    /// Regeneration tile prototype kept for map references.
+    /// Automatic ice regeneration was not fully implemented in time.
+    /// </summary>
     public class RegenTile : Tile
     {
         /// <summary> Initializes the regeneration tile. ID: 3 </summary>

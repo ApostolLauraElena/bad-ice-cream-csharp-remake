@@ -156,7 +156,7 @@ internal class Pineapple : Fruit
         int currentGridX = (int)Math.Round(Position.X / Grid.TILE_SIZE);
         int currentGridY = (int)Math.Round(Position.Y / Grid.TILE_SIZE);
 
-        Node2D currentNode = MapReference.GetLayer2Node(currentGridX, currentGridY);
+        Node2D? currentNode = MapReference.GetLayer2Node(currentGridX, currentGridY);
 
         if (currentNode is IceWall)
         {

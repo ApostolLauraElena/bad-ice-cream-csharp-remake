@@ -16,4 +16,10 @@
     <Folder Include="assets\licenses\" />
   </ItemGroup>
 
+  <ItemGroup>
+    <None Update="src\BadIceCreamHelp.chm">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
 </Project>

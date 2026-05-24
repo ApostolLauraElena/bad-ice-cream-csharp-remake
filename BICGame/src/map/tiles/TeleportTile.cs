@@ -1,6 +1,6 @@
 ﻿/******************************************************************************
  *
- *  File: GameUi.cs
+ *  File: TeleportTile.cs
  *  Copyright: 2026, Hermeziu Claudiu Alexandru
  *  Description: Implements a tile similar with the Tunnel.
  *
@@ -18,6 +18,10 @@ using System.Text;
 
 namespace BICGame.src.map.tiles
 {
+    /// <summary>
+    /// Teleport tile prototype kept for map references.
+    /// Full player teleport integration was not implemented in time.
+    /// </summary>
     public class TeleportTile : Tile
     {
         /// <summary>
@@ -25,11 +29,19 @@ namespace BICGame.src.map.tiles
         /// </summary>
         public TeleportTile? TargetTeleport { get; set; }
 
+        /// <summary>
+        /// Initializes the teleport tile visual.
+        /// </summary>
+        /// <param name="game">Reference to the main game object.</param>
         public TeleportTile(Game game) : base(game, 6, "teleport_tile.png")
         {
             _sprite.ZIndex = -100;
         }
 
+        /// <summary>
+        /// Returns the paired teleport destination when one is configured.
+        /// </summary>
+        /// <returns>The paired teleport position, or this tile position when unpaired.</returns>
         public Vector2 GetDestination()
         {
             if (TargetTeleport != null)

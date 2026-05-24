@@ -21,6 +21,9 @@ namespace BICGame.src.characters
     /// </summary>
     public class Character : Node2D
     {
+        /// <summary>
+        /// Movement speed used by derived character classes.
+        /// </summary>
         protected float speed = 0f;
 
         /// <summary>

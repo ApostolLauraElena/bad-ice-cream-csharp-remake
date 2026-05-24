@@ -75,19 +75,51 @@ namespace BICGame.Tests
         private static string FindAssetsPath()
         {
             DirectoryInfo? current = new DirectoryInfo(AppContext.BaseDirectory);
+            Exception? diskError = null;
 
             while (current != null)
             {
                 string candidate = Path.Combine(current.FullName, "BICGame", "assets", "textures");
 
-                if (Directory.Exists(candidate))
-                    return candidate;
+                try
+                {
+                    if (Directory.Exists(candidate))
+                        return candidate;
+                }
+                catch (Exception exception) when (IsFileAccessException(exception))
+                {
+                    // Keep walking upward, but remember the disk error for a useful failure message.
+                    diskError = exception;
+                }
 
                 current = current.Parent;
             }
 
-            // This fallback keeps the error message readable if the folder layout changes.
-            return Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "..", "..", "..", "..", "BICGame", "assets", "textures"));
+            try
+            {
+                // This fallback keeps the error message readable if the folder layout changes.
+                return Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "..", "..", "..", "..", "BICGame", "assets", "textures"));
+            }
+            catch (Exception exception) when (IsFileAccessException(exception))
+            {
+                diskError = exception;
+            }
+
+            throw new InvalidOperationException("Could not resolve the test assets path because the disk path could not be inspected.", diskError);
+        }
+
+        /// <summary>
+        /// Returns true for exceptions commonly raised while resolving test asset paths.
+        /// </summary>
+        /// <param name="exception">Exception raised by path or directory APIs.</param>
+        /// <returns>True when the exception should be handled as a disk access problem.</returns>
+        private static bool IsFileAccessException(Exception exception)
+        {
+            return exception is IOException
+                or UnauthorizedAccessException
+                or ArgumentException
+                or NotSupportedException
+                or PathTooLongException;
         }
     }
 

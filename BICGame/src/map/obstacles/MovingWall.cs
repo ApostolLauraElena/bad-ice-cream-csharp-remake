@@ -1,6 +1,6 @@
 ﻿/******************************************************************************
  *
- *  File: GameUi.cs
+ *  File: MovingWall.cs
  *  Copyright: 2026, Hermeziu Claudiu Alexandru
  *  Description: Implements a moving wall that can't be passed through or destroyed.
  *
@@ -20,12 +20,17 @@ namespace BICGame.src.map.obstacles
 {
     /// <summary> 
     /// A 2x2 entity that moves across the grid, destroying ice walls and killing entities. 
+    /// Movement logic was not fully implemented in the final game due to time constraints.
     /// </summary>
     public class MovingWall : SpecialEntity
     {
         private float speed = 5.0f;
         private int currentDirection = 0; // 0: Up, 1: Right, 2: Down, 3: Left
 
+        /// <summary>
+        /// Initializes the moving wall prototype.
+        /// </summary>
+        /// <param name="game">Reference to the main game object.</param>
         public MovingWall(Game game) : base(game)
         {
             // We create 4 pieces to form a 2x2 block
@@ -50,6 +55,10 @@ namespace BICGame.src.map.obstacles
         /// </summary>
         public void UpdateLogic(float deltaTime)
         {
+            // Prototype fields are kept for the future movement implementation.
+            _ = speed;
+            _ = currentDirection;
+
             // Here we will implement:
             // 1. Movement in currentDirection
             // 2. Collision detection with IndestructibleWall (to change direction)

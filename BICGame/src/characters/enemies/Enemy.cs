@@ -26,9 +26,20 @@ namespace BICGame.src.characters.enemies;
 public class Enemy : Character
 {
     protected AnimatedSprite2D _animation;
+
+    /// <summary>
+    /// Current movement direction chosen by the enemy.
+    /// </summary>
     protected Vector2 _direction = Vector2.Zero;
 
+    /// <summary>
+    /// Player node tracked for movement and collision checks.
+    /// </summary>
     protected Node2D? _playerRef;
+
+    /// <summary>
+    /// Radius used to detect collision with the player.
+    /// </summary>
     protected float _hitboxRadius = 25f;
 
     public readonly Signal PlayerHit;
@@ -237,6 +248,10 @@ public class Enemy : Character
     /// <param name="targetHeight">Approximate rendered height in pixels.</param>
     protected void SetEnemySprite(string textureRelativePath, float targetHeight = 64f)
     {
+        if (string.IsNullOrWhiteSpace(textureRelativePath))
+            throw new EnemyActionException($"{GetType().Name} cannot load an enemy sprite without a texture path.");
+
+        // AssetManager handles the actual texture loading and caching.
         Texture2D texture = AssetManager.LoadTexture(textureRelativePath);
         _animation.AddAnimation(
             animationId: 1,

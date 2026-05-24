@@ -18,9 +18,13 @@ namespace BICGame.src.characters;
 
 /// <summary>
 /// Simple character example used for local testing.
+/// It was not fully implemented in the final game due to time constraints, but is kept because prototypes reference it.
 /// </summary>
 public class CharacterExample : Node2D
 {
+    /// <summary>
+    /// Movement speed used by the prototype character.
+    /// </summary>
     protected int speed = 0;
 
     /// <summary>

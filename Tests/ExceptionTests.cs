@@ -11,6 +11,7 @@
  ******************************************************************************/
 
 using BICGame.src.exceptions;
+using BICGame.src.map;
 
 namespace BICGame.Tests
 {
@@ -73,6 +74,43 @@ namespace BICGame.Tests
             UnknownMapObjectException exception = new UnknownMapObjectException("bad object");
 
             Assert.AreEqual("bad object", exception.Message);
+        }
+
+        /// <summary>
+        /// Verifies that unknown factory names throw the setup exception instead of falling back silently.
+        /// </summary>
+        [TestMethod]
+        public void MapObjectFactory_ShouldThrowUnknownMapObjectException_ForUnknownWall()
+        {
+            // Unknown JSON object names should be visible during level loading.
+            TestGameContext.Throws<UnknownMapObjectException>(() =>
+                MapObjectFactory.CreateWall(TestGameContext.Game, "unknown-wall"));
+        }
+
+        /// <summary>
+        /// Verifies that missing level files are wrapped in the custom setup exception.
+        /// </summary>
+        [TestMethod]
+        public void LevelManager_ShouldThrowLevelFileException_WhenFileIsMissing()
+        {
+            Grid grid = new Grid(TestGameContext.Game, 5, 5);
+            LevelManager levelManager = new LevelManager(TestGameContext.Game, grid);
+
+            // File IO errors from disk reads are converted to LevelFileException.
+            TestGameContext.Throws<LevelFileException>(() =>
+                levelManager.LoadLevel("missing-level-file-does-not-exist.json"));
+        }
+
+        /// <summary>
+        /// Verifies that fruit spawning cannot run before a level was loaded.
+        /// </summary>
+        [TestMethod]
+        public void LevelManager_ShouldThrowFruitCollectionException_WhenSpawningWithoutLevelData()
+        {
+            Grid grid = new Grid(TestGameContext.Game, 5, 5);
+            LevelManager levelManager = new LevelManager(TestGameContext.Game, grid);
+
+            TestGameContext.Throws<FruitCollectionException>(() => levelManager.SpawnNextFruitBatch());
         }
     }
 }
