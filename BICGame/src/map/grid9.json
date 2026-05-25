@@ -1,0 +1,179 @@
+{
+  "details": {
+    "Level": 9,
+    "width": 20,
+    "height": 15
+  },
+  "layers": {
+    "1": {
+      "type": "range_fill",
+      "fills": [
+        {
+          "tile": "snow_tile",
+          "x_range": [ 0, 19 ],
+          "y_range": [ 0, 14 ]
+        }
+      ]
+    },
+    "2": {
+      "walls": [
+        {
+          "type": "indwall",
+          "orientation": "horizontal",
+          "y": 0,
+          "x_range": [ 0, 19 ]
+        },
+        {
+          "type": "indwall",
+          "orientation": "horizontal",
+          "y": 14,
+          "x_range": [ 0, 19 ]
+        },
+        {
+          "type": "indwall",
+          "orientation": "vertical",
+          "x": 0,
+          "y_range": [ 1, 13 ]
+        },
+        {
+          "type": "indwall",
+          "orientation": "vertical",
+          "x": 19,
+          "y_range": [ 1, 13 ]
+        },
+        {
+          "type": "indwall",
+          "orientation": "horizontal",
+          "y": 3,
+          "x_range": [ 1, 16 ]
+        },
+        {
+          "type": "indwall",
+          "orientation": "horizontal",
+          "y": 6,
+          "x_range": [ 3, 18 ]
+        },
+        {
+          "type": "indwall",
+          "orientation": "horizontal",
+          "y": 9,
+          "x_range": [ 1, 16 ]
+        },
+        {
+          "type": "indwall",
+          "orientation": "horizontal",
+          "y": 12,
+          "x_range": [ 3, 18 ]
+        },
+        {
+          "type": "icewall",
+          "orientation": "vertical",
+          "x": 3,
+          "y_range": [ 1, 2 ]
+        },
+        {
+          "type": "icewall",
+          "orientation": "vertical",
+          "x": 17,
+          "y_range": [ 1, 3 ]
+        },
+        {
+          "type": "icewall",
+          "orientation": "vertical",
+          "x": 2,
+          "y_range": [ 4, 6 ]
+        },
+        {
+          "type": "icewall",
+          "orientation": "vertical",
+          "x": 17,
+          "y_range": [ 7, 9 ]
+        }
+      ],
+      "players": [
+        {
+          "type": "player1",
+          "x": 1,
+          "y": 1
+        }
+      ],
+      "enemies": [
+        {
+          "type": "enemy1",
+          "x": 18,
+          "y": 5
+        },
+        {
+          "type": "enemy5",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "type": "enemy1",
+          "x": 18,
+          "y": 11
+        }
+      ]
+    },
+    "3": [
+      {
+        "type": "cherry",
+        "positions": [
+          {
+            "x": 5,
+            "y": 1
+          },
+          {
+            "x": 10,
+            "y": 1
+          },
+          {
+            "x": 15,
+            "y": 1
+          },
+          {
+            "x": 5,
+            "y": 4
+          },
+          {
+            "x": 10,
+            "y": 4
+          },
+          {
+            "x": 15,
+            "y": 4
+          }
+        ]
+      },
+      {
+        "type": "cocos",
+        "positions": [
+          {
+            "x": 5,
+            "y": 7
+          },
+          {
+            "x": 10,
+            "y": 7
+          },
+          {
+            "x": 15,
+            "y": 7
+          },
+          {
+            "x": 5,
+            "y": 11
+          },
+          {
+            "x": 10,
+            "y": 11
+          },
+          {
+            "x": 15,
+            "y": 11
+          }
+        ]
+      }
+    ]
+  }
+}
