@@ -1,0 +1,148 @@
+{
+  "details": {
+    "Level": 8,
+    "width": 20,
+    "height": 15
+  },
+  "layers": {
+    "1": {
+      "type": "range_fill",
+      "fills": [
+        {
+          "tile": "snow_tile",
+          "x_range": [ 0, 19 ],
+          "y_range": [ 0, 14 ]
+        }
+      ]
+    },
+    "2": {
+      "walls": [
+        {
+          "type": "indwall",
+          "orientation": "horizontal",
+          "y": 0,
+          "x_range": [ 0, 19 ]
+        },
+        {
+          "type": "indwall",
+          "orientation": "horizontal",
+          "y": 14,
+          "x_range": [ 0, 19 ]
+        },
+        {
+          "type": "indwall",
+          "orientation": "vertical",
+          "x": 0,
+          "y_range": [ 1, 13 ]
+        },
+        {
+          "type": "indwall",
+          "orientation": "vertical",
+          "x": 19,
+          "y_range": [ 1, 13 ]
+        },
+
+        {
+          "type": "indwall",
+          "orientation": "horizontal",
+          "y": 4,
+          "x_range": [ 1, 4 ]
+        },
+
+        {
+          "type": "icewall",
+          "orientation": "horizontal",
+          "y": 2,
+          "x_range": [ 5, 18 ]
+        },
+        {
+          "type": "icewall",
+          "orientation": "horizontal",
+          "y": 6,
+          "x_range": [ 2, 16 ]
+        },
+        {
+          "type": "icewall",
+          "orientation": "horizontal",
+          "y": 10,
+          "x_range": [ 4, 19 ]
+        },
+        {
+          "type": "icewall",
+          "orientation": "vertical",
+          "x": 8,
+          "y_range": [ 3, 9 ]
+        },
+        {
+          "type": "icewall",
+          "orientation": "vertical",
+          "x": 14,
+          "y_range": [ 5, 13 ]
+        }
+      ],
+      "players": [
+        {
+          "type": "player1",
+          "x": 1,
+          "y": 1
+        }
+      ],
+      "enemies": [
+        {
+          "type": "enemy7",
+          "x": 18,
+          "y": 1
+        },
+        {
+          "type": "enemy8",
+          "x": 18,
+          "y": 13
+        },
+        {
+          "type": "enemy2",
+          "x": 2,
+          "y": 13
+        }
+      ]
+    },
+    "3": [
+      {
+        "type": "pear",
+        "positions": [
+          {
+            "x": 6,
+            "y": 4
+          },
+          {
+            "x": 7,
+            "y": 4
+          },
+          {
+            "x": 11,
+            "y": 4
+          },
+          {
+            "x": 12,
+            "y": 4
+          },
+          {
+            "x": 6,
+            "y": 8
+          },
+          {
+            "x": 7,
+            "y": 8
+          },
+          {
+            "x": 11,
+            "y": 8
+          },
+          {
+            "x": 12,
+            "y": 8
+          }
+        ]
+      }
+    ]
+  }
+}

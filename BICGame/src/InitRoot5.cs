@@ -1,7 +1,7 @@
 /******************************************************************************
  *
  *  File: InitRoot5.cs
- *  Copyright: 2026,
+ *  Copyright: 2026, Hermeziu Claudiu Alexandru
  *  Description: Builds the current game scene with grid, navigation, level manager, and UI.
  *
  *  This code and information are provided "as is" without warranty of any kind.

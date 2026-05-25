@@ -1,0 +1,226 @@
+{
+  "details": {
+    "Level": 6,
+    "width": 20,
+    "height": 15
+  },
+  "layers": {
+    "1": {
+      "type": "range_fill",
+      "fills": [
+        {
+          "tile": "snow_tile",
+          "x_range": [ 0, 19 ],
+          "y_range": [ 0, 14 ]
+        }
+      ]
+    },
+    "2": {
+      "walls": [
+        {
+          "type": "indwall",
+          "orientation": "horizontal",
+          "y": 0,
+          "x_range": [ 0, 19 ]
+        },
+        {
+          "type": "indwall",
+          "orientation": "horizontal",
+          "y": 14,
+          "x_range": [ 0, 19 ]
+        },
+        {
+          "type": "indwall",
+          "orientation": "vertical",
+          "x": 0,
+          "y_range": [ 1, 13 ]
+        },
+        {
+          "type": "indwall",
+          "orientation": "vertical",
+          "x": 19,
+          "y_range": [ 1, 13 ]
+        },
+        {
+          "type": "indwall",
+          "orientation": "horizontal",
+          "y": 2,
+          "x_range": [ 1, 2 ]
+        },
+        {
+          "type": "icewall",
+          "orientation": "vertical",
+          "x": 2,
+          "y_range": [ 1, 1 ]
+        },
+        {
+          "type": "icewall",
+          "orientation": "vertical",
+          "x": 8,
+          "y_range": [ 1, 10 ]
+        },
+        {
+          "type": "icewall",
+          "orientation": "horizontal",
+          "y": 9,
+          "x_range": [ 9, 18 ]
+        }
+      ],
+      "players": [
+        {
+          "type": "player1",
+          "x": 1,
+          "y": 1
+        }
+      ],
+      "enemies": [
+        {
+          "type": "enemy1",
+          "x": 18,
+          "y": 1
+        },
+        {
+          "type": "enemy4",
+          "x": 14,
+          "y": 12
+        }
+      ]
+    },
+    "3": [
+      {
+        "type": "strawberry",
+        "positions": [
+          {
+            "x": 4,
+            "y": 1
+          },
+          {
+            "x": 5,
+            "y": 1
+          },
+          {
+            "x": 6,
+            "y": 1
+          },
+          {
+            "x": 7,
+            "y": 1
+          },
+          {
+            "x": 4,
+            "y": 3
+          },
+          {
+            "x": 5,
+            "y": 3
+          },
+          {
+            "x": 6,
+            "y": 3
+          },
+          {
+            "x": 7,
+            "y": 3
+          },
+          {
+            "x": 4,
+            "y": 5
+          },
+          {
+            "x": 5,
+            "y": 5
+          },
+          {
+            "x": 6,
+            "y": 5
+          },
+          {
+            "x": 7,
+            "y": 5
+          },
+          {
+            "x": 2,
+            "y": 7
+          },
+          {
+            "x": 3,
+            "y": 7
+          },
+          {
+            "x": 4,
+            "y": 7
+          },
+          {
+            "x": 5,
+            "y": 7
+          }
+        ]
+      },
+      {
+        "type": "watermelon",
+        "positions": [
+          {
+            "x": 10,
+            "y": 3
+          },
+          {
+            "x": 11,
+            "y": 3
+          },
+          {
+            "x": 12,
+            "y": 3
+          },
+          {
+            "x": 13,
+            "y": 3
+          },
+          {
+            "x": 14,
+            "y": 3
+          },
+          {
+            "x": 15,
+            "y": 3
+          },
+          {
+            "x": 16,
+            "y": 3
+          },
+          {
+            "x": 10,
+            "y": 6
+          },
+          {
+            "x": 11,
+            "y": 6
+          },
+          {
+            "x": 12,
+            "y": 6
+          },
+          {
+            "x": 13,
+            "y": 6
+          },
+          {
+            "x": 10,
+            "y": 11
+          },
+          {
+            "x": 11,
+            "y": 11
+          },
+          {
+            "x": 12,
+            "y": 11
+          },
+          {
+            "x": 13,
+            "y": 11
+          }
+        ]
+      }
+    ]
+  }
+}

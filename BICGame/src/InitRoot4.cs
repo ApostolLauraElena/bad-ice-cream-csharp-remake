@@ -1,7 +1,7 @@
 ﻿/******************************************************************************
  *
  *  File: InitRoot4.cs
- *  Copyright: 2026, 
+ *  Copyright: 2026, Epure Gabriel
  *  Description: Provides a local test scene for enemy and grid integration.
  *
  *  This code and information are provided "as is" without warranty of any kind.

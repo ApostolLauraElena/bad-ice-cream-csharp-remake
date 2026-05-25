@@ -30,7 +30,7 @@ internal sealed class LevelsMenuUi
     /// <summary>
     /// Holds the number of unlocked levels. Can be updated dynamically from outside.
     /// </summary>
-    public int LevelsUnlocked = 5;
+    public int LevelsUnlocked = 10;
 
     /// <summary>
     /// Initializes the buttons for levels and returning to the main menu.

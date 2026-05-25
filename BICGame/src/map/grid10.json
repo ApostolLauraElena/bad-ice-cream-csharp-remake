@@ -1,0 +1,242 @@
+{
+  "details": {
+    "Level": 10,
+    "width": 20,
+    "height": 15
+  },
+  "layers": {
+    "1": {
+      "type": "range_fill",
+      "fills": [
+        {
+          "tile": "snow_tile",
+          "x_range": [ 0, 19 ],
+          "y_range": [ 0, 14 ]
+        }
+      ]
+    },
+    "2": {
+      "walls": [
+        {
+          "type": "indwall",
+          "orientation": "horizontal",
+          "y": 0,
+          "x_range": [ 0, 19 ]
+        },
+        {
+          "type": "indwall",
+          "orientation": "horizontal",
+          "y": 14,
+          "x_range": [ 0, 19 ]
+        },
+        {
+          "type": "indwall",
+          "orientation": "vertical",
+          "x": 0,
+          "y_range": [ 1, 13 ]
+        },
+        {
+          "type": "indwall",
+          "orientation": "vertical",
+          "x": 19,
+          "y_range": [ 1, 13 ]
+        },
+
+        {
+          "type": "indwall",
+          "orientation": "horizontal",
+          "y": 3,
+          "x_range": [ 1, 4 ]
+        },
+        {
+          "type": "indwall",
+          "orientation": "vertical",
+          "x": 4,
+          "y_range": [ 1, 2 ]
+        },
+        {
+          "type": "icewall",
+          "orientation": "horizontal",
+          "y": 3,
+          "x_range": [ 1, 1 ]
+        },
+
+        {
+          "type": "icewall",
+          "orientation": "horizontal",
+          "y": 5,
+          "x_range": [ 6, 14 ]
+        },
+        {
+          "type": "icewall",
+          "orientation": "horizontal",
+          "y": 11,
+          "x_range": [ 6, 14 ]
+        },
+        {
+          "type": "icewall",
+          "orientation": "vertical",
+          "x": 6,
+          "y_range": [ 6, 10 ]
+        },
+        {
+          "type": "icewall",
+          "orientation": "vertical",
+          "x": 14,
+          "y_range": [ 6, 10 ]
+        },
+
+        {
+          "type": "icewall",
+          "orientation": "vertical",
+          "x": 16,
+          "y_range": [ 1, 3 ]
+        },
+        {
+          "type": "icewall",
+          "orientation": "horizontal",
+          "y": 12,
+          "x_range": [ 1, 4 ]
+        },
+        {
+          "type": "icewall",
+          "orientation": "horizontal",
+          "y": 12,
+          "x_range": [ 15, 18 ]
+        }
+      ],
+      "players": [
+        {
+          "type": "player1",
+          "x": 1,
+          "y": 1
+        }
+      ],
+      "enemies": [
+        {
+          "type": "enemy8",
+          "x": 18,
+          "y": 1
+        },
+        {
+          "type": "enemy9",
+          "x": 1,
+          "y": 13
+        },
+        {
+          "type": "enemy10",
+          "x": 18,
+          "y": 13
+        },
+        {
+          "type": "enemy11",
+          "x": 10,
+          "y": 13
+        }
+      ]
+    },
+    "3": [
+      {
+        "type": "apple",
+        "positions": [
+          {
+            "x": 7,
+            "y": 6
+          }
+        ]
+      },
+      {
+        "type": "banana",
+        "positions": [
+          {
+            "x": 9,
+            "y": 6
+          }
+        ]
+      },
+      {
+        "type": "cherry",
+        "positions": [
+          {
+            "x": 11,
+            "y": 6
+          }
+        ]
+      },
+      {
+        "type": "cocos",
+        "positions": [
+          {
+            "x": 13,
+            "y": 6
+          }
+        ]
+      },
+
+      {
+        "type": "nut",
+        "positions": [
+          {
+            "x": 7,
+            "y": 8
+          }
+        ]
+      },
+      {
+        "type": "orange",
+        "positions": [
+          {
+            "x": 9,
+            "y": 8
+          }
+        ]
+      },
+      {
+        "type": "pear",
+        "positions": [
+          {
+            "x": 11,
+            "y": 8
+          }
+        ]
+      },
+      {
+        "type": "pepper",
+        "positions": [
+          {
+            "x": 13,
+            "y": 8
+          }
+        ]
+      },
+
+      {
+        "type": "pineapple",
+        "positions": [
+          {
+            "x": 8,
+            "y": 10
+          }
+        ]
+      },
+      {
+        "type": "strawberry",
+        "positions": [
+          {
+            "x": 10,
+            "y": 10
+          }
+        ]
+      },
+      {
+        "type": "watermelon",
+        "positions": [
+          {
+            "x": 12,
+            "y": 10
+          }
+        ]
+      }
+    ]
+  }
+}
