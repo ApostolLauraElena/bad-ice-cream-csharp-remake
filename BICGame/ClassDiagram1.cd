@@ -1,0 +1,891 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ClassDiagram MajorVersion="1" MinorVersion="1" MembersFormat="FullSignature">
+  <Class Name="BICGame.src.InitRoot" Collapsed="true" BaseTypeListCollapsed="true">
+    <Position X="121.25" Y="22.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAAAAAAAAAAAA=</HashCode>
+      <FileName>src\InitRoot.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" Collapsed="true" />
+  </Class>
+  <Class Name="BICGame.src.InitRoot2" Collapsed="true" BaseTypeListCollapsed="true">
+    <Position X="123" Y="22.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAEAAAAAAAAAAAAAAAAAAAAAAAAgAAAAAAAAAAAA=</HashCode>
+      <FileName>src\InitRoot2.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" Collapsed="true" />
+  </Class>
+  <Class Name="BICGame.src.InitRoot3" Collapsed="true" BaseTypeListCollapsed="true">
+    <Position X="124.75" Y="22.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAEAAAAAAAAAAAAAAAAAAAAAAAAgAAAAAAAAAAAA=</HashCode>
+      <FileName>src\InitRoot3.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" Collapsed="true" />
+  </Class>
+  <Class Name="BICGame.src.InitRoot4" Collapsed="true" BaseTypeListCollapsed="true">
+    <Position X="126.5" Y="22.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAAAAAAAAAAAA=</HashCode>
+      <FileName>src\InitRoot4.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" Collapsed="true" />
+  </Class>
+  <Class Name="BICGame.src.InitRoot5" Collapsed="true" BaseTypeListCollapsed="true">
+    <Position X="128.25" Y="22.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAAAAAAAAAAAA=</HashCode>
+      <FileName>src\InitRoot5.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" Collapsed="true" />
+  </Class>
+  <Class Name="BICGame.src.Program" Collapsed="true">
+    <Position X="130" Y="24.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAA=</HashCode>
+      <FileName>src\Program.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="BICGame.src.characters.enemies.Enemy">
+    <Position X="80.5" Y="41" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>CAQAQCAAQIQAAAgAIBIIBAAooAAAAAAABAAIAICAAgA=</HashCode>
+      <FileName>src\characters\enemies\Enemy.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="BICGame.src.characters.enemies.Enemy1">
+    <Position X="80.5" Y="47.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAQAAEEAAAAAAAAAAAAAAAAAAACAAACACAAAAAAAAAg=</HashCode>
+      <FileName>src\characters\enemies\Enemy1.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="BICGame.src.characters.enemies.Enemy10">
+    <Position X="82.75" Y="47.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAQAACAAAAAAAAAAAAAACAAAAAAgAgIMAAAAAAAAAAA=</HashCode>
+      <FileName>src\characters\enemies\Enemy10.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="BICGame.src.characters.enemies.Enemy11">
+    <Position X="85" Y="47.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAA=</HashCode>
+      <FileName>src\characters\enemies\Enemy11.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="BICGame.src.characters.enemies.Enemy2">
+    <Position X="87.25" Y="47.75" Width="1.5" />
+    <NestedTypes>
+      <Enum Name="BICGame.src.characters.enemies.Enemy2.Form" Collapsed="true">
+        <TypeIdentifier>
+          <NewMemberFileName>src\characters\enemies\Enemy2.cs</NewMemberFileName>
+        </TypeIdentifier>
+      </Enum>
+    </NestedTypes>
+    <TypeIdentifier>
+      <HashCode>QAQAAEEAAQAAAAQAAAgAIQAAAAAAAACAACIAAAAAAYA=</HashCode>
+      <FileName>src\characters\enemies\Enemy2.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="BICGame.src.characters.enemies.Snowball">
+    <Position X="112" Y="38.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAQAACAAAAAAAAAAIgAAAAAAAAAAAAIABAAIAIAAAAA=</HashCode>
+      <FileName>src\characters\enemies\Enemy3.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="BICGame.src.characters.enemies.Enemy3">
+    <Position X="89.5" Y="47.75" Width="1.5" />
+    <NestedTypes>
+      <Enum Name="BICGame.src.characters.enemies.Enemy3.State" Collapsed="true">
+        <TypeIdentifier>
+          <NewMemberFileName>src\characters\enemies\Enemy3.cs</NewMemberFileName>
+        </TypeIdentifier>
+      </Enum>
+    </NestedTypes>
+    <TypeIdentifier>
+      <HashCode>AAQAAAACAACAAAAAAAAAAAAAAAAAAAAAADAAAAAAABA=</HashCode>
+      <FileName>src\characters\enemies\Enemy3.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="BICGame.src.characters.enemies.Enemy4">
+    <Position X="91.75" Y="47.75" Width="1.5" />
+    <NestedTypes>
+      <Enum Name="BICGame.src.characters.enemies.Enemy4.State" Collapsed="true">
+        <TypeIdentifier>
+          <NewMemberFileName>src\characters\enemies\Enemy4.cs</NewMemberFileName>
+        </TypeIdentifier>
+      </Enum>
+    </NestedTypes>
+    <TypeIdentifier>
+      <HashCode>BAQAAAAAAACAAAAAAAAAAAAAAAAgAAAAAAAAAAAAABA=</HashCode>
+      <FileName>src\characters\enemies\Enemy4.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="BICGame.src.characters.enemies.IceProjectile">
+    <Position X="107.5" Y="38.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAQAACAAAAAAAAAAIgAAAAAAAAAAAAIABAAIAIAAAAA=</HashCode>
+      <FileName>src\characters\enemies\Enemy5.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="BICGame.src.characters.enemies.Enemy5">
+    <Position X="69.25" Y="47.75" Width="1.5" />
+    <NestedTypes>
+      <Enum Name="BICGame.src.characters.enemies.Enemy5.Form" Collapsed="true">
+        <TypeIdentifier>
+          <NewMemberFileName>src\characters\enemies\Enemy5.cs</NewMemberFileName>
+        </TypeIdentifier>
+      </Enum>
+    </NestedTypes>
+    <TypeIdentifier>
+      <HashCode>QAQABEEAAwAAAAAAQQgAIQAAIAAgAACAAAAAAAAAAIA=</HashCode>
+      <FileName>src\characters\enemies\Enemy5.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="BICGame.src.characters.enemies.Enemy6">
+    <Position X="71.5" Y="47.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>src\characters\enemies\Enemy6.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="BICGame.src.characters.enemies.Enemy7">
+    <Position X="73.75" Y="47.75" Width="1.5" />
+    <NestedTypes>
+      <Enum Name="BICGame.src.characters.enemies.Enemy7.State" Collapsed="true">
+        <TypeIdentifier>
+          <NewMemberFileName>src\characters\enemies\Enemy7.cs</NewMemberFileName>
+        </TypeIdentifier>
+      </Enum>
+    </NestedTypes>
+    <TypeIdentifier>
+      <HashCode>AAQAAIACAACAQAQAAAAAAAAAAAAAIAAAACAAAAAAABA=</HashCode>
+      <FileName>src\characters\enemies\Enemy7.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="BICGame.src.characters.enemies.Enemy8">
+    <Position X="76" Y="47.75" Width="1.5" />
+    <NestedTypes>
+      <Enum Name="BICGame.src.characters.enemies.Enemy8.State" Collapsed="true">
+        <TypeIdentifier>
+          <NewMemberFileName>src\characters\enemies\Enemy8.cs</NewMemberFileName>
+        </TypeIdentifier>
+      </Enum>
+    </NestedTypes>
+    <TypeIdentifier>
+      <HashCode>BAQAAAACAACAQAAAAIAAAAEAAAAAgAAAACAAAgEAAFA=</HashCode>
+      <FileName>src\characters\enemies\Enemy8.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="BICGame.src.characters.enemies.Enemy9">
+    <Position X="78.25" Y="47.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>src\characters\enemies\Enemy9.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="BICGame.src.characters.fruits.Apple">
+    <Position X="44.5" Y="43.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>src\characters\fruits\Apple.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="BICGame.src.characters.fruits.Banana">
+    <Position X="46.75" Y="43.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>src\characters\fruits\Banana.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="BICGame.src.characters.fruits.Cherry">
+    <Position X="49" Y="43.25" Width="1.5" />
+    <NestedTypes>
+      <Enum Name="BICGame.src.characters.fruits.Cherry.CherryState" Collapsed="true">
+        <TypeIdentifier>
+          <NewMemberFileName>src\characters\fruits\Cherry.cs</NewMemberFileName>
+        </TypeIdentifier>
+      </Enum>
+    </NestedTypes>
+    <TypeIdentifier>
+      <HashCode>AAQAAAAAAQAgAAAAAABAAAAgAAAAAAAAACAABAAAABA=</HashCode>
+      <FileName>src\characters\fruits\Cherry.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="BICGame.src.characters.fruits.Cocos">
+    <Position X="51.25" Y="43.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>src\characters\fruits\Cocos.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="BICGame.src.characters.fruits.Fruit">
+    <Position X="51.25" Y="38.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAQAQCAIAYAAAAAAIgAAAAAAAAAAIAAAAAGAAAAgABA=</HashCode>
+      <FileName>src\characters\fruits\Fruit.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="BICGame.src.characters.fruits.Nut">
+    <Position X="53.5" Y="43.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAQAAEAAACAAAAAAAAAAAAAAAAAIAASABAAAAAAAAAA=</HashCode>
+      <FileName>src\characters\fruits\Nut.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="BICGame.src.characters.fruits.Orange">
+    <Position X="55.75" Y="43.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>src\characters\fruits\Orange.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="BICGame.src.characters.fruits.Pear">
+    <Position X="58" Y="43.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAQAAEAAAAAAAAAAAAAAAAAAAAAIAACABAAAAAAAAAA=</HashCode>
+      <FileName>src\characters\fruits\Pear.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="BICGame.src.characters.fruits.Pepper">
+    <Position X="60.25" Y="43.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAQAAEAAAwAgAAAAAAAAAQAAIAAAAACABACAAAAAABA=</HashCode>
+      <FileName>src\characters\fruits\Pepper.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="BICGame.src.characters.fruits.Pineapple">
+    <Position X="62.5" Y="43.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAQAAEAAAwAgAAAAAAAAAQAAIAAAAACABACAAAAAABA=</HashCode>
+      <FileName>src\characters\fruits\PineApple.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="BICGame.src.characters.fruits.Strawberry">
+    <Position X="40" Y="43.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAQAAEAAAwAgAAAAAAAAAQAAIAAAAACABAAAAAAAAAA=</HashCode>
+      <FileName>src\characters\fruits\Strawberry.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="BICGame.src.characters.fruits.Watermelon">
+    <Position X="42.25" Y="43.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>src\characters\fruits\Watermelon.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="BICGame.src.characters.Character">
+    <Position X="78.25" Y="38.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAEAAgAAAAAAAAAAAQAAAAAAAAAAAAA=</HashCode>
+      <FileName>src\characters\Character.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="BICGame.src.characters.CharacterExample">
+    <Position X="37.75" Y="38.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAEAAAAAAAAAAAAAAQAAAAAAAAAAAAA=</HashCode>
+      <FileName>src\characters\CharacterExample.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="BICGame.src.characters.Player">
+    <Position X="65.75" Y="41" Width="1.5" />
+    <NestedTypes>
+      <Enum Name="BICGame.src.characters.Player.KeyValues" Collapsed="true">
+        <TypeIdentifier>
+          <NewMemberFileName>src\characters\Player.cs</NewMemberFileName>
+        </TypeIdentifier>
+      </Enum>
+      <Enum Name="BICGame.src.characters.Player.AnimationNames" Collapsed="true">
+        <TypeIdentifier>
+          <NewMemberFileName>src\characters\Player.cs</NewMemberFileName>
+        </TypeIdentifier>
+      </Enum>
+      <Enum Name="BICGame.src.characters.Player.State" Collapsed="true">
+        <TypeIdentifier>
+          <NewMemberFileName>src\characters\Player.cs</NewMemberFileName>
+        </TypeIdentifier>
+      </Enum>
+    </NestedTypes>
+    <TypeIdentifier>
+      <HashCode>CAQAAEABAIIAAAUAAAAACAAAsAIBACAECAAIABAAAAA=</HashCode>
+      <FileName>src\characters\Player.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="BICGame.src.characters.Player1Example">
+    <Position X="64.75" Y="47.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>src\characters\Player1Example.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="BICGame.src.characters.Player2Example">
+    <Position X="67" Y="47.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>src\characters\Player2Example.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="BICGame.src.characters.PlayerExample">
+    <Position X="37.75" Y="41" Width="1.5" />
+    <NestedTypes>
+      <Enum Name="BICGame.src.characters.PlayerExample.KeyValues" Collapsed="true">
+        <TypeIdentifier>
+          <NewMemberFileName>src\characters\PlayerExample.cs</NewMemberFileName>
+        </TypeIdentifier>
+      </Enum>
+      <Enum Name="BICGame.src.characters.PlayerExample.AnimationNames" Collapsed="true">
+        <TypeIdentifier>
+          <NewMemberFileName>src\characters\PlayerExample.cs</NewMemberFileName>
+        </TypeIdentifier>
+      </Enum>
+      <Enum Name="BICGame.src.characters.PlayerExample.State" Collapsed="true">
+        <TypeIdentifier>
+          <NewMemberFileName>src\characters\PlayerExample.cs</NewMemberFileName>
+        </TypeIdentifier>
+      </Enum>
+    </NestedTypes>
+    <TypeIdentifier>
+      <HashCode>CAQAAAABAAAQAAQAAAAACAAAsAABAAAACAAIABAAAAA=</HashCode>
+      <FileName>src\characters\PlayerExample.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="BICGame.src.exceptions.BadIceCreamException">
+    <Position X="24.75" Y="20.75" Width="2" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>src\exceptions\BadIceCreamException.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="BICGame.src.exceptions.GameActionException">
+    <Position X="29" Y="22.75" Width="1.75" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>src\exceptions\GamePlayExceptions.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="BICGame.src.exceptions.EnemyException">
+    <Position X="32.25" Y="24.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>src\exceptions\GamePlayExceptions.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="BICGame.src.exceptions.EnemyConfigurationException">
+    <Position X="29" Y="26.75" Width="2.25" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>src\exceptions\GamePlayExceptions.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="BICGame.src.exceptions.EnemyNavigationException">
+    <Position X="32" Y="26.75" Width="2.25" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>src\exceptions\GamePlayExceptions.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="BICGame.src.exceptions.EnemyActionException">
+    <Position X="35" Y="26.75" Width="2" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>src\exceptions\GamePlayExceptions.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="BICGame.src.exceptions.PlayerException">
+    <Position X="37.75" Y="24.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>src\exceptions\GamePlayExceptions.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="BICGame.src.exceptions.IceAbilityException">
+    <Position X="37.75" Y="26.75" Width="1.75" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>src\exceptions\GamePlayExceptions.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="BICGame.src.exceptions.GridInteractionException">
+    <Position X="21.75" Y="24.75" Width="2" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>src\exceptions\GamePlayExceptions.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="BICGame.src.exceptions.OutOfBoundsMovementException">
+    <Position X="20.25" Y="26.75" Width="2.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>src\exceptions\GamePlayExceptions.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="BICGame.src.exceptions.CellOccupiedException">
+    <Position X="23.5" Y="26.75" Width="2" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>src\exceptions\GamePlayExceptions.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="BICGame.src.exceptions.FruitCollectionException">
+    <Position X="26.25" Y="24.75" Width="2" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>src\exceptions\GamePlayExceptions.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="BICGame.src.exceptions.GameSetupException">
+    <Position X="15" Y="22.75" Width="1.75" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>src\exceptions\GameSetupExceptions.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="BICGame.src.exceptions.LevelFileException">
+    <Position X="12.25" Y="24.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>src\exceptions\GameSetupExceptions.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="BICGame.src.exceptions.InvalidLevelDataException">
+    <Position X="14.5" Y="24.75" Width="2" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>src\exceptions\GameSetupExceptions.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="BICGame.src.exceptions.UnknownMapObjectException">
+    <Position X="17.25" Y="24.75" Width="2.25" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>src\exceptions\GameSetupExceptions.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="BICGame.src.map.effects.Campfire">
+    <Position X="103" Y="38.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAQAAAAAAAAAAAAAAAAAAAAEABAAAAAAAAACAAAAACA=</HashCode>
+      <FileName>src\map\effects\Campfire.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="BICGame.src.map.obstacles.IceWall">
+    <Position X="17.5" Y="41.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAAAA=</HashCode>
+      <FileName>src\map\obstacles\IceWall.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="BICGame.src.map.obstacles.IndestructibleWall">
+    <Position X="19.75" Y="41.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>src\map\obstacles\IndestructibleWall.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="BICGame.src.map.obstacles.InvisibleBlock">
+    <Position X="22" Y="41.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAEAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>src\map\obstacles\InvisibleBlock.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="BICGame.src.map.obstacles.MovingWall">
+    <Position X="96.25" Y="41" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAgAAAAAAAQAAAAAAAAAAIAA=</HashCode>
+      <FileName>src\map\obstacles\MovingWall.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="BICGame.src.map.obstacles.SpecialEntity">
+    <Position X="95" Y="38.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAACAAAAgAAAgAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>src\map\obstacles\SpecialEntity.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="BICGame.src.map.obstacles.Tunnel">
+    <Position X="94" Y="41" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIAAA=</HashCode>
+      <FileName>src\map\obstacles\Tunnel.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="BICGame.src.map.obstacles.Zid">
+    <Position X="19.75" Y="38.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAABAAAAAAAAAAACAAAAAAAAEAAAAAAAA=</HashCode>
+      <FileName>src\map\obstacles\Zid.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="BICGame.src.map.tiles.DecorationTile">
+    <Position X="24.25" Y="41.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>src\map\tiles\DecorationTIle.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="BICGame.src.map.tiles.HeatTile">
+    <Position X="26.5" Y="41.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAQAAAAAAAQAAAAAAAAAAAAAAgAAAAAAAAAAAEAAAAA=</HashCode>
+      <FileName>src\map\tiles\HeatTile.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="BICGame.src.map.tiles.IceFloorTile">
+    <Position X="28.75" Y="41.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>src\map\tiles\IceFloorTile.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="BICGame.src.map.tiles.RegenTile">
+    <Position X="31" Y="41.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>src\map\tiles\RegenTile.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="BICGame.src.map.tiles.SpeedTile">
+    <Position X="33.25" Y="41.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>src\map\tiles\SpeedTile.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="BICGame.src.map.tiles.TeleportTile">
+    <Position X="35.5" Y="41.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAQAAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>src\map\tiles\TeleportTile.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="BICGame.src.map.tiles.Tile">
+    <Position X="29.75" Y="38.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAACCAAAAAAAAEAAAAAAAA=</HashCode>
+      <FileName>src\map\tiles\Tile.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="BICGame.src.map.Grid">
+    <Position X="114.25" Y="38.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>SAEACIgAHISAFAhIAE4AAUQACgACAQAggEwIECJ2gAA=</HashCode>
+      <FileName>src\map\Grid.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="BICGame.src.map.LevelData" Collapsed="true">
+    <Position X="124.75" Y="23.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAABAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAA=</HashCode>
+      <FileName>src\map\LevelData.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="BICGame.src.map.LevelDetails" Collapsed="true">
+    <Position X="126.5" Y="23.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAABAAAAAAAAAAAAEAAAAAAAAABAAAAAAAAAAA=</HashCode>
+      <FileName>src\map\LevelData.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="BICGame.src.map.LevelLayers" Collapsed="true">
+    <Position X="128.25" Y="23.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAA=</HashCode>
+      <FileName>src\map\LevelData.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="BICGame.src.map.Layer1Data" Collapsed="true">
+    <Position X="121.25" Y="23.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAQAA=</HashCode>
+      <FileName>src\map\LevelData.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="BICGame.src.map.FillData" Collapsed="true">
+    <Position X="121.25" Y="21.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>EAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAAAAAAQA=</HashCode>
+      <FileName>src\map\LevelData.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="BICGame.src.map.Layer2Data" Collapsed="true">
+    <Position X="123" Y="23.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAEgAAAAAAAAAACAAAA=</HashCode>
+      <FileName>src\map\LevelData.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="BICGame.src.map.WallData" Collapsed="true">
+    <Position X="126.5" Y="25.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>EAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAACQAAAAAAYAA=</HashCode>
+      <FileName>src\map\LevelData.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="BICGame.src.map.EntityData" Collapsed="true">
+    <Position X="130" Y="20.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAYAA=</HashCode>
+      <FileName>src\map\LevelData.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="BICGame.src.map.FruitBatchData" Collapsed="true">
+    <Position X="123" Y="21.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAgAAAAAAAAAAAAAAAAAQAAAAAAAAA=</HashCode>
+      <FileName>src\map\LevelData.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="BICGame.src.map.PositionData" Collapsed="true">
+    <Position X="128.25" Y="24.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAYAA=</HashCode>
+      <FileName>src\map\LevelData.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="BICGame.src.map.LevelManager">
+    <Position X="116.5" Y="29.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AIyhAAwAAAACCEAAAoCACRAEAgAIAAAAACIAAAEEQwA=</HashCode>
+      <FileName>src\map\LevelManager.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="BICGame.src.map.Map">
+    <Position X="118.75" Y="29.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>BBQAAEAABAAUAQAAgIAQAUAAIAACAAAAAEEAEBAAAAA=</HashCode>
+      <FileName>src\map\Map.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="BICGame.src.map.MapObjectFactory" Collapsed="true">
+    <Position X="123" Y="24.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAABAAAAEAgAAAAAAAAEAAAgAAAAAAAAAAAA=</HashCode>
+      <FileName>src\map\MapObjectFactory.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="BICGame.src.map.ShowMap">
+    <Position X="109.75" Y="38.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAACAAAAAAAgAAAAAAAAAAAAAAAAAAAEAAAAIAAAA=</HashCode>
+      <FileName>src\map\ShowMap.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="BICGame.src.ui.GameUi" Collapsed="true">
+    <Position X="126.5" Y="21.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>DAAQAAIEQIAAAGAAAACgABAQgABAaCAAICxgAAAAAAQ=</HashCode>
+      <FileName>src\ui\GameUi.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="BICGame.src.ui.HelpSystem" Collapsed="true">
+    <Position X="128.25" Y="21.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAQAAAAAEAAAACAAAAAAAAAAAAACAAAAAAAAAA=</HashCode>
+      <FileName>src\ui\HelpSystem.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="BICGame.src.ui.HowToPlayMenuUi" Collapsed="true">
+    <Position X="130" Y="21.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>src\ui\HowToPlayMenuUi.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="BICGame.src.ui.HudUi" Collapsed="true">
+    <Position X="131.75" Y="21.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAQAAAgAAAAAACAAAAQAAAAAwAAAYAAAAAAAAAAAAAA=</HashCode>
+      <FileName>src\ui\HudUi.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="BICGame.src.ui.LevelsMenuUi" Collapsed="true">
+    <Position X="130" Y="23.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAQAAAAAAAAACABAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>src\ui\LevelsMenuUi.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="BICGame.src.ui.MainMenuUi" Collapsed="true">
+    <Position X="121.25" Y="24.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>src\ui\MainMenuUi.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="BICGame.src.ui.OverlayMenuUi" Collapsed="true">
+    <Position X="124.75" Y="24.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAABAAAEYQAACAAAAACQAAAABAAAAAAEAAAAAAAAAA=</HashCode>
+      <FileName>src\ui\OverlayMenuUi.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="BICGame.src.ui.UiFactory" Collapsed="true">
+    <Position X="123" Y="25.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AQAAAAAAAAAIAAAAAAEAAAAAAAAAQAAAAAAAIQAQAAA=</HashCode>
+      <FileName>src\ui\UiFactory.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="BICTypes.src.UnorderedList&lt;T&gt;" Collapsed="true">
+    <Position X="124.75" Y="25.75" Width="1.5" />
+    <TypeIdentifier />
+  </Class>
+  <Class Name="BICEngine.core.AnimatedSprite2D">
+    <Position X="98.5" Y="43.75" Width="1.5" />
+    <NestedTypes>
+      <Class Name="BICEngine.core.AnimatedSprite2D.AnimationInfo" Collapsed="true">
+        <TypeIdentifier />
+      </Class>
+    </NestedTypes>
+    <TypeIdentifier />
+  </Class>
+  <Class Name="BICEngine.core.CanvasItem">
+    <Position X="62.5" Y="29.75" Width="1.5" />
+    <TypeIdentifier />
+  </Class>
+  <Class Name="BICEngine.core.Game" Collapsed="true">
+    <Position X="124.75" Y="21.75" Width="1.5" />
+    <TypeIdentifier />
+  </Class>
+  <Class Name="BICEngine.core.GObject">
+    <Position X="63.5" Y="20.75" Width="1.5" />
+    <TypeIdentifier />
+  </Class>
+  <Class Name="BICEngine.core.Node">
+    <Position X="64.75" Y="23" Width="1.5" />
+    <NestedTypes>
+      <Class Name="BICEngine.core.Node.ProcessModeOption" Collapsed="true">
+        <TypeIdentifier />
+      </Class>
+    </NestedTypes>
+    <TypeIdentifier />
+  </Class>
+  <Class Name="BICEngine.core.Node2D">
+    <Position X="65.75" Y="34" Width="1.5" />
+    <TypeIdentifier />
+  </Class>
+  <Class Name="BICEngine.core.Signal" Collapsed="true">
+    <Position X="131.75" Y="24.75" Width="1.5" />
+    <TypeIdentifier />
+  </Class>
+  <Class Name="BICEngine.core.Sprite2D">
+    <Position X="98.5" Y="38.25" Width="1.5" />
+    <NestedTypes>
+      <Class Name="BICEngine.core.Sprite2D.OriginAnchorOption" Collapsed="true">
+        <TypeIdentifier />
+      </Class>
+    </NestedTypes>
+    <TypeIdentifier />
+  </Class>
+  <Class Name="BICEngine.core.controls.BaseButton">
+    <Position X="15.25" Y="39.75" Width="1.5" />
+    <NestedTypes>
+      <Class Name="BICEngine.core.controls.BaseButton.ActionModeOption" Collapsed="true">
+        <TypeIdentifier />
+      </Class>
+      <Class Name="BICEngine.core.controls.BaseButton.ButtonStateOption" Collapsed="true">
+        <TypeIdentifier />
+      </Class>
+    </NestedTypes>
+    <TypeIdentifier />
+  </Class>
+  <Class Name="BICEngine.core.controls.ButtonGroup">
+    <Position X="8.5" Y="23" Width="1.5" />
+    <TypeIdentifier />
+  </Class>
+  <Class Name="BICEngine.core.controls.Button">
+    <Position X="15.25" Y="45.25" Width="1.5" />
+    <TypeIdentifier />
+  </Class>
+  <Class Name="BICEngine.core.controls.Control">
+    <Position X="13" Y="34" Width="1.5" />
+    <NestedTypes>
+      <Class Name="BICEngine.core.controls.Control.MouseFilterOption" Collapsed="true">
+        <TypeIdentifier />
+      </Class>
+    </NestedTypes>
+    <TypeIdentifier />
+  </Class>
+  <Class Name="BICEngine.core.controls.Label">
+    <Position X="13" Y="39.75" Width="1.5" />
+    <TypeIdentifier />
+  </Class>
+  <Class Name="BICEngine.core.controls.TextureRect">
+    <Position X="10.75" Y="39.75" Width="1.5" />
+    <NestedTypes>
+      <Class Name="BICEngine.core.controls.TextureRect.OriginAnchorOption" Collapsed="true">
+        <TypeIdentifier />
+      </Class>
+    </NestedTypes>
+    <TypeIdentifier />
+  </Class>
+  <Class Name="BICEngine.core.controls.Theme" Collapsed="true">
+    <Position X="121.25" Y="25.75" Width="1.5" />
+    <TypeIdentifier />
+  </Class>
+  <Class Name="BICEngine.core.render.Cam2D">
+    <Position X="100.75" Y="38.25" Width="1.5" />
+    <TypeIdentifier />
+  </Class>
+  <Class Name="BICEngine.core.render.Painter" Collapsed="true">
+    <Position X="126.5" Y="24.75" Width="1.5" />
+    <TypeIdentifier />
+  </Class>
+  <Class Name="BICEngine.core.render.Viewport2D">
+    <Position X="105.25" Y="38.25" Width="1.5" />
+    <TypeIdentifier />
+  </Class>
+  <Class Name="BICEngine.core.render.AlignmentOption" Collapsed="true">
+    <Position X="124.75" Y="20.75" Width="1.5" />
+    <TypeIdentifier />
+  </Class>
+  <Class Name="BICEngine.core.render.DrawCommand" Collapsed="true">
+    <Position X="128.25" Y="20.75" Width="1.5" />
+    <TypeIdentifier />
+  </Class>
+  <Class Name="BICEngine.core.resources.AssetManager" Collapsed="true">
+    <Position X="126.5" Y="20.75" Width="1.5" />
+    <TypeIdentifier />
+  </Class>
+  <Class Name="BICEngine.core.systems.ActionNames" Collapsed="true">
+    <Position X="123" Y="20.75" Width="1.5" />
+    <TypeIdentifier />
+  </Class>
+  <Class Name="BICEngine.core.systems.InputMap" Collapsed="true">
+    <Position X="131.75" Y="22.75" Width="1.5" />
+    <TypeIdentifier />
+  </Class>
+  <Class Name="BICEngine.core.systems.EventType" Collapsed="true">
+    <Position X="131.75" Y="20.75" Width="1.5" />
+    <TypeIdentifier />
+  </Class>
+  <Class Name="BICEngine.core.systems.ActionName" Collapsed="true">
+    <Position X="121.25" Y="20.75" Width="1.5" />
+    <TypeIdentifier />
+  </Class>
+  <Class Name="BICEngine.core.systems.InputEvent" Collapsed="true">
+    <Position X="130" Y="22.75" Width="1.5" />
+    <TypeIdentifier />
+  </Class>
+  <Class Name="BICEngine.core.utils.Logger" Collapsed="true">
+    <Position X="131.75" Y="23.75" Width="1.5" />
+    <TypeIdentifier />
+  </Class>
+  <Interface Name="BICEngine.core.IScene" Collapsed="true">
+    <Position X="121.25" Y="27" Width="1.5" />
+    <TypeIdentifier />
+  </Interface>
+  <Interface Name="BICEngine.core.interfaces.IUnhandledInput" Collapsed="true">
+    <Position X="123" Y="27" Width="1.5" />
+    <TypeIdentifier />
+  </Interface>
+  <Font Name="Segoe UI" Size="9" />
+</ClassDiagram>
